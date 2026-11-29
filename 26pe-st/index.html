@@ -1,4 +1,4 @@
-<!-- 파일명: banti.html | @version 1.7.0 -->
+<!-- 파일명: banti.html | @version 1.7.1 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 반티 사진 올리기 (학생용, GitHub Pages)
-  @version 1.7.0
+  @version 1.7.1
+  [1.7.1] 마스터 코드로 들어오면 반 표시 카드에 «마스터 코드로 들어옴 · 체육교사 ○○○ · 모든 반·기간 상관없이 편집»(파란 테두리).
   [1.7.0] 코드 칸: 다 넣어도 저절로 들어가지 않고 «입장» 단추(Enter 도 됨). 체육 선생님 마스터 코드(4자리)로도 들어감 — 모든 반, 기간 상관없이.
   [1.6.1] 마감됐는데 사진이 없으면 가운데 큰 칸에 «반티 올리는 시간이 마감되었어요» + «해당 학년의 체육 선생님께 찾아가 등록하도록 하세요.»
   [1.6.0] 반티 사진을 올린 뒤 «꼭 담임 선생님께 제출 여부를 확인받으세요» — 올리자마자 대화상자, 올린 사진 아래에는 늘 초록 상자.
@@ -68,6 +69,9 @@ button,input{font-family:inherit}
 .note{font-size:12.5px;text-align:center;color:var(--muted2);margin:10px 0 0}
 /* 반 표시 */
 .who{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:22px}
+.who{flex-wrap:wrap}.who.ms{border:2px solid var(--blue)}
+.who .mbar{flex-basis:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:9px;border-top:1px solid var(--line);font-size:13px}.who .mbar b{font-size:13.5px;color:var(--ink)}.who .mbar small{color:var(--muted);font-size:12px}
+.who .mtag{font-size:11.5px;font-weight:800;color:#fff;background:var(--blue);border-radius:99px;padding:3px 9px;white-space:nowrap}
 .who .k{width:46px;height:46px;border-radius:12px;background:var(--blue-t);color:var(--blue-d);display:grid;place-items:center;font-weight:900;font-size:16px;flex:none}
 .who p{margin:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .who>div:nth-child(2){min-width:0;flex:1}.who b{display:block;font-size:15px;color:var(--ink)}
@@ -161,7 +165,7 @@ label.big input{display:none}
 <div class="app">
   <div class="top"><img class="mk" src="img/logo.webp" alt="혜원여자중학교 교표" width="58" height="58"><div><small id="yr">혜원 체육의 날</small><h1 id="htitle">반티·선수 등록</h1></div></div>
   <div class="pad" id="main"><div class="loading">불러오는 중…</div></div>
-  <footer class="vf"><span id="ft">반티·선수 등록</span> · v1.7.0 · 배포 <span id="dep">2026-11-30 00:44</span> (KST)<br>ⓒKIMJINHO</footer>
+  <footer class="vf"><span id="ft">반티·선수 등록</span> · v1.7.1 · 배포 <span id="dep">2026-11-30 00:50</span> (KST)<br>ⓒKIMJINHO</footer>
 </div>
 <div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true"><p id="dlgMsg"></p><div class="acts"><button class="no" id="dlgNo">취소</button><button class="ok" id="dlgOk">확인</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -210,7 +214,8 @@ function vPick(){
 }
 function who(btn){const st=B.grades[S.key[0]]||{};
   const sub=!S.d?whenText(st):S.mode==='banti'?'반티: '+whenText(st):S.mode==='players'?(S.d.repOpen?'선수 등록 열림':'선수 등록 마감'):'할 일을 골라 주세요';
-  return `<div class="who"><div class="k">${S.key}</div><div><b>${S.key[0]}학년 ${S.key[2]}반</b><p>${esc(sub)}</p></div><button id="back">${btn}</button></div>`;}
+  const ms=S.d&&S.d.master;   /* 마스터 코드로 들어오면 담임교사 화면처럼 표시 */
+  return `<div class="who ${ms?'ms':''}"><div class="k">${S.key}</div><div><b>${S.key[0]}학년 ${S.key[2]}반</b><p>${esc(sub)}</p></div><button id="back">${btn}</button>${ms?`<div class="mbar"><span class="mtag">마스터 코드로 들어옴</span><b>${esc(ms)}</b><small>모든 반 · 기간 상관없이 편집</small></div>`:''}</div>`;}
 
 /* ② 초대 코드 — 그 반 코드 자리수만큼 칸. 진짜 입력칸 하나를 칸들 위에 투명하게 덮는다(붙여넣기·자동완성도 된다) */
 function vCode(msg){
