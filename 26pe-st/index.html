@@ -1,4 +1,4 @@
-<!-- 파일명: banti.html | @version 1.6.1 -->
+<!-- 파일명: banti.html | @version 1.7.0 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 반티 사진 올리기 (학생용, GitHub Pages)
-  @version 1.6.1
+  @version 1.7.0
+  [1.7.0] 코드 칸: 다 넣어도 저절로 들어가지 않고 «입장» 단추(Enter 도 됨). 체육 선생님 마스터 코드(4자리)로도 들어감 — 모든 반, 기간 상관없이.
   [1.6.1] 마감됐는데 사진이 없으면 가운데 큰 칸에 «반티 올리는 시간이 마감되었어요» + «해당 학년의 체육 선생님께 찾아가 등록하도록 하세요.»
   [1.6.0] 반티 사진을 올린 뒤 «꼭 담임 선생님께 제출 여부를 확인받으세요» — 올리자마자 대화상자, 올린 사진 아래에는 늘 초록 상자.
   [1.5.5] 반티 올리기 마감 화면에도 «반드시 해당 학년 체육 선생님을 통해서 등록해야 합니다.» 빨간 띠.
@@ -160,7 +161,7 @@ label.big input{display:none}
 <div class="app">
   <div class="top"><img class="mk" src="img/logo.webp" alt="혜원여자중학교 교표" width="58" height="58"><div><small id="yr">혜원 체육의 날</small><h1 id="htitle">반티·선수 등록</h1></div></div>
   <div class="pad" id="main"><div class="loading">불러오는 중…</div></div>
-  <footer class="vf"><span id="ft">반티·선수 등록</span> · v1.6.1 · 배포 <span id="dep">2026-11-29 23:42</span> (KST)<br>ⓒKIMJINHO</footer>
+  <footer class="vf"><span id="ft">반티·선수 등록</span> · v1.7.0 · 배포 <span id="dep">2026-11-30 00:44</span> (KST)<br>ⓒKIMJINHO</footer>
 </div>
 <div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true"><p id="dlgMsg"></p><div class="acts"><button class="no" id="dlgNo">취소</button><button class="ok" id="dlgOk">확인</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -213,20 +214,25 @@ function who(btn){const st=B.grades[S.key[0]]||{};
 
 /* ② 초대 코드 — 그 반 코드 자리수만큼 칸. 진짜 입력칸 하나를 칸들 위에 투명하게 덮는다(붙여넣기·자동완성도 된다) */
 function vCode(msg){
+  /* 코드 칸 — 다 넣어도 저절로 들어가지 않고 «입장»을 눌러야 들어간다(체육 선생님 마스터 코드 4자리도 된다) */
   const n=B.codeLen[S.key]||5;
   $('#main').innerHTML=who('반 바꾸기')+`<p class="otpT">초대 코드를 넣어 주세요</p><p class="otpS">선생님께 받은 숫자 ${n}자리</p>
     <div class="otp" id="otp">${'<span></span>'.repeat(n)}<input id="oi" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="${n}" aria-label="초대 코드 ${n}자리"></div>
-    <div class="msg ${msg?'err':''}" id="msg">${esc(msg||'다 넣으면 저절로 확인해요')}</div>`;
+    <div class="msg ${msg?'err':''}" id="msg">${esc(msg||'코드를 넣고 «입장»을 눌러 주세요')}</div>
+    <button class="big" id="enter" disabled>입장</button><p class="note">체육 선생님은 마스터 코드 4자리를 넣고 «입장»</p>`;
   $('#back').onclick=()=>{S.key='';ss.del('sdb');vPick();};
-  const box=$('#otp'),inp=$('#oi'),sp=[...box.querySelectorAll('span')];
+  const box=$('#otp'),inp=$('#oi'),sp=[...box.querySelectorAll('span')],btn=$('#enter');
   let busy=false;
-  const paint=()=>{const v=inp.value;sp.forEach((s,i)=>{s.textContent=v[i]||'';s.classList.toggle('f',!!v[i]);s.classList.toggle('cur',i===Math.min(v.length,n-1)&&(v.length<n));});};
-  inp.oninput=async()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,n);box.classList.remove('bad');$('#msg').className='msg';$('#msg').textContent='다 넣으면 저절로 확인해요';paint();
-    if(inp.value.length===n&&!busy){busy=true;$('#msg').textContent='확인하는 중…';
-      try{const r=await post({a:'bantiLogin',key:S.key,code:inp.value});
-        if(!r.ok){busy=false;box.classList.add('bad');$('#msg').className='msg err';$('#msg').textContent=r.msg;setTimeout(()=>{inp.value='';paint();inp.focus();},450);return;}
-        S.code=inp.value;S.d=r;S.fresh=false;S.pick=null;S.mode='';S.pfresh=false;ss.set('sdb',{key:S.key,code:S.code});inp.blur();vMain();}
-      catch(e){busy=false;$('#msg').className='msg err';$('#msg').textContent='연결이 안 돼요. 다시 넣어 주세요.';inp.value='';paint();}}};
+  const paint=()=>{const v=inp.value;sp.forEach((s,i)=>{s.textContent=v[i]||'';s.classList.toggle('f',!!v[i]);s.classList.toggle('cur',i===Math.min(v.length,n-1)&&(v.length<n));});btn.disabled=busy||v.length<4;};
+  const go=async()=>{if(busy||inp.value.length<4)return;busy=true;btn.textContent='확인하는 중…';paint();
+    try{const r=await post({a:'bantiLogin',key:S.key,code:inp.value});
+      if(!r.ok){busy=false;btn.textContent='입장';box.classList.add('bad');$('#msg').className='msg err';$('#msg').textContent=r.msg;setTimeout(()=>{inp.value='';paint();inp.focus();},450);return;}
+      S.code=inp.value;S.d=r;S.fresh=false;S.pick=null;S.mode='';S.pfresh=false;ss.set('sdb',{key:S.key,code:S.code});inp.blur();vMain();
+      if(r.master)toast(r.master+' 선생님으로 들어왔어요');}
+    catch(e){busy=false;btn.textContent='입장';$('#msg').className='msg err';$('#msg').textContent='연결이 안 돼요. 다시 눌러 주세요.';paint();}};
+  inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,n);box.classList.remove('bad');$('#msg').className='msg';$('#msg').textContent='코드를 넣고 «입장»을 눌러 주세요';paint();};
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};
+  btn.onclick=go;
   inp.onfocus=()=>{box.classList.add('focus');paint();};inp.onblur=()=>box.classList.remove('focus');
   paint();setTimeout(()=>inp.focus(),60);
 }
