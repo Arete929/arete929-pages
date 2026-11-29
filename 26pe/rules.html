@@ -1,4 +1,4 @@
-<!-- 파일명: rules.html | @version 1.2.1 -->
+<!-- 파일명: rules.html | @version 1.2.2 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 종목 설명 (학생 배부용, GitHub Pages)
-  @version 1.2.1
+  @version 1.2.2
+  [1.2.2] 하단 메뉴 잠시 숨김(HIDE_TABS — 나중에 다시 연다). 위 «‹ 처음»으로 돌아간다.
   [1.2.1] 3D: 가로 화면에서는 3D 왼쪽·단추 오른쪽(유튜브 전체화면처럼, 잘리지 않음), 단계 설명 문단 뺌, 안내 글 «전체화면에서 가로로».
   [1.2.0] 종목 시연(3D) 칸을 화면 높이에 맞춰 크게, 3D를 열면 그 칸까지 저절로 내려감. 3D 페이지: 핀치로 확대·축소해도 흰 화면 안 됨(카메라를 체육관 안에 둠), 3D 안 «경기 방법» 단추 뺌(종목 설명 탭과 겹침), 폰에서는 설명 3줄.
   [1.1.2] 종목 탭 이름을 칸 아래쪽으로.
@@ -80,6 +81,8 @@ button{font-family:inherit}
 .sim .ld{position:absolute;inset:0;display:grid;place-items:center;color:#a7aeb7;font-size:14px}
 .vf{text-align:center;font-size:11.5px;color:var(--muted2);padding:22px 0 4px;line-height:1.6}
 @media (min-width:760px){.app.wide{max-width:1100px}.app.wide .simwrap{max-width:none}.sim{height:max(470px,min(720px,calc(100vh - 300px)))}}
+
+/* HIDE_TABS — 하단 메뉴 잠시 숨김(2026-11-30). 다시 열 때 이 줄을 지운다 */ .tabs{display:none!important}
 </style>
 </head>
 <body>
@@ -94,7 +97,7 @@ button{font-family:inherit}
 </div></nav>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.2.1',PAGE_DEPLOYED='2026-11-30 01:02';
+const PAGE_VERSION='1.2.2',PAGE_DEPLOYED='2026-11-30 08:23';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* 종목 — 문장은 2025학년도 혜원 체육의날 운영계획 «대회 요강» 그대로(줄다리기 한 판 시간만 30초로) */

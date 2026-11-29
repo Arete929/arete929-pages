@@ -1,4 +1,4 @@
-<!-- 파일명: index.html | @version 1.5.0 -->
+<!-- 파일명: index.html | @version 1.6.0 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -10,7 +10,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 학생 배부용 링크 모음 (GitHub Pages, 코드 없이 누구나)
-  @version 1.5.0
+  @version 1.6.0
+  [1.6.0] 반티 갤러리 학년별 공개 — 그 학년 반티 올리기 시작 시각(3학년 11/30·2학년 12/2·1학년 12/4 아침 8시)부터 보이고, 그 전엔 «공개 전 · 언제 열려요».
+  [1.6.0] 처음 화면에 «응원 음원 추천» 큰 단추. 하단 메뉴는 잠시 숨김(HIDE_TABS — 나중에 다시 연다).
   [1.5.0] 하단 메뉴 «점수판» 자리에 «종목 설명», «시간표·선수» → «선수».
   [1.4.0] 하단 메뉴에 «대진표»(index.html 의 대진표).
   [1.3.0] 처음 화면에 «종목 설명» 큰 단추(rules.html — 종목별 경기 방법·배점·3D 시연).
@@ -60,6 +62,8 @@ button{font-family:inherit}
 .gch{display:flex;gap:6px;margin:0 0 12px}
 .gch button{flex:1;height:38px;border-radius:99px;border:1.5px solid var(--line2);background:#fff;font-weight:800;font-size:14px;color:var(--muted);cursor:pointer}
 .gch button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.gch button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}.gch button small{font-size:10.5px;font-weight:700;opacity:.8}.gch button.off:not(.on){color:var(--muted2);border-style:dashed}
+.note.soon{display:flex;flex-direction:column;gap:4px;padding:34px 16px}.note.soon b{font-size:16px;color:var(--ink2)}.note.soon span{font-size:14px;color:var(--blue);font-weight:800}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .gc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;padding:0;font:inherit;color:inherit;text-align:left}
 .gc .im{aspect-ratio:3/4;background:#eef1ee;display:grid;place-items:center;color:var(--muted2);font-size:13px;font-weight:700}
@@ -75,6 +79,8 @@ button{font-family:inherit}
 .gh{margin:14px 0 8px 2px;font-size:14px;color:var(--muted)}.gh:first-of-type{margin-top:0}
 @media (min-width:600px){.app{max-width:760px}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.links{max-width:520px;margin-left:auto;margin-right:auto}}
 @media (min-width:900px){.app{max-width:1100px}.gal{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* HIDE_TABS — 하단 메뉴 잠시 숨김(2026-11-30). 다시 열 때 이 줄을 지운다 */ .tabs{display:none!important}
 </style>
 </head>
 <body>
@@ -90,7 +96,7 @@ button{font-family:inherit}
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.5.0',PAGE_DEPLOYED='2026-11-29 22:08';
+const PAGE_VERSION='1.6.0',PAGE_DEPLOYED='2026-11-30 08:25';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -98,30 +104,40 @@ const PH={};
 async function photo(fid,size){if(!fid)return null;const k=fid+size;if(PH[k])return PH[k];
   try{const r=await get('photo',{fid,size});if(r.ok){PH[k]=`data:${r.mime};base64,${r.base64}`;return PH[k];}}catch(e){}return null;}
 const foot=()=>`<div class="vf">${esc(B?B.year+' ':'')}혜원 체육의 날 · v${PAGE_VERSION} · 배포 ${PAGE_DEPLOYED} (KST)<br>ⓒKIMJINHO</div>`;
-const IC={rules:'<path d="M5 6h14M5 12h14M5 18h9"/>',banti:'<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 01-8 0z"/>'};
+const IC={song:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',rules:'<path d="M5 6h14M5 12h14M5 18h9"/>',banti:'<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 01-8 0z"/>'};
 let B=null,G=localStorage.getItem('sdg_g')||'1';
 function dday(){const d=B&&B.cfg.eventDate;if(!d)return '';const t=new Date(),k=new Date(t.getTime()+9*3600e3).toISOString().slice(0,10);const n=Math.round((new Date(d)-new Date(k))/864e5);return n>0?'D-'+n:n===0?'오늘이에요!':'';}
 function whenTxt(){const d=B&&B.cfg.eventDate;if(!d)return '';const x=new Date(d+'T00:00:00');return `${x.getMonth()+1}월 ${x.getDate()}일 (${'일월화수목금토'[x.getDay()]}) ${esc(B.cfg.startTime||'')} · ${esc(B.cfg.place||'')}`;}
+function bantiSub(){if(!B)return '';const og=openGrades();if(B.cfg.bantiShow||og.length===3)return '우리 학교 반티 모아 보기';
+  if(!og.length)return '반티가 공개되면 여기서 볼 수 있어요';const nx=[1,2,3].filter(g=>!gOpen(g)).sort((a,b)=>b-a)[0];
+  return og.sort((a,b)=>b-a).join('·')+'학년 공개 중'+(nx&&gWhen(nx)?' · '+nx+'학년은 '+gWhen(nx).replace(/\(.\)/,'').replace(/ \d+시.*/,'')+' 공개':'');}
 function vHome(){
   const dd=dday(),n=B?Object.values(B.banti||{}).filter(x=>x.fid).length:0;
   $('#app').innerHTML=`<div class="hero"><img class="mk" src="img/logo.webp" alt="혜원여자중학교 교표" width="84" height="84">
     <h1>${esc(B?B.year:'')} 혜원 체육의 날</h1><small class="sch">혜원여자중학교</small><p>${whenTxt()}</p>${dd?`<span class="dd">${dd}</span>`:''}</div>
   <div class="links">
     <a class="lk" href="rules.html"><span class="ic"><svg viewBox="0 0 24 24">${IC.rules}</svg></span><span><b>종목 설명</b><span>5종목 경기 방법 · 배점 · 3D로 미리 보기</span></span><span class="go">›</span></a>
-    <button class="lk" data-go="banti"><span class="ic"><svg viewBox="0 0 24 24">${IC.banti}</svg></span><span><b>반티 갤러리</b><span>${B&&B.cfg.bantiShow?`우리 학교 반티 모아 보기 · ${n}반 올림`:'반티가 공개되면 여기서 볼 수 있어요'}</span></span><span class="go">›</span></button>
+    <button class="lk" data-go="banti"><span class="ic"><svg viewBox="0 0 24 24">${IC.banti}</svg></span><span><b>반티 갤러리</b><span>${bantiSub()}</span></span><span class="go">›</span></button>
+    <a class="lk" href="app.html?tab=song"><span class="ic"><svg viewBox="0 0 24 24">${IC.song}</svg></span><span><b>응원 음원 추천</b><span>체육의 날에 틀고 싶은 노래 추천 · 하트 누르기</span></span><span class="go">›</span></a>
   </div>${foot()}`;
   $('#app').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go;});
 }
-function vBanti(){
-  const show=B&&B.cfg.bantiShow;
+/* 학년별 공개 — 그 학년 반티 올리기 시작 시각부터 보인다(관리자 «학생 사이트에 공개»를 켜면 모든 학년) */
+const nowK=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,16);
+function gOpen(g){if(B.cfg.bantiShow)return true;const w=(B.cfg.bantiG||{})[g]||{};return !!w.from&&nowK()>=w.from;}
+function gWhen(g){const w=(B.cfg.bantiG||{})[g]||{};if(!w.from)return '';const x=new Date(w.from+':00'),h=x.getHours(),m=x.getMinutes();
+  return `${x.getMonth()+1}월 ${x.getDate()}일(${'일월화수목금토'[x.getDay()]}) ${h<12?'아침':'오후'} ${h>12?h-12:h}시${m?' '+m+'분':''}`;}
+function openGrades(){return [1,2,3].filter(gOpen);}
+function vBanti(keep){
   const cn=g=>Math.max(1,Math.min(5,+((B.cfg.classN||{})[g])||5)),wide=matchMedia('(min-width:900px)').matches;
+  const og=openGrades();if(!keep&&og.length&&!gOpen(+G))G=String(og[og.length-1]);
   const card=k=>{const b=(B.banti||{})[k]||{};return `<button class="gc" data-k="${k}" ${b.fid?'':'disabled'}><div class="im" data-fid="${esc(b.fid||'')}">${b.fid?'불러오는 중…':'아직 안 올렸어요'}</div><div class="cap"><b>${k}</b><small>${esc(b.teacher?b.teacher+' 선생님':'')}</small></div></button>`;};
-  const grade=g=>`<div class="gal">${Array.from({length:cn(g)},(_,i)=>g+'-'+(i+1)).map(card).join('')}</div>`;
+  const shut=g=>`<div class="note soon"><b>${g}학년 반티는 아직 공개 전이에요</b>${gWhen(g)?`<span>${gWhen(g)}에 열려요</span>`:''}</div>`;
+  const grade=g=>gOpen(g)?`<div class="gal">${Array.from({length:cn(g)},(_,i)=>g+'-'+(i+1)).map(card).join('')}</div>`:shut(g);
   $('#app').innerHTML=`<div class="top"><button id="back">‹ 처음</button><h2>반티 갤러리</h2></div>
-    ${show?(wide?[1,2,3].map(g=>`<h3 class="gh">${g}학년</h3>${grade(g)}`).join(''):`<div class="gch">${[1,2,3].map(g=>`<button data-g="${g}" class="${G===String(g)?'on':''}">${g}학년</button>`).join('')}</div>${grade(+G)}`)
-    :'<div class="note">반티는 선생님이 공개하면 여기에서 모두 볼 수 있어요.</div>'}${foot()}`;
+    ${wide?[3,2,1].map(g=>`<h3 class="gh">${g}학년</h3>${grade(g)}`).join(''):`<div class="gch">${[1,2,3].map(g=>`<button data-g="${g}" class="${G===String(g)?'on':''}${gOpen(g)?'':' off'}">${g}학년${gOpen(g)?'':'<small>공개 전</small>'}</button>`).join('')}</div>${grade(+G)}`}${foot()}`;
   $('#back').onclick=()=>{location.hash='';};
-  $('#app').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{G=b.dataset.g;try{localStorage.setItem('sdg_g',G)}catch(e){}vBanti();});
+  $('#app').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{G=b.dataset.g;try{localStorage.setItem('sdg_g',G)}catch(e){}vBanti(true);});
   $('#app').querySelectorAll('.im[data-fid]').forEach(async el=>{const f=el.dataset.fid;if(!f)return;const u=await photo(f,'w480');if(el.isConnected)el.innerHTML=u?`<img alt="" src="${u}">`:'불러오지 못했어요';});
   $('#app').querySelectorAll('.gc[data-k]').forEach(b=>b.onclick=async()=>{const k=b.dataset.k,f=((B.banti||{})[k]||{}).fid;if(!f)return;
     $('#lbT').textContent=k+' 반티';$('#lbI').src=PH[f+'w480']||'';$('#lb').classList.add('show');const u=await photo(f,'w1000');if(u&&$('#lb').classList.contains('show'))$('#lbI').src=u;});
