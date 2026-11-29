@@ -1,4 +1,4 @@
-<!-- 파일명: rules.html | @version 1.1.2 -->
+<!-- 파일명: rules.html | @version 1.2.0 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 종목 설명 (학생 배부용, GitHub Pages)
-  @version 1.1.2
+  @version 1.2.0
+  [1.2.0] 종목 시연(3D) 칸을 화면 높이에 맞춰 크게, 3D를 열면 그 칸까지 저절로 내려감. 3D 페이지: 핀치로 확대·축소해도 흰 화면 안 됨(카메라를 체육관 안에 둠), 3D 안 «경기 방법» 단추 뺌(종목 설명 탭과 겹침), 폰에서는 설명 3줄.
   [1.1.2] 종목 탭 이름을 칸 아래쪽으로.
   [1.1.1] 종목 탭: 그림이 칸을 꽉 채우고 종목 이름은 그림 위쪽에.
   [1.1.0] 하단 메뉴 «점수판» 자리에 «종목 설명»(이 페이지), «시간표·선수» → «선수». 위 «‹ 처음».
@@ -68,7 +69,7 @@ button{font-family:inherit}
 .simbar small{flex:1;font-size:12.5px;color:var(--muted)}
 .fsb{height:36px;padding:0 14px;border-radius:99px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .fsb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
-.sim{position:relative;height:max(470px,calc(100vh - 290px));height:max(470px,calc(100dvh - 290px));background:#0e1013;border-top:1px solid var(--line)}
+.sim{position:relative;height:max(470px,calc(100vh - 128px - env(safe-area-inset-bottom)));height:max(470px,calc(100dvh - 128px - env(safe-area-inset-bottom)));background:#0e1013;border-top:1px solid var(--line)}
 .sim iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .sim .x{display:none;position:absolute;top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));z-index:3;height:38px;padding:0 16px;border-radius:99px;border:0;background:rgba(255,255,255,.95);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .sim.fs{position:fixed;inset:0;height:auto;z-index:100;border:0}
@@ -92,7 +93,7 @@ button{font-family:inherit}
 </div></nav>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.1.2',PAGE_DEPLOYED='2026-11-29 22:29';
+const PAGE_VERSION='1.2.0',PAGE_DEPLOYED='2026-11-30 01:00';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* 종목 — 문장은 2025학년도 혜원 체육의날 운영계획 «대회 요강» 그대로(줄다리기 한 판 시간만 30초로) */
@@ -163,7 +164,9 @@ function draw(){
   $('#app').innerHTML=head+body;
   $('#app').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{setSt(b.dataset.k,sim);});
   $('#app').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{setSt(e.k,b.dataset.v==='s');scrollTo(0,0);});
-  if(sim){$('#fsb').onclick=goFull;$('#fsx').onclick=exitFull;}
+  if(sim){$('#fsb').onclick=goFull;$('#fsx').onclick=exitFull;
+    /* 3D 칸이 화면을 꽉 채우도록 «전체화면» 줄까지 내려 준다 */
+    requestAnimationFrame(()=>{const b=document.querySelector('.simbar');if(b)scrollTo({top:b.getBoundingClientRect().top+scrollY-4,behavior:'smooth'});});}
 }
 /* 전체화면 — 안드로이드·PC 는 진짜 전체화면, 안 되는 곳(아이폰)은 화면 가득 덮기 */
 function goFull(){const s=$('#sim');if(!s)return;const f=s.requestFullscreen||s.webkitRequestFullscreen;
