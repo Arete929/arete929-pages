@@ -1,4 +1,4 @@
-<!-- 파일명: teacher.html | @version 1.4.2 -->
+<!-- 파일명: teacher.html | @version 1.5.0 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 담임교사 학급 관리 (교사용, GitHub Pages)
-  @version 1.4.2
+  @version 1.5.0
+  [1.5.0] 선수 명단 고르기를 12/10(목)부터(기말고사 다음 날) — 그 전엔 자물쇠 안내만, 학생 단추·저장 숨김. 마스터 코드는 언제나.
   [1.4.2] 반별 자세히의 반티 사진 칸을 세로형(3:4)으로 — 반티 사진은 대부분 세로가 조금 길다.
   [1.4.1] OTP 칸에 넣은 숫자가 점 대신 그대로 보이게.
   [1.4.0] 반티 모아 보기: 기간이 끝난 학년은 반마다 자물쇠, 마감 뒤에 올린 반은 NEW + «마감 후 시각». 마스터 코드는 자물쇠로 마감 풀기·다시 잠그기, 사진 누르면 바꾸기/지우기(tUnlock·tBantiDel).
@@ -155,6 +156,9 @@ button.lk2{cursor:pointer}.lk2 svg{width:14px;height:14px;fill:none;stroke:curre
 @media (max-width:600px){.top{padding:10px 12px}.me{margin-left:0;width:100%}main{padding:12px 12px 24px}.cgl{width:30px;font-size:11px}.cb{height:44px}.cb b{font-size:13.5px}.cb span{font-size:10px}
   .gcap small,.gmeta{display:none}.gcap .tag{font-size:10px;padding:2px 6px}.gc .btn{font-size:11px;padding:0 6px}
   .sum td:first-child{white-space:nowrap}.sum th.sv,.sum td.sv{display:none}.sum th{font-size:11px}.sum td{padding:7px 4px}.big{margin:0 auto}}
+.plock{display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:14px 16px;border-radius:14px;background:#fff6da;border:1.5px solid #f1dc97;color:#7a5500}
+.plock svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;margin-top:1px}
+.plock b{display:block;font-size:15.5px;color:#5c4000}.plock span{display:block;font-size:13.5px;margin-top:2px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -164,7 +168,7 @@ button.lk2{cursor:pointer}.lk2 svg{width:14px;height:14px;fill:none;stroke:curre
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.4.2',PAGE_DEPLOYED='2026-11-30 00:53';
+const PAGE_VERSION='1.5.0',PAGE_DEPLOYED='2026-11-30 08:39';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -240,10 +244,11 @@ function cbar(){
   return `<nav class="cbar">${gs.map(g=>`<div class="cg"><span class="cgl">${g}학년</span>${S.d.classes.filter(c=>c.key[0]===g).map(c=>`<button class="cb ${c.key===S.sel?'on':''} ${c.key===S.d.me.key?'mine':''}" data-c="${c.key}"><b>${c.key}</b><span><i class="${c.banti.fid?'y':''}"></i>${doneOf(c)}/${S.d.events.length}</span></button>`).join('')}</div>`).join('')}</nav>
   <div class="lg"><span><i style="background:var(--ok)"></i>반티 올림</span><span><i style="background:#d7ded8"></i>아직</span><span>숫자 = 선수를 다 채운 종목</span>${S.d.me.key?'<span><i style="background:none;border:1.5px solid var(--ok);width:9px;height:9px"></i>우리 반</span>':''}</div>`;
 }
+const pfmt=s=>{if(!s)return '';const x=new Date(s+':00');return `${x.getMonth()+1}월 ${x.getDate()}일(${'일월화수목금토'[x.getDay()]})`;};
 function vCls(){
   const c=C(S.sel)||S.d.classes[0];S.sel=c.key;
   const evs=S.d.events;if(!evs.some(e=>e.key===S.ev))S.ev=evs[0]?evs[0].key:'';
-  const ev=evs.find(e=>e.key===S.ev),ed=c.edit,nm=nmOf(c),q=ev?qOf(ev,c.key):0;
+  const ev=evs.find(e=>e.key===S.ev),ed=c.edit,nm=nmOf(c),q=ev?qOf(ev,c.key):0,pe=ed&&S.d.pOk!==false;
   if(S.pick===null||S.pick.k!==c.key+ev.key)S.pick={k:c.key+ev.key,v:(c.players[ev.key]||[]).slice()};
   const P=S.pick.v,MAX=S.d.evMax==null?2:S.d.evMax;
   const other={};evs.forEach(e=>{if(e.key!==ev.key)(c.players[e.key]||[]).forEach(x=>(other[x]=other[x]||[]).push(e.key));});
@@ -258,8 +263,9 @@ function vCls(){
       ${c.banti.fid?savedTxt(c.banti.t,c.banti.by,S.fresh==='b'+c.key):''}</div>
     <div><h4>종목 선수</h4>
       <div class="evs">${evs.map(e=>{const n=(e.key===ev.key?P:(c.players[e.key]||[])).length,qq=qOf(e,c.key);return `<button data-e="${e.key}" class="${e.key===ev.key?'on':''} ${n>=qq?'full':''}">${esc(e.name)}<em>${n}/${qq}</em></button>`;}).join('')}</div>
-      <div class="pk ${ed?'':'ro'}">${P.map(x=>`<span>${esc(nm[x]||x)}${ed?`<button data-x="${x}" aria-label="빼기">×</button>`:''}</span>`).join('')||'<em>아직 아무도 없어요</em>'}</div>
-      ${ed?`<div class="ros">${c.roster.map(s=>{const on=P.includes(s.sid),o=other[s.sid]||[];const no=!on&&!!ev.grp&&o.some(k=>gOf[k]===ev.grp),cf=!on&&!no&&MAX>0&&o.length>=MAX;
+      ${ed&&!pe?`<div class="plock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><div><b>선수 명단은 ${esc(pfmt(S.d.pFrom))}부터 고를 수 있어요</b><span>기말고사 다음 날부터 선정해요. 그때까지는 보기만 할 수 있어요.</span></div></div>`:''}
+      <div class="pk ${pe?'':'ro'}">${P.map(x=>`<span>${esc(nm[x]||x)}${pe?`<button data-x="${x}" aria-label="빼기">×</button>`:''}</span>`).join('')||'<em>아직 아무도 없어요</em>'}</div>
+      ${pe?`<div class="ros">${c.roster.map(s=>{const on=P.includes(s.sid),o=other[s.sid]||[];const no=!on&&!!ev.grp&&o.some(k=>gOf[k]===ev.grp),cf=!on&&!no&&MAX>0&&o.length>=MAX;
         const mine=evs.filter(e=>(e.key===ev.key?P:(c.players[e.key]||[])).includes(s.sid));
         return `<button data-s="${s.sid}" class="${on?'on':no?'no':cf?'cf no':''}">${esc(s.name)}<small>${s.sid}</small>${mine.length?`<span class="evt">${mine.map(e=>`<i>${esc(e.name)}</i>`).join('')}</span>`:''}</button>`;}).join('')||'<div class="ro-note">이 반 학생 명단이 아직 없어요.</div>'}</div>
         <div class="rule">${esc(S.d.evRule||'')} · 줄 그은 학생은 고를 수 없어요</div>
