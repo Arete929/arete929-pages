@@ -1,0 +1,337 @@
+<!-- 파일명: banti.html | @version 1.6.1 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<title>반티·선수 등록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<!--
+  혜원 체육의 날 — 반티 사진 올리기 (학생용, GitHub Pages)
+  @version 1.6.1
+  [1.6.1] 마감됐는데 사진이 없으면 가운데 큰 칸에 «반티 올리는 시간이 마감되었어요» + «해당 학년의 체육 선생님께 찾아가 등록하도록 하세요.»
+  [1.6.0] 반티 사진을 올린 뒤 «꼭 담임 선생님께 제출 여부를 확인받으세요» — 올리자마자 대화상자, 올린 사진 아래에는 늘 초록 상자.
+  [1.5.5] 반티 올리기 마감 화면에도 «반드시 해당 학년 체육 선생님을 통해서 등록해야 합니다.» 빨간 띠.
+  [1.5.4] 안내에서 «1학년 기간이 끝난 뒤 … 순위는 가장 마지막» 문장 삭제.
+  [1.5.3] 강조 문구 «반드시 해당 학년 체육 선생님을 통해서 등록해야 합니다.»(빨간 띠 한 줄).
+  [1.5.2] 맨 위 안내: 기간이 지나면 «반드시 체육 선생님을 통해서 등록»을 빨간 띠로 강조.
+  [1.5.1] 1.5.0(첫 화면 OTP)을 되돌림 — 코드는 다시 두 번째 화면. 첫 화면 맨 위에 «학년 기간을 놓치면 1학년 기간 뒤에 올리고 순위는 가장 마지막» 안내.
+  [1.4.3] 머리글에 교표, 제목 글자 크게(26px).
+  [1.4.2] 배경 그림(처음 화면과 같은 bg_wide·bg_tall, 흰 막).
+  [1.4.1] 종목별 선수 등록 — 버튼만 두고 누르면 «종목 선정은 추후 안내됩니다»(PL_SOON).
+  [1.4.0] 종목·인원·규칙을 관리자 «종목 설정»에서 받는다(반마다 요구 인원, 묶음 규칙, 한 학생 종목 수).
+  [1.3.0] 학년별 참여 학급 수를 관리자 설정에서 받아 그 반만 보여 준다.
+  [1.2.0] 코드로 들어가면 먼저 큰 버튼 두 개(반티 사진 올리기 / 종목별 선수 등록)로 고른다 — 각각 열림·마감 상태를 함께 보여 준다. 안에서는 «‹ 처음 화면»으로 돌아온다.
+  [1.1.1] 반 버튼 «2반»이 두 줄로 꺾이던 것 — 늘 한 줄, 좁은 화면에서는 글자를 줄인다. 손가락으로 확대 가능(최대 5배).
+  [1.1.0] 코드로 들어간 뒤 «반티 사진»과 «선수 등록»(종목별로 나갈 친구 고르기)을 골라서. 반 고르기는 반티 시간과 상관없이 늘 된다.
+  [1.0.0] 반 고르기 → 초대 코드(OTP, 그 반 코드 자리수만큼 칸) → 사진 올리기.
+          학년별 여는·닫는 시각은 관리자 «설정 › 반티 올리기 시간». 사진은 학교 계정 «혜원핏 사진 창고»에 저장.
+          구글 주소 밖이라 만 13세 미만 구글 계정 차단에 걸리지 않는다(GAS 는 JSON API 로만 부른다).
+-->
+<style>
+:root{--blue:#1d4ed8;--blue-d:#173ea9;--blue-t:#e8eefc;--ok:#16884f;--ok-t:#e6f5ec;--warn:#b45a09;--warn-t:#fff3e2;--danger:#d63a48;
+  --ink:#17211b;--ink2:#2b3a30;--muted:#55645a;--muted2:#7d8a80;--line:#e3e8e3;--line2:#d7ded8;--bg:#f5f7f4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(img/bg_wide.webp) center/cover no-repeat}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(245,247,244,.72),rgba(245,247,244,.86) 45%,rgba(245,247,244,.92))}
+@media (orientation:portrait){body::before{background-image:url(img/bg_tall.webp)}}
+body{position:relative;z-index:0}
+body{font-family:Pretendard,-apple-system,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.5}
+button,input{font-family:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:16px 18px 14px;border-bottom:1px solid var(--line)}
+.top .mk{width:58px;height:58px;flex:none;filter:drop-shadow(0 3px 8px rgba(20,40,30,.16))}
+.top small{display:block;color:var(--blue);font-weight:800;font-size:13.5px}
+.top h1{margin:1px 0 0;font-size:26px;font-weight:900;letter-spacing:-.02em}
+.pad{padding:16px;flex:1}
+.loading{color:var(--muted2);text-align:center;padding:60px 16px}
+/* 학년 카드 */
+.lwarn{background:#fff3e2;border:1.5px solid #f3c98f;border-radius:14px;padding:11px 14px;margin-bottom:10px;font-size:13px;line-height:1.55;color:#7a3e05}.lwarn b{display:block;font-size:14.5px;color:#b45a09;margin-bottom:2px}.lwarn em{font-style:normal;font-weight:900;color:#d63a48}.lwarn strong{display:block;margin:5px 0 1px;font-weight:900;color:#fff;background:#d63a48;border-radius:8px;padding:5px 9px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.gh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.gh b{font-size:15px}
+.chip{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.chip.open{background:var(--ok-t);color:var(--ok)}.chip.soon{background:var(--warn-t);color:var(--warn)}.chip.end{background:#eceeec;color:var(--muted2)}
+.when{font-size:12.5px;color:var(--muted2);margin:-3px 0 9px}
+.cls{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.cls button{height:46px;min-width:0;padding:0 2px;border-radius:11px;border:1.5px solid var(--line2);background:#fff;font-weight:800;font-size:clamp(11px,3.7vw,15px);color:var(--ink2);cursor:pointer;white-space:nowrap;overflow:hidden;letter-spacing:-.02em}
+
+.cls button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.cls button .ck{font-size:.72em;margin-left:1px;color:var(--ok)}
+.cls button.on .ck{color:#fff}
+.cls button:disabled{background:#f1f3f1;color:#b4bdb6;border-color:#eceeec;cursor:default}
+.big{display:block;width:100%;height:54px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.big:disabled{background:#c3cde3;cursor:default}
+.note{font-size:12.5px;text-align:center;color:var(--muted2);margin:10px 0 0}
+/* 반 표시 */
+.who{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:22px}
+.who .k{width:46px;height:46px;border-radius:12px;background:var(--blue-t);color:var(--blue-d);display:grid;place-items:center;font-weight:900;font-size:16px;flex:none}
+.who p{margin:0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who>div:nth-child(2){min-width:0;flex:1}.who b{display:block;font-size:15px;color:var(--ink)}
+.who button{white-space:nowrap;flex:none;margin-left:auto;border:0;background:none;color:var(--blue);font-weight:700;font-size:13px;cursor:pointer;padding:8px 4px}
+/* OTP */
+.otpT{text-align:center;font-size:18px;font-weight:800;margin:0 0 4px}
+.otpS{text-align:center;font-size:13px;color:var(--muted);margin:0 0 18px}
+.otp{position:relative;display:flex;justify-content:center;gap:8px;margin:0 auto 10px;width:max-content;max-width:100%}
+.otp span{width:clamp(38px,12vw,52px);height:62px;border-radius:13px;background:#fff;border:2px solid var(--line2);display:grid;place-items:center;font-size:27px;font-weight:900;font-variant-numeric:tabular-nums}
+.otp span.f{border-color:var(--ink2)}
+.otp.focus span.cur{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-t)}
+.otp.focus span.cur:empty::after{content:"";width:2px;height:26px;background:var(--blue);animation:blink 1s steps(1) infinite}
+.otp.bad span{border-color:var(--danger);animation:shake .35s}
+.otp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;caret-color:transparent;color:transparent;background:transparent}
+@keyframes blink{50%{opacity:0}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.msg{text-align:center;font-size:13.5px;min-height:20px;margin-bottom:12px;color:var(--muted2)}
+.msg.err{color:var(--danger);font-weight:700}
+/* 사진 */
+.ph{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#e9ede9;display:grid;place-items:center;color:var(--muted2);font-weight:700;margin-bottom:10px;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph em{position:absolute;left:10px;top:10px;font-style:normal;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.92);color:var(--ink2);padding:4px 9px;border-radius:99px}
+.ph.endph{background:#fff;border:2px solid #d63a48}
+.endc{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:16px}.endc b{font-size:24px;font-weight:900;line-height:1.3;color:var(--ink)}.endc span{font-size:13.5px;color:var(--muted)}
+.endc strong{margin-top:6px;font-size:15px;font-weight:900;color:#fff;background:#d63a48;border-radius:12px;padding:10px 14px;line-height:1.45}
+.ph .empty{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ph .empty svg{width:64px;height:64px;fill:none;stroke:#b4bdb6;stroke-width:1.4}
+.savedat{font-size:12.5px;color:var(--muted2);text-align:center;margin:6px 0 14px;min-height:18px}
+.savedat.ok{color:var(--ok);font-weight:700}
+label.big{text-align:center;line-height:54px}
+label.big input{display:none}
+.hcheck{background:#e6f5ec;border:2px solid #16884f;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:13px;line-height:1.55;color:#14532d}.hcheck b{display:block;font-size:15.5px;font-weight:900;color:#16884f;margin-bottom:3px}
+.tip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:12px}
+.closed{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--muted)}
+.closed b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.closed .pe{display:block;margin-top:10px;font-weight:900;font-size:14px;color:#fff;background:#d63a48;border-radius:10px;padding:8px 10px}
+.vf{text-align:center;color:var(--muted2);font-size:11.5px;line-height:1.7;padding:22px 0 18px}
+.ov{position:fixed;inset:0;background:rgba(15,25,18,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.ov.show{display:flex}
+.dlg{background:#fff;border-radius:18px;width:min(380px,100%);padding:20px}
+.dlg p{margin:0 0 16px;font-size:16px;line-height:1.6;white-space:pre-wrap}
+.dlg .acts{display:flex;gap:8px}
+.dlg .acts button{flex:1;height:46px;border-radius:12px;border:0;font-weight:800;font-size:15px;cursor:pointer}
+.dlg .ok{background:var(--blue);color:#fff}.dlg .no{background:#eef1ee;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:all .2s ease-out;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.bar{height:6px;border-radius:99px;background:var(--blue-t);overflow:hidden;margin:4px 0 12px;display:none}
+.bar.show{display:block}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+/* 반티 / 선수 등록 고르기 */
+.mback{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 14px 0 10px;margin:-10px 0 12px;border:1.5px solid var(--line2);border-radius:999px;background:#fff;font-weight:800;font-size:13.5px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.menu{display:flex;flex-direction:column;gap:12px}
+.mcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line2);border-radius:18px;padding:18px 16px;cursor:pointer;color:var(--ink)}
+.mcard:active{transform:scale(.99)}
+.mcard .ic{width:54px;height:54px;border-radius:15px;background:var(--blue-t);display:grid;place-items:center;flex:none}
+.mcard .ic svg{width:30px;height:30px;fill:none;stroke:var(--blue);stroke-width:1.8}
+.mcard .tx{flex:1;min-width:0}
+.mcard b{display:block;font-size:18px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+.mcard p{margin:3px 0 0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard .chip{margin-top:7px;display:inline-block}
+.mcard .go{font-size:22px;color:var(--muted2);flex:none}
+.mcard.closed{background:#fafbfa}
+.mcard.closed .ic{background:#eceeec}.mcard.closed .ic svg{stroke:var(--muted2)}
+.mseg{display:flex;background:#e9ede9;border-radius:12px;padding:3px;margin:-8px 0 14px}
+.mseg button{flex:1;height:40px;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:14px;color:var(--muted);cursor:pointer}
+.mseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.mseg button em{font-style:normal;font-size:12px;color:var(--ok);margin-left:3px}
+/* 선수 등록 */
+.evpal{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.evpal::-webkit-scrollbar{height:0}
+.evpal button{flex:none;height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line2);background:#fff;font-weight:700;font-size:13.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.evpal button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.evpal button em{font-style:normal;font-weight:800;margin-left:4px;opacity:.85}
+.need{margin:10px 0 0;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+.need b{font-size:16px}
+.need .ok{color:var(--ok);font-weight:800}
+.picked{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:8px;border-radius:12px;background:var(--blue-t)}
+.picked span{height:30px;display:inline-flex;align-items:center;padding:0 11px;border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:700}
+.picked em{font-style:normal;color:var(--muted2);font-size:13px;align-self:center;padding-left:4px}
+.roster{margin:12px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.roster button{min-height:52px;border-radius:11px;border:1.5px solid var(--line2);background:#fff;font-weight:700;font-size:14px;color:var(--ink2);line-height:1.15;cursor:pointer;padding:4px}
+.roster button small{display:block;font-size:10.5px;color:var(--muted2);font-weight:600;margin-top:2px}
+.roster button.on{border-color:var(--blue);background:var(--blue-t);color:var(--blue-d)}
+.roster button.no{opacity:.4;text-decoration:line-through}
+.roster button.cf{border-color:#f1c27a;background:var(--warn-t)}
+.rule{margin:12px 0 0;font-size:12.5px;color:var(--warn);background:var(--warn-t);border-radius:10px;padding:9px 11px;line-height:1.5}
+.save{margin-top:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><img class="mk" src="img/logo.webp" alt="혜원여자중학교 교표" width="58" height="58"><div><small id="yr">혜원 체육의 날</small><h1 id="htitle">반티·선수 등록</h1></div></div>
+  <div class="pad" id="main"><div class="loading">불러오는 중…</div></div>
+  <footer class="vf"><span id="ft">반티·선수 등록</span> · v1.6.1 · 배포 <span id="dep">2026-11-29 23:42</span> (KST)<br>ⓒKIMJINHO</footer>
+</div>
+<div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true"><p id="dlgMsg"></p><div class="acts"><button class="no" id="dlgNo">취소</button><button class="ok" id="dlgOk">확인</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ss={get(k){try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+
+/* 구글 계정 쿠키 없이 부른다(크로스오리진 fetch) — POST 는 text/plain 이라 preflight 가 없다 */
+async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
+async function post(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});return r.json();}
+
+let dlgRes=null;
+function uiDialog(m,cancel){return new Promise(r=>{$('#dlgMsg').textContent=m;$('#dlgNo').style.display=cancel?'':'none';$('#ov').classList.add('show');dlgRes=r;setTimeout(()=>$('#dlgOk').focus(),30);});}
+function dlgClose(v){$('#ov').classList.remove('show');const r=dlgRes;dlgRes=null;r&&r(v);}
+$('#dlgOk').onclick=()=>dlgClose(true);$('#dlgNo').onclick=()=>dlgClose(false);
+document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('show'))return;if(e.key==='Enter'){e.preventDefault();dlgClose(true);}if(e.key==='Escape'){e.preventDefault();dlgClose(false);}});
+const uiAlert=m=>uiDialog(m,false), uiConfirm=m=>uiDialog(m,true);
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200);}
+
+const WK='일월화수목금토';
+/* '2026-11-20T18:00' → '11월 20일(금) 18:00' */
+function fmt(v){if(!v)return '';const m=v.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/);if(!m)return v;const d=new Date(+m[1],+m[2]-1,+m[3]);return `${+m[2]}월 ${+m[3]}일(${WK[d.getDay()]}) ${m[4]}`;}
+function whenText(g){if(g.state==='open')return g.to?fmt(g.to)+' 까지':'지금 올릴 수 있어요';
+  if(g.state==='soon')return fmt(g.from)+' 부터'+(g.to?' · '+fmt(g.to)+' 까지':'');
+  return g.to?fmt(g.to)+' 에 닫혔어요':'지금은 올릴 수 없어요';}
+const CHIP={open:['open','반티 올리기 열림'],soon:['soon','반티 곧 열려요'],end:['end','반티 마감']};
+
+let B=null;                                // bantiBoot
+const S={key:'',code:'',d:null,fresh:false,mode:'',ev:'',pick:null,pfresh:false};   // 고른 반·통과한 코드·사진 정보
+const saved=ss.get('sdb');if(saved){S.key=saved.key||'';S.code=saved.code||'';}
+
+/* ① 반 고르기 */
+function vPick(){
+  const h=[3,2,1].map(g=>{const st=B.grades[g]||{state:'end'},c=CHIP[st.state]||CHIP.end;
+    return `<div class="gcard"><div class="gh"><b>${g}학년</b><span class="chip ${c[0]}">${c[1]}</span></div><p class="when">${esc(whenText(st))}</p>
+      <div class="cls">${Array.from({length:Math.min(5,Math.max(1,+((B.classN||{})[g])||5))},(_,i)=>i+1).map(n=>{const k=g+'-'+n;return `<button data-k="${k}" class="${S.key===k?'on':''}">${n}반${B.done[k]?'<span class="ck">✓</span>':''}</button>`}).join('')}</div></div>`}).join('');
+  const sel=!!S.key,g1=(B.grades[1]||{}).to;
+  /* 맨 위 안내 — 학년 기간을 놓치면 1학년 기간이 끝난 뒤 올리고, 순위는 맨 마지막 */
+  const warn=`<div class="lwarn"><b>우리 학년 기간 안에 꼭 올려 주세요</b>기간이 지나면 반에서 직접 올릴 수 없어요. <strong>반드시 해당 학년 체육 선생님을 통해서 등록해야 합니다.</strong></div>`;
+  $('#main').innerHTML=warn+h+`<button class="big" id="go" ${sel?'':'disabled'}>${sel?S.key+' 반으로 계속':'우리 반을 눌러 주세요'}</button><p class="note">✓ 표시는 반티 사진을 이미 올린 반이에요<br>코드로 들어가면 반티 사진과 종목별 선수 등록을 할 수 있어요</p>`;
+  $('#main').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.key=b.dataset.k;vPick();});
+  $('#go').onclick=()=>{S.code='';vCode();};
+}
+function who(btn){const st=B.grades[S.key[0]]||{};
+  const sub=!S.d?whenText(st):S.mode==='banti'?'반티: '+whenText(st):S.mode==='players'?(S.d.repOpen?'선수 등록 열림':'선수 등록 마감'):'할 일을 골라 주세요';
+  return `<div class="who"><div class="k">${S.key}</div><div><b>${S.key[0]}학년 ${S.key[2]}반</b><p>${esc(sub)}</p></div><button id="back">${btn}</button></div>`;}
+
+/* ② 초대 코드 — 그 반 코드 자리수만큼 칸. 진짜 입력칸 하나를 칸들 위에 투명하게 덮는다(붙여넣기·자동완성도 된다) */
+function vCode(msg){
+  const n=B.codeLen[S.key]||5;
+  $('#main').innerHTML=who('반 바꾸기')+`<p class="otpT">초대 코드를 넣어 주세요</p><p class="otpS">선생님께 받은 숫자 ${n}자리</p>
+    <div class="otp" id="otp">${'<span></span>'.repeat(n)}<input id="oi" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="${n}" aria-label="초대 코드 ${n}자리"></div>
+    <div class="msg ${msg?'err':''}" id="msg">${esc(msg||'다 넣으면 저절로 확인해요')}</div>`;
+  $('#back').onclick=()=>{S.key='';ss.del('sdb');vPick();};
+  const box=$('#otp'),inp=$('#oi'),sp=[...box.querySelectorAll('span')];
+  let busy=false;
+  const paint=()=>{const v=inp.value;sp.forEach((s,i)=>{s.textContent=v[i]||'';s.classList.toggle('f',!!v[i]);s.classList.toggle('cur',i===Math.min(v.length,n-1)&&(v.length<n));});};
+  inp.oninput=async()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,n);box.classList.remove('bad');$('#msg').className='msg';$('#msg').textContent='다 넣으면 저절로 확인해요';paint();
+    if(inp.value.length===n&&!busy){busy=true;$('#msg').textContent='확인하는 중…';
+      try{const r=await post({a:'bantiLogin',key:S.key,code:inp.value});
+        if(!r.ok){busy=false;box.classList.add('bad');$('#msg').className='msg err';$('#msg').textContent=r.msg;setTimeout(()=>{inp.value='';paint();inp.focus();},450);return;}
+        S.code=inp.value;S.d=r;S.fresh=false;S.pick=null;S.mode='';S.pfresh=false;ss.set('sdb',{key:S.key,code:S.code});inp.blur();vMain();}
+      catch(e){busy=false;$('#msg').className='msg err';$('#msg').textContent='연결이 안 돼요. 다시 넣어 주세요.';inp.value='';paint();}}};
+  inp.onfocus=()=>{box.classList.add('focus');paint();};inp.onblur=()=>box.classList.remove('focus');
+  paint();setTimeout(()=>inp.focus(),60);
+}
+
+/* ③ 사진 올리기 */
+const PH={};
+async function photo(fid){if(!fid)return null;if(PH[fid])return PH[fid];
+  try{const r=await get('photo',{fid,size:'w1000'});if(r.ok){PH[fid]=`data:${r.mime};base64,${r.base64}`;return PH[fid];}}catch(e){}return null;}
+function vUp(){
+  const d=S.d,open=d.state==='open',has=!!d.banti.fid,endNo=d.state==='end'&&!has;   /* 마감됐는데 사진이 없으면 가운데 칸에 마감 안내 */
+  const shirt='<svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 01-8 0z"/></svg>';
+  $('#main').innerHTML=who('나가기')+mseg()+`
+    <div class="ph ${endNo?'endph':''}" id="ph">${has?'<span>사진 불러오는 중…</span>':endNo?`<div class="endc"><b>반티 올리는 시간이<br>마감되었어요</b><span>${esc(whenText(B.grades[S.key[0]]||{}))}</span><strong>해당 학년의 체육 선생님께<br>찾아가 등록하도록 하세요.</strong></div>`:`<div class="empty">${shirt}<span>아직 올린 사진이 없어요</span></div>`}</div>
+    <div class="bar" id="bar"><i></i></div>
+    <div class="savedat ${S.fresh?'ok':''}">${d.banti.time?(S.fresh?'✅ 저장됨 · ':'마지막 저장 · ')+esc(d.banti.time):''}</div>
+    ${has?`<div class="hcheck"><b>꼭 담임 선생님께 제출 여부를 확인받으세요</b>반티 사진은 체육도서부장이 올려요. 올린 뒤에는 이 화면을 담임 선생님께 보여 드리고 확인받아 주세요.</div>`:''}
+    ${open?`<label class="big">${has?'사진 바꾸기':'사진 올리기'}<input type="file" accept="image/*" id="bf"></label>`
+      :endNo?'':`<div class="closed"><b>${d.state==='soon'?'아직 올릴 시간이 아니에요':'반티 올리기가 마감되었어요'}</b>${esc(whenText(B.grades[S.key[0]]||{}))}${d.state==='soon'?'':'<strong class="pe">해당 학년의 체육 선생님께 찾아가 등록하도록 하세요.</strong>'}</div>`}
+    <div class="tip">• 반티 앞면이 잘 보이는 사진 1장<br>• 다시 올리면 앞 사진은 바뀌어요(마감 전까지)<br>• 큰 사진은 저절로 줄여서 올려요</div>`;
+  bindMain();
+  if(has)photo(d.banti.fid).then(s=>{const p=$('#ph');if(p&&s)p.innerHTML=`<em>지금 올라간 반티</em><img alt="${esc(S.key)} 반티" src="${s}">`;else if(p)p.innerHTML='<span>사진을 불러오지 못했어요</span>';});
+  const f=$('#bf');if(f)f.onchange=()=>up(f.files[0]);
+}
+function shrink(file,max=1400){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.86).split(',')[1]);};im.onerror=()=>rej(new Error('사진을 읽지 못했어요.'));im.src=fr.result;};fr.readAsDataURL(file);});}
+async function up(file){if(!file)return;
+  if(S.d.banti.fid&&!await uiConfirm('지금 반티 사진을 새 사진으로 바꿀까요?')){vUp();return;}
+  const bar=$('#bar'),bi=bar.querySelector('i'),lab=$('label.big');bar.classList.add('show');lab.style.pointerEvents='none';lab.firstChild.textContent='올리는 중…';
+  let p=5;bi.style.width=p+'%';const t=setInterval(()=>{p=Math.min(92,p+(92-p)*.08);bi.style.width=p+'%';},200);
+  try{const b64=await shrink(file);
+    const r=await post({a:'repBanti',key:S.key,code:S.code,b64,mime:'image/jpeg'});
+    clearInterval(t);
+    if(!r.ok){bar.classList.remove('show');await uiAlert(r.msg);vUp();return;}
+    bi.style.width='100%';PH[r.fid]='data:image/jpeg;base64,'+b64;S.d.banti={fid:r.fid,time:r.savedAt};S.fresh=true;B.done[S.key]=true;
+    setTimeout(async()=>{vUp();await uiAlert('반티 사진을 올렸어요.\n\n꼭 담임 선생님께 제출 여부를 확인받으세요.');},250);}
+  catch(e){clearInterval(t);bar.classList.remove('show');await uiAlert('올리지 못했어요. 다시 해 주세요.');vUp();}}
+
+/* 반티 / 선수 등록 */
+function mseg(){return `<button class="mback" data-m="">‹ 처음 화면</button>`;}
+/* 들어오면 먼저 할 일 고르기 — 나중에 마감되면 칩이 «마감»으로 바뀐다 */
+function vMenu(){
+  const d=S.d,st=B.grades[S.key[0]]||{state:d.state},bo=d.state==='open',c=CHIP[d.state]||CHIP.end;
+  const n=d.events.filter(e=>(d.players[e.key]||[]).length>=e.quota).length;
+  $('#main').innerHTML=who('나가기')+`<div class="menu">
+    <button class="mcard ${bo?'':'closed'}" data-m="banti"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 01-8 0z"/></svg></span>
+      <span class="tx"><b>반티 사진 올리기</b><p>${d.banti.fid?'✓ 올렸어요 · '+esc(d.banti.time):'아직 안 올렸어요'}</p><span class="chip ${c[0]}">${c[1]}</span></span><span class="go">›</span></button>
+    <button class="mcard ${d.repOpen&&!PL_SOON?'':'closed'}" data-m="players"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4a3.5 3.5 0 010 7M21.5 20a6.5 6.5 0 00-4-6"/></svg></span>
+      <span class="tx"><b>종목별 선수 등록</b><p>${PL_SOON?'종목 선정은 추후 안내됩니다':n+'/'+d.events.length+' 종목 다 골랐어요'+(d.savedAt?' · '+esc(d.savedAt):'')}</p><span class="chip ${PL_SOON?'soon':d.repOpen?'open':'end'}">${PL_SOON?'추후 안내':d.repOpen?'선수 등록 열림':'선수 등록 마감'}</span></span><span class="go">›</span></button>
+  </div><p class="note">마감된 것도 들어가서 볼 수 있어요</p>`;
+  bindMain();}
+function bindMain(){
+  $('#back').onclick=()=>{S.d=null;S.code='';S.mode='';ss.del('sdb');$('#htitle').textContent='반티·선수 등록';B&&boot(false);};
+  $('#main').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m==='players'&&PL_SOON){uiAlert('종목 선정은 추후 안내됩니다.');return;}S.mode=b.dataset.m;S.pick=null;S.fresh=false;S.pfresh=false;vMain();scrollTo(0,0);});}
+/* 종목 선수 등록은 아직 열지 않는다 — 열 때 false 로 */
+const PL_SOON=true;
+function vMain(){
+  $('#htitle').textContent=S.mode==='players'?'선수 등록':S.mode==='banti'?'반티 사진 올리기':'반티·선수 등록';
+  if(S.mode==='players')vPlayers();else if(S.mode==='banti')vUp();else vMenu();}
+const EVN=k=>(S.d.events.find(e=>e.key===k)||{name:k}).name;
+function vPlayers(){
+  const d=S.d;if(!S.ev||!d.events.some(e=>e.key===S.ev))S.ev=d.events[0].key;
+  const ev=d.events.find(e=>e.key===S.ev);
+  if(S.pick===null)S.pick=(d.players[ev.key]||[]).slice();
+  const other={};d.events.forEach(e=>{if(e.key!==ev.key)(d.players[e.key]||[]).forEach(x=>(other[x]=other[x]||[]).push(e.key));});
+  const gOf={};d.events.forEach(e=>gOf[e.key]=e.grp);const MAX=d.evMax==null?2:d.evMax;
+  const mates=ev.grp?d.events.filter(e=>e.key!==ev.key&&e.grp===ev.grp).map(e=>e.name):[];
+  const nm={};d.roster.forEach(x=>nm[x.sid]=x.name);
+  const left=ev.quota-S.pick.length;
+  $('#main').innerHTML=who('나가기')+mseg()+`<div class="evpal">${d.events.map(e=>`<button data-e="${e.key}" class="${e.key===ev.key?'on':''}">${esc(e.name)}<em>${(e.key===ev.key?S.pick:(d.players[e.key]||[])).length}/${e.quota}</em></button>`).join('')}</div>
+    <div class="need"><span>${esc(ev.name)} <b class="num">${S.pick.length}/${ev.quota}</b></span>${left===0?'<span class="ok">다 골랐어요</span>':left>0?`<span>${left}명 더</span>`:''}</div>
+    <div class="picked">${S.pick.map(x=>`<span>${esc(nm[x]||x)}</span>`).join('')||'<em>아래에서 나갈 친구를 눌러요</em>'}</div>
+    ${d.roster.length?`<div class="roster">${d.roster.map(x=>{const on=S.pick.includes(x.sid),o=other[x.sid]||[];const no=!on&&!!ev.grp&&o.some(k=>gOf[k]===ev.grp),cf=!on&&!no&&MAX>0&&o.length>=MAX;
+      return `<button data-s="${x.sid}" class="${on?'on':no?'no':cf?'cf':''}" ${no?'disabled':''}>${esc(x.name)}<small>${x.sid.slice(2)}번${o.length?' · '+o.map(EVN).join('·'):''}</small></button>`}).join('')}</div>`:'<div class="closed" style="margin-top:12px">아직 우리 반 명단이 없어요. 체육 선생님께 말씀드려 주세요.</div>'}
+    <div class="rule">한 사람은 최소 1종목${MAX>0?', 최대 '+MAX+'종목':''}!${d.evRule&&d.evRule.indexOf(' — ')>0?' '+esc(d.evRule.split(' — ')[1])+'만 나갈 수 있어요.':''}${mates.length?` 줄 그은 친구는 같은 묶음(${esc(mates.join('·'))})에 이미 들어가 있어요.`:''}</div>
+    ${d.repOpen?`<button class="big save" id="psave">${esc(ev.name)} 저장</button>`:'<div class="closed" style="margin-top:12px"><b>선수 등록이 마감되었어요</b>바꿀 게 있으면 체육 선생님께 말씀드려 주세요.</div>'}
+    <div class="savedat ${S.pfresh?'ok':''}" style="margin-top:8px">${d.savedAt?(S.pfresh?'✅ 저장됨 · ':'마지막 저장 · ')+esc(d.savedAt):''}</div>`;
+  bindMain();
+  $('#main').querySelectorAll('[data-e]').forEach(b=>b.onclick=async()=>{
+    const cur=(d.players[ev.key]||[]).slice().sort().join(),now=S.pick.slice().sort().join();
+    if(cur!==now&&d.repOpen&&!await uiConfirm(`«${ev.name}»에서 고른 것을 아직 저장하지 않았어요.\n저장하지 않고 다른 종목으로 갈까요?`))return;
+    S.ev=b.dataset.e;S.pick=null;S.pfresh=false;vPlayers();});
+  $('#main').querySelectorAll('.roster button').forEach(b=>b.onclick=()=>{const x=b.dataset.s;
+    if(S.pick.includes(x))S.pick=S.pick.filter(y=>y!==x);
+    else{if(S.pick.length>=ev.quota){toast(ev.name+'은(는) '+ev.quota+'명까지예요');return;}if(b.classList.contains('cf')){toast('이미 '+MAX+'종목에 나가요');return;}S.pick.push(x);}
+    S.pfresh=false;vPlayers();});
+  const sv=$('#psave');sv&&(sv.onclick=async()=>{
+    if(S.pick.length<ev.quota&&!await uiConfirm(`${ev.name}은(는) ${ev.quota}명인데 ${S.pick.length}명만 골랐어요.\n이대로 저장할까요? (나중에 더 넣을 수 있어요)`))return;
+    sv.disabled=true;sv.textContent='저장 중…';
+    try{const r=await post({a:'repSave',key:S.key,code:S.code,ev:ev.key,sids:S.pick});
+      if(!r.ok){sv.disabled=false;sv.textContent=ev.name+' 저장';uiAlert(r.msg);return;}
+      r.state=d.state;r.from=d.from;r.to=d.to;r.events=r.events||d.events;r.evMax=r.evMax==null?d.evMax:r.evMax;r.evRule=r.evRule||d.evRule;r.banti=d.banti;
+      S.d=r;S.pick=null;S.pfresh=true;toast('✅ 저장됨');vPlayers();}
+    catch(e){sv.disabled=false;sv.textContent=ev.name+' 저장';uiAlert('연결이 안 돼요. 다시 눌러 주세요.');}});
+}
+
+/* 시작 — 새로고침해도 같은 탭에서는 반·코드를 기억한다 */
+async function boot(resume){
+  $('#main').innerHTML='<div class="loading">불러오는 중…</div>';
+  try{B=await get('bantiBoot');if(!B.ok)throw new Error(B.msg);}
+  catch(e){$('#main').innerHTML='<div class="loading">연결이 안 돼요. 잠시 뒤 새로고침해 주세요.</div>';return;}
+  $('#yr').textContent=B.year+' 혜원 체육의 날';
+  if(resume&&S.key&&S.code){try{const r=await post({a:'bantiLogin',key:S.key,code:S.code});if(r.ok){S.d=r;vMain();return;}}catch(e){}ss.del('sdb');S.code='';}
+  vPick();
+}
+new MutationObserver(()=>{const h=$('#htitle'),f=$('#ft');if(f.textContent!==h.textContent)f.textContent=h.textContent;document.title=h.textContent;}).observe($('#htitle'),{childList:true,characterData:true,subtree:true});
+boot(true);
+</script>
+</body>
+</html>
