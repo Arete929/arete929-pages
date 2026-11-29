@@ -50,15 +50,19 @@ footer{background:var(--panel);border-top:1px solid var(--line);padding-block:8p
 .res{display:none;position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:44px;width:min(300px,calc(100% - 24px));background:rgba(20,23,28,.9);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px}.res.on{display:block}.res b{display:block;font-size:14px;margin-bottom:6px}.res .row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}.res .rk{font-weight:800;width:28px}.res .tn{font-weight:800;width:38px}.res .tt{color:var(--sub);width:48px}.res em{font-style:normal;font-weight:800;font-size:12px;margin-left:auto}.res .ok{color:#3ddc84}.res .mid{color:var(--accent)}.res .no{color:var(--faint)}.res p{margin:6px 0 0;color:var(--sub);font-size:12px}.rb{margin-left:auto;flex:none;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;min-height:34px}.rules{position:absolute;inset:0;z-index:20;background:rgba(14,16,19,.94);overflow:auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 24px}.rules[hidden]{display:none}.rules .in{max-width:640px;margin:0 auto}.rules h2{font-size:18px;margin:0 0 4px}.rules .pt{display:inline-block;font-size:13px;font-weight:800;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:3px 10px;margin:4px 0 12px}.rules ul{margin:0;padding-left:20px}.rules li{margin:0 0 9px;color:var(--ink);font-size:15px;line-height:1.55}.rules .x{float:right;border:1px solid var(--line);background:#20242b;border-radius:10px;padding:6px 12px;font-weight:700;min-height:38px}.rules .src{color:var(--sub);font-size:12.5px;margin-top:10px}
 @media (max-width:600px){ .cap{min-height:0} .cap p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45} .cap b{font-size:15px} footer{gap:6px;padding-block:6px calc(6px + env(safe-area-inset-bottom,0px))} .hint{font-size:10.5px;padding:3px 8px;opacity:.85} }
 
-/* LAND — 높이가 낮은 가로 화면(폰 가로·전체화면): 3D 는 왼쪽 크게, 단계 설명·단추는 오른쪽 세로 칸(잘리지 않게) */
+/* LAND — 높이가 낮은 가로 화면(폰 가로·전체화면): 3D 는 왼쪽 넓게, 단추는 오른쪽 끝 좁은 세로 칸에 한 줄씩(잘리지 않게) */
 @media (orientation:landscape) and (max-height:560px){
   .wrap{flex-direction:row}
   header{display:none}
   #stage{flex:1;min-width:0}
-  footer{flex:none;width:min(44%,360px);border-top:0;border-left:1px solid var(--line);overflow-y:auto;justify-content:flex-start;padding-top:10px;padding-right:max(12px,env(safe-area-inset-right,0px))}
-  .cap{min-height:0}.cap p{-webkit-line-clamp:5}
-  .ctl{gap:5px}.ctl .b{padding:6px 9px;font-size:12.5px;min-height:36px}.seg button{padding:6px 8px;font-size:12px;min-height:36px}.sp{display:none}
-  .hint{display:none}
+  footer{flex:none;width:150px;border-top:0;border-left:1px solid var(--line);overflow-y:auto;justify-content:flex-start;gap:6px;padding:8px max(8px,env(safe-area-inset-right,0px)) 8px 8px}
+  footer>*{flex:none}footer{scrollbar-width:thin}
+  .cap{min-height:0}.cap .k{font-size:10.5px}.cap b{font-size:12.5px;line-height:1.3}
+  .dots{gap:3px}.dots button{height:5px;min-width:4px}
+  .ctl{flex-direction:column;align-items:stretch;gap:5px}
+  .ctl .b{width:100%;padding:5px 6px;font-size:12px;min-height:32px;text-align:center}.ctl .b.pri{min-width:0}
+  .ctl .seg{flex-direction:column;display:flex;width:100%}.seg button{width:100%;padding:5px 6px;font-size:11.5px;min-height:28px;text-align:center}
+  .sp{display:none}.hint{display:none}
 }
 </style>
 <div class="wrap">
