@@ -1,4 +1,4 @@
-<!-- 파일명: teacher.html | @version 1.5.0 -->
+<!-- 파일명: teacher.html | @version 1.6.0 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 담임교사 학급 관리 (교사용, GitHub Pages)
-  @version 1.5.0
+  @version 1.6.0
+  [1.6.0] «종목 설명» 탭 — 학생 안내의 종목 설명(경기 방법·배점·3D 시연)을 화면 안에(rules.html?embed=1).
   [1.5.0] 선수 명단 고르기를 12/10(목)부터(기말고사 다음 날) — 그 전엔 자물쇠 안내만, 학생 단추·저장 숨김. 마스터 코드는 언제나.
   [1.4.2] 반별 자세히의 반티 사진 칸을 세로형(3:4)으로 — 반티 사진은 대부분 세로가 조금 길다.
   [1.4.1] OTP 칸에 넣은 숫자가 점 대신 그대로 보이게.
@@ -159,6 +160,7 @@ button.lk2{cursor:pointer}.lk2 svg{width:14px;height:14px;fill:none;stroke:curre
 .plock{display:flex;gap:12px;align-items:flex-start;margin:10px 0;padding:14px 16px;border-radius:14px;background:#fff6da;border:1.5px solid #f1dc97;color:#7a5500}
 .plock svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;margin-top:1px}
 .plock b{display:block;font-size:15.5px;color:#5c4000}.plock span{display:block;font-size:13.5px;margin-top:2px;line-height:1.45}
+.rulesp{padding:0;overflow:hidden}.rulesp iframe{display:block;width:100%;height:max(620px,calc(100vh - 40px));height:max(620px,calc(100dvh - 40px));border:0;background:#f5f7f4}
 </style>
 </head>
 <body>
@@ -168,7 +170,7 @@ button.lk2{cursor:pointer}.lk2 svg{width:14px;height:14px;fill:none;stroke:curre
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.5.0',PAGE_DEPLOYED='2026-11-30 08:39';
+const PAGE_VERSION='1.6.0',PAGE_DEPLOYED='2026-11-30 08:45';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -230,13 +232,16 @@ function vMain(){
   const d=S.d,me=d.me,ms=me.role==='master';
   $('#app').innerHTML=`<header class="top"><img class="mk" src="img/logo.webp" alt="혜원여자중학교 교표" width="46" height="46"><div class="t"><small>${esc(d.year)} 혜원 체육의 날</small><b id="apptitle">담임교사 학급 관리</b><span class="ver">v${PAGE_VERSION}</span></div>
     <div class="me"><div><b>${esc(me.name)}</b><small>${ms?'마스터 코드로 들어옴':'반 대표 코드로 들어옴'}</small></div><span class="tag ${ms?'ms':'ed'}">${ms?'모든 반 편집':me.key+' 편집 · 다른 반 보기'}</span><button id="out">나가기</button></div></header>
-  <main><div class="tabs">${[['cls','반별 자세히'],['gal','반티 모아 보기'],['sum','선수 현황 표']].map(t=>`<button data-t="${t[0]}" class="${S.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}<button class="lnk" id="re">새로 고침</button></div>
+  <main><div class="tabs">${[['cls','반별 자세히'],['gal','반티 모아 보기'],['sum','선수 현황 표'],['rules','종목 설명']].map(t=>`<button data-t="${t[0]}" class="${S.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}<button class="lnk" id="re">새로 고침</button></div>
   <div id="body"></div>${foot()}</main>`;
   $('#out').onclick=async()=>{if(!await uiConfirm('나갈까요? 다시 들어오려면 코드를 넣어야 해요.'))return;ss.del('sdt');S.auth=null;S.d=null;S.pick=null;vGate();};
   $('#app').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;vMain();scrollTo(0,0);});
   $('#re').onclick=()=>reload(true);
-  ({cls:vCls,gal:vGal,sum:vSum})[S.tab]();
+  ({cls:vCls,gal:vGal,sum:vSum,rules:vRules})[S.tab]();
 }
+/* 종목 설명 — 학생 안내의 종목 설명 화면을 그대로(경기 방법·배점·3D 시연) */
+function vRules(){const u=/arete929\.kr$/.test(location.hostname)?'https://26pe.arete929.kr/rules.html?embed=1':'rules.html?embed=1';
+  $('#body').innerHTML=`<section class="panel rulesp"><iframe src="${u}" title="종목 설명" allow="fullscreen" allowfullscreen loading="lazy"></iframe></section>`;}
 async function reload(say){try{const r=await post({a:'tData',key:S.auth.key,code:S.auth.code});if(!r.ok){await uiAlert(r.msg);ss.del('sdt');S.auth=null;vGate();return;}S.d=r;S.pick=null;vMain();if(say)toast('새로 불러왔어요');}catch(e){toast('연결이 안 돼요');}}
 
 function cbar(){
