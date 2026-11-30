@@ -1,4 +1,4 @@
-<!-- 파일명: index.html | @version 1.6.1 -->
+<!-- 파일명: index.html | @version 1.6.2 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 학생 배부용 링크 모음 (GitHub Pages, 코드 없이 누구나)
-  @version 1.6.1
+  @version 1.6.2
+  [1.6.2] «응원 음원 추천» 단추 → 노래 추천하기 화면부터 바로 열림(app.html?tab=song&add=1).
   [1.6.1] 반티 갤러리 사진이 잘리지 않게(contain).
   [1.6.0] 반티 갤러리 학년별 공개 — 그 학년 반티 올리기 시작 시각(3학년 11/30·2학년 12/2·1학년 12/4 아침 8시)부터 보이고, 그 전엔 «공개 전 · 언제 열려요».
   [1.6.0] 처음 화면에 «응원 음원 추천» 큰 단추. 하단 메뉴는 잠시 숨김(HIDE_TABS — 나중에 다시 연다).
@@ -97,7 +98,7 @@ button{font-family:inherit}
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.6.1',PAGE_DEPLOYED='2026-11-30 09:34';
+const PAGE_VERSION='1.6.2',PAGE_DEPLOYED='2026-11-30 19:33';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -119,7 +120,7 @@ function vHome(){
   <div class="links">
     <a class="lk" href="rules.html"><span class="ic"><svg viewBox="0 0 24 24">${IC.rules}</svg></span><span><b>종목 설명</b><span>5종목 경기 방법 · 배점 · 3D로 미리 보기</span></span><span class="go">›</span></a>
     <button class="lk" data-go="banti"><span class="ic"><svg viewBox="0 0 24 24">${IC.banti}</svg></span><span><b>반티 갤러리</b><span>${bantiSub()}</span></span><span class="go">›</span></button>
-    <a class="lk" href="app.html?tab=song"><span class="ic"><svg viewBox="0 0 24 24">${IC.song}</svg></span><span><b>응원 음원 추천</b><span>체육의 날에 틀고 싶은 노래 추천 · 하트 누르기</span></span><span class="go">›</span></a>
+    <a class="lk" href="app.html?tab=song&add=1"><span class="ic"><svg viewBox="0 0 24 24">${IC.song}</svg></span><span><b>응원 음원 추천</b><span>체육의 날에 틀고 싶은 노래 추천 · 하트 누르기</span></span><span class="go">›</span></a>
   </div>${foot()}`;
   $('#app').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go;});
 }
