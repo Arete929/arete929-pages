@@ -1,0 +1,207 @@
+<!-- 파일명: v1.0.2_넷볼큰잔치_포스터.html | @version 1.0.2 | 링크제 설명 상자 뺌 · 주소 끝 #p=…&print=1 이면 열리자마자 인쇄 창 | (1.0.1) 제목 «학급대항 넷볼 큰잔치»로 | 2학년 학급대항 넷볼 큰잔치(링크제) A4 포스터 — 빅발리볼대회 포스터(v1.4.0)와 같은 틀. 화면 위 «자리 넣기»에서 ①~⑤에 반을 고르면 오각형·예선 일정이 채워지고 바로 인쇄. 주소 끝 #p=2-1,2-3,... 로도 채울 수 있음 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>넷볼 큰잔치 포스터</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=block">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--paper:#fff;--line:rgba(0,0,0,.16);--teal:#0B97A0;--coral:#E2483A;--t2:#555;--t3:#888;
+  --disp:"Black Han Sans","Pretendard Variable",sans-serif;--font:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#555;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--font);color:#111;word-break:keep-all}
+@media print{html,body{background:#fff}.ctl{display:none!important}.wrap{padding:0!important}}
+.wrap{padding:18px 0 40px}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:var(--paper);margin:0 auto}
+
+/* ── 자리 넣기 (화면에만) ── */
+.ctl{width:210mm;margin:0 auto 14px;background:#fff;border-radius:12px;padding:14px 16px;font-family:var(--font);display:flex;flex-direction:column;gap:10px}
+.ctl h2{font-size:15px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctl h2 small{font-size:12.5px;font-weight:500;color:var(--t2)}
+.rows{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.row{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.row .n{font-family:var(--disp);font-size:18px;text-align:center;color:var(--teal)}
+.row .n small{display:block;font-family:var(--font);font-size:10.5px;color:var(--t2);font-weight:600}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.pal button{font:700 12px var(--font);padding:6px 0;border-radius:6px;border:1px solid #ccc;background:#fff;color:#111;cursor:pointer}
+.pal button.on{color:#fff;border-color:transparent}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.acts button{font:700 13.5px var(--font);padding:8px 16px;border-radius:999px;border:1.5px solid #bbb;background:#fff;cursor:pointer}
+.acts .pr{background:#111;color:#fff;border-color:#111}
+.acts span{font-size:12.5px;color:var(--t2)}
+.ctl button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* 반 색 — 대진 추첨 페이지와 같게: 1반 빨강 · 2반 노랑 · 3반 파랑 · 4반 초록 · 5반 보라 */
+.k1{--kc:#e0393e}.k2{--kc:#e8a300}.k3{--kc:#2c6be0}.k4{--kc:#23974f}.k5{--kc:#8646d4}
+.pal button.on{background:var(--kc)}
+
+/* ── 위쪽 ── */
+.top{position:absolute;left:14mm;top:13mm;z-index:2;width:56mm}
+.top .ey{font-weight:800;font-size:10.5pt;letter-spacing:.04em;line-height:1.6}
+.top .dt{font-family:var(--disp);font-size:17pt;line-height:1.25;margin-top:8mm}
+.top .dt small{display:block;font-family:var(--font);font-weight:600;font-size:8.5pt;color:var(--t2);margin-top:1.5mm;line-height:1.5}
+.how{position:absolute;left:14mm;top:60mm;z-index:2;width:52mm;background:#E6F5F6;border-left:1.6mm solid var(--teal);padding:2.6mm 3mm;font-size:9pt;font-weight:700;line-height:1.55}
+.how b{display:inline-block;font-family:var(--disp);font-weight:400;font-size:12pt;color:#fff;background:var(--teal);padding:.6mm 2.4mm;border-radius:1mm;margin-bottom:1.4mm}
+.how em{font-style:normal;color:var(--teal)}
+
+/* ── 오각형 ── */
+.pent{position:absolute;left:74mm;top:5mm;width:122mm;height:106mm;z-index:1}
+.pent svg{width:100%;height:100%;overflow:visible}
+.pent .ln{stroke:var(--teal);stroke-width:2.2}
+.pent .dg{stroke:#cfd6d6;stroke-width:.7;stroke-dasharray:3 3}
+.pent .gl{font-family:var(--font);font-weight:800;font-size:5.6px;fill:#111;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:2.4px}
+.pent .gd{font-family:var(--font);font-weight:600;font-size:4.4px;fill:var(--t2);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:2.2px}
+.pent .vx circle{fill:#fff;stroke:#b9c4c4;stroke-width:1;stroke-dasharray:2.4 2}
+.pent .vx.f circle{fill:var(--kc);stroke:none}
+.pent .vx .no{font-family:var(--font);font-weight:800;font-size:5px;fill:var(--t3);text-anchor:middle;dominant-baseline:central}
+.pent .vx .cl{font-family:var(--disp);font-size:11px;fill:#c3cccc;text-anchor:middle;dominant-baseline:central}
+.pent .vx.f .no{fill:#fff;opacity:.85}
+.pent .vx.f .cl{fill:#fff}
+
+/* ── 제목 ── */
+.ttl{position:absolute;left:14mm;right:14mm;top:110mm;z-index:2}
+.ttl .yr{font-family:var(--disp);font-size:27pt;line-height:1;color:var(--teal)}
+.ttl h1{font-family:var(--disp);font-weight:400;font-size:84pt;line-height:1;letter-spacing:-.02em;margin-top:2.5mm}
+.ttl .bar{width:30mm;height:2mm;background:var(--teal);margin-top:4mm}
+.ttl .tag{margin-top:3mm;font-size:13pt;font-weight:700;line-height:1.6}
+.ttl .tag em{font-style:normal;color:var(--coral)}
+.ttl .tag .s2{color:var(--t2);font-weight:500;font-size:10.5pt;margin-left:2mm}
+
+/* ── 예선 일정 ── */
+.sch{position:absolute;left:14mm;right:14mm;top:174mm}
+.sh{display:flex;align-items:baseline;justify-content:space-between;border-top:.6mm solid #111;padding-top:2.6mm}
+.sh h2{font-family:var(--disp);font-weight:400;font-size:17pt}
+.sh h2 small{font-family:var(--font);font-weight:600;font-size:9pt;color:var(--t2);margin-left:2.5mm}
+.sh .lg{font-size:8.5pt;color:var(--t2);font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:6mm;margin-top:3.2mm}
+.day h3{font-family:var(--disp);font-weight:400;font-size:15pt;color:var(--teal);line-height:1;padding-bottom:2mm;border-bottom:.35mm solid var(--line)}
+.day h3 small{font-family:var(--font);font-size:9pt;font-weight:700;color:#111;margin-left:1.2mm}
+.g{padding:1.6mm 0 1.8mm;border-bottom:.35mm solid var(--line)}
+.g .m{display:flex;justify-content:space-between;font-size:8pt;color:var(--t2);font-weight:600;line-height:1.3}
+.g .m b{color:#111;font-weight:800}
+.g .vs{font-family:var(--disp);font-size:17pt;line-height:1.15;margin-top:.6mm;display:flex;align-items:baseline;gap:2mm}
+.g .vs i{font-style:normal;font-family:var(--font);font-weight:800;font-size:8pt;color:var(--coral)}
+.g .vs .e{color:#b5bcbc}
+.g .w{margin-top:.5mm;font-size:8pt;font-weight:600;color:var(--t2)}
+.off{padding:1.8mm 0;border-bottom:.35mm dashed #bbb;font-size:8.3pt;font-weight:600;color:var(--t3);line-height:1.45}
+.fin{margin-top:3mm;border-top:1.4mm solid var(--coral);padding-top:2.4mm}
+.fin .k{font-family:var(--disp);font-size:13pt;color:var(--coral);line-height:1}
+.fin .d{font-size:8.5pt;font-weight:700;margin-top:1.6mm;line-height:1.45}
+.fin .vs{font-family:var(--disp);font-size:16pt;line-height:1.2;margin-top:1.4mm}
+.fin .vs i{font-style:normal;font-family:var(--font);font-weight:800;font-size:8pt;color:var(--coral);margin:0 1.2mm}
+
+/* ── 경기 방식 ── */
+.rule{position:absolute;left:14mm;right:14mm;bottom:14mm;display:grid;grid-template-columns:1.25fr 1.1fr .9fr;column-gap:6mm;border-top:.35mm solid var(--line);padding-top:3.4mm}
+.rule div{font-size:8.3pt;line-height:1.55;color:var(--t2);font-weight:500}
+.rule b{display:block;font-family:var(--disp);font-weight:400;font-size:10.5pt;color:#111;margin-bottom:.8mm}
+.rule em{font-style:normal;color:#111;font-weight:700}
+.foot{position:absolute;left:14mm;right:14mm;bottom:6.5mm;font-size:7.5pt;color:var(--t3);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="ctl" aria-label="자리 넣기">
+    <h2>자리 넣기 <small>추첨한 꼭짓점 ①~⑤에 반을 고르면 포스터가 바로 바뀝니다 · 이 상자는 인쇄되지 않아요</small></h2>
+    <div class="rows" id="rows"></div>
+    <div class="acts"><button class="pr" id="print" type="button">인쇄하기 (A4)</button><button id="clear" type="button">자리 모두 비우기</button><span id="msg"></span></div>
+    <div style="font-size:11.5px;color:#888;text-align:center;line-height:1.6">넷볼 큰잔치 포스터 · v1.0.2 · 배포 2026-12-02 19:08 (KST)<br>ⓒKIMJINHO</div>
+  </section>
+
+  <div class="page">
+    <div class="pent" id="pent"></div>
+    <div class="top">
+      <div class="ey">혜원여자중학교<br>2학년</div>
+      <div class="dt">12.11 금<br>— 12.16 수<small>아침시간 · 방과후<br>체육관</small></div>
+    </div>
+
+    <div class="ttl">
+      <div class="yr">2026학년도 학급대항</div>
+      <h1>넷볼 큰잔치</h1>
+      <div class="bar"></div>
+      <p class="tag">공은 손에서 손으로, <em>응원은 반에서 반으로.</em> <span class="s2">반마다 8명 — 전반 10분, 후반 10분</span></p>
+    </div>
+
+    <section class="sch">
+      <div class="sh"><h2>예선 일정<small>5개 반 링크제 5경기</small></h2><div class="lg">아침 경기 08:10 시작 · 체육관</div></div>
+      <div class="cols" id="cols"></div>
+    </section>
+
+    <div class="rule">
+      <div><b>경기 방식</b>반마다 2경기, 오각형에서 <em>이웃한 두 반</em>과 한 번씩.<br>예선 <em>1위와 2위</em>가 결승에서 만납니다.</div>
+      <div><b>선수 · 경기 시간</b>반마다 <em>8명</em>(후보 포함), 코트에 7명.<br><em>전반 10분 · 쉬는 시간 3분 · 후반 10분</em></div>
+      <div><b>순위 정하기</b>① 승점 ② 승자승<br>③ 득실</div>
+    </div>
+    <div class="foot"><span>혜원여자중학교 2학년 체육</span><span>경기 시각은 경기 시작 시각입니다</span></div>
+  </div>
+</div>
+
+<script>
+var CLS=['2-1','2-2','2-3','2-4','2-5'];
+/* 예선 — [경기, 요일칸, 시간, 자리A, 자리B] · 같은 날 두 경기는 서로 다른 네 반 */
+var G=[[1,0,'아침시간',1,2,'08:10'],[2,0,'방과후',3,4,'15:30'],[3,1,'방과후',4,5,'15:30'],[4,2,'아침시간',2,3,'08:10'],[5,2,'방과후',5,1,'16:30']];
+var D=[['12.11','금'],['12.14','월'],['12.15','화']];
+var DS=['12.11 금 08:10','12.11 금 15:30','12.14 월 15:30','12.15 화 08:10','12.15 화 16:30'];
+var P=['','','','',''];
+function load(){
+  var h=(location.hash.match(/p=([^&]*)/)||[])[1];
+  if(h){var a=decodeURIComponent(h).split(',');for(var i=0;i<5;i++)P[i]=CLS.indexOf(a[i])>=0?a[i]:'';return;}
+  try{var s=JSON.parse(localStorage.getItem('nb_poster_p')||'null');if(s&&s.length===5)P=s.map(function(v){return CLS.indexOf(v)>=0?v:'';});}catch(e){}
+}
+function save(){try{localStorage.setItem('nb_poster_p',JSON.stringify(P));}catch(e){}}
+var kn=function(c){return c?'k'+c.split('-')[1]:'';};
+var nm=function(i){return P[i-1]||'';};
+var circ=['①','②','③','④','⑤'];
+
+function rows(){
+  var h='';
+  for(var i=0;i<5;i++){
+    h+='<div class="row"><div class="n">'+circ[i]+'<small>자리</small></div><div class="pal">'+CLS.map(function(c){return '<button type="button" class="'+kn(c)+(P[i]===c?' on':'')+'" data-i="'+i+'" data-c="'+c+'" aria-pressed="'+(P[i]===c)+'">'+c.split('-')[1]+'반</button>';}).join('')+'</div></div>';
+  }
+  document.getElementById('rows').innerHTML=h;
+  document.querySelectorAll('#rows button').forEach(function(b){b.onclick=function(){
+    var i=+b.dataset.i,c=b.dataset.c;
+    if(P[i]===c){P[i]='';}else{var at=P.indexOf(c);if(at>=0)P[at]=P[i];P[i]=c;}
+    save();draw();
+  };});
+  var n=P.filter(Boolean).length;
+  document.getElementById('msg').textContent=n===5?'다섯 자리가 모두 찼어요. 인쇄하면 됩니다.':'채운 자리 '+n+'/5 · 같은 반을 다른 자리에 고르면 두 자리가 맞바뀌어요';
+}
+
+function pent(){
+  var cx=64,cy=58,R=44,V=[];
+  for(var i=0;i<5;i++){var a=(-90+72*i)*Math.PI/180;V.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);}
+  var s='<svg viewBox="0 0 128 112" role="img" aria-label="링크제 오각형">';
+  [[0,2],[0,3],[1,3],[1,4],[2,4]].forEach(function(d){s+='<line class="dg" x1="'+V[d[0]][0]+'" y1="'+V[d[0]][1]+'" x2="'+V[d[1]][0]+'" y2="'+V[d[1]][1]+'"/>';});
+  G.forEach(function(g){var a=V[g[3]-1],b=V[g[4]-1];s+='<line class="ln" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>';});
+  G.forEach(function(g,k){var a=V[g[3]-1],b=V[g[4]-1],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=mx-cx,dy=my-cy,L=Math.hypot(dx,dy);mx+=dx/L*9;my+=dy/L*9;
+    s+='<text class="gl" x="'+mx.toFixed(1)+'" y="'+(my-2.6).toFixed(1)+'">'+g[0]+'경기</text><text class="gd" x="'+mx.toFixed(1)+'" y="'+(my+3.4).toFixed(1)+'">'+DS[k]+'</text>';});
+  V.forEach(function(p,i){var c=P[i];s+='<g class="vx '+(c?'f '+kn(c):'')+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="11"/><text class="no" x="'+p[0]+'" y="'+(p[1]-5.6)+'">'+circ[i]+'</text><text class="cl" x="'+p[0]+'" y="'+(p[1]+2.4)+'">'+(c||'?')+'</text></g>';});
+  document.getElementById('pent').innerHTML=s+'</svg>';
+}
+
+function sched(){
+  var side=function(i){return nm(i)?nm(i):'<span class="e">'+i+'번</span>';},h='';
+  D.forEach(function(d,i){
+    h+='<div class="day"><h3>'+d[0]+'<small>'+d[1]+'</small></h3>';
+    if(i===1)h+='<div class="off">아침시간 — 혜원여고 배드민턴대회<br>(체육관 사용 없음)</div>';
+    G.filter(function(g){return g[1]===i;}).forEach(function(g){
+      h+='<div class="g"><div class="m"><span><b>'+g[0]+'경기</b> · '+g[2]+'</span><span>'+(g[5]||'')+'</span></div><div class="vs">'+side(g[3])+'<i>VS</i>'+side(g[4])+'</div><div class="w">'+circ[g[3]-1]+'번 자리 · '+circ[g[4]-1]+'번 자리</div></div>';
+    });
+    if(i===2)h+='<div class="fin"><div class="k">결승</div><div class="d">12.16 수 · 아침 08:10 · 체육관</div><div class="vs">1위<i>VS</i>2위</div></div>';
+    h+='</div>';
+  });
+  document.getElementById('cols').innerHTML=h;
+}
+function draw(){rows();pent();sched();}
+document.getElementById('print').onclick=function(){window.print();};
+document.getElementById('clear').onclick=function(){P=['','','','',''];save();draw();};
+load();draw();
+if(/print=1/.test(location.hash)){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(function(){window.print();},400);});}
+</script>
+</body>
+</html>
