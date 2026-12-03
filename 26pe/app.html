@@ -1,4 +1,4 @@
-<!-- 파일명: index.html | @version 3.9.2 — 학생 배부용 사이트: 홈·선수 명단·종목 설명(rules.html)·대진표(하단 탭)·반티 모아 보기·응원 음원 추천 -->
+<!-- 파일명: index.html | @version 3.10.0 — 대진표를 카드뉴스 모양·학년 탭으로 | 학생 배부용 사이트: 홈·선수 명단·종목 설명(rules.html)·대진표(하단 탭)·반티 모아 보기·응원 음원 추천 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -96,6 +96,51 @@ button,input{font-family:inherit}
 .order span.me{border-color:var(--blue);background:var(--blue);color:#fff}
 .order span.e{border-style:dashed;color:var(--muted2);font-weight:600}
 .games{font-size:12.5px;color:var(--muted);margin-top:6px}
+/* 대진표 — 카드뉴스형 (3.10.0) */
+@font-face{font-family:Jalnan;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff) format('woff');font-display:swap}
+.app.wide{max-width:1000px;background:#fff}
+.bkw{background:#fff;padding-bottom:6px;--tl:#13959a;--rd:#e04a4a;--ln:#e1e5e2}
+.bgt{position:sticky;top:0;z-index:3;display:flex;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--ln)}
+.bgt button{flex:1;height:44px;border-radius:99px;border:2px solid var(--ln);background:#fff;font-family:Jalnan,Pretendard,sans-serif;font-size:17px;color:#6b726e;cursor:pointer}
+.bgt button.on{background:#121614;border-color:#121614;color:#fff}
+.bgt button i{font-style:normal;font-family:Pretendard,sans-serif;font-size:11px;font-weight:800;margin-left:4px;color:#f5c542}
+.bgt button:not(.on) i{color:var(--tl)}
+.bhd{display:flex;gap:16px;align-items:center;padding:20px 2px 16px;margin:0 16px;border-bottom:3px solid #121614}
+.bhd .badge{flex:none;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#fff6dc 58%,#ffe3a8 60%,#ffe3a8 66%,#e8463e 68%);display:grid;place-items:center;font-family:Jalnan,Pretendard,sans-serif;font-size:19px;color:#c3262e}
+.bhd .s{font-size:12px;font-weight:800;color:#4a504c}.bhd .t1{font-family:Jalnan,Pretendard,sans-serif;color:var(--tl);font-size:17px;margin-top:2px}
+.bhd h1{font-family:Jalnan,Pretendard,sans-serif;font-size:34px;line-height:1.05;margin:2px 0 6px;font-weight:400}
+.bhd .m{font-size:12px;color:#4a504c;line-height:1.45}.bhd .m b{color:#121614}
+.bmine{margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:#f4f8f8;border:1.5px solid #cfe6e7}
+.bmine b{font-size:14px}.bmine ul{margin:6px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.75;color:#2f3532}.bmine li span{font-weight:800;color:var(--tl);display:inline-block;width:76px}
+.bkw .cards{padding:14px 16px 4px;display:grid;gap:14px}
+.bkw .bev{position:relative;border:1.5px solid var(--ln);border-radius:18px;padding:16px}
+.bkw .eh{display:flex;gap:12px;align-items:center;margin-bottom:12px;padding-right:70px}
+.bkw .eh img{width:72px;height:56px;object-fit:contain;flex:none}
+.bkw .bev h2{margin:0;font-family:Jalnan,Pretendard,sans-serif;font-size:22px;font-weight:400}
+.bkw .mt{font-size:12.5px;color:#4a504c;margin-top:3px}.bkw .mt b{color:#121614}
+.bkw .tag{position:absolute;top:14px;right:14px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:#e9f5f5;color:var(--tl)}
+.bkw .tag.sim{background:#fff1dc;color:#c27400}
+.g4{display:grid;grid-template-columns:1fr;gap:6px}
+.bbx{border:1.5px solid var(--ln);border-radius:12px;padding:7px 10px;display:flex;align-items:center;gap:10px}
+.bbx .n{width:92px;flex:none;font-size:11.5px;font-weight:800;color:#3b413e;line-height:1.3}
+.bbx.fin{border-color:var(--rd);background:#fff6f5}.bbx.fin .n{color:var(--rd)}
+.bbx .vs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bbx .vs em{font-style:normal;font-family:Jalnan,Pretendard,sans-serif;color:var(--rd);font-size:12px}
+.bc{display:inline-grid;place-items:center;min-width:54px;height:32px;padding:0 10px;border-radius:99px;color:#fff;font-family:Jalnan,Pretendard,sans-serif;font-size:16px;letter-spacing:.5px;background:#8a918d}
+.bc.k1{background:#e0393e}.bc.k2{background:#e8a800}.bc.k3{background:#2c6be0}.bc.k4{background:#23974f}.bc.k5{background:#8646d4}
+.bc.me{box-shadow:0 0 0 2.5px #fff,0 0 0 5px #121614}
+.bw{display:inline-grid;place-items:center;height:32px;padding:0 10px;border-radius:99px;border:1.5px dashed #c6ccc8;color:#4a504c;font-size:12.5px;font-weight:700;background:#fff}
+.heat{display:grid;gap:6px}.heat .bbx.fin{display:block}.heat .bbx.fin .n{width:auto;margin-bottom:6px}
+.arw{height:14px;position:relative}.arw:after{content:'';position:absolute;left:50%;top:1px;width:8px;height:8px;border-right:2px solid #9aa19d;border-bottom:2px solid #9aa19d;transform:translateX(-50%) rotate(45deg)}
+.bkw .all{display:flex;gap:6px;flex-wrap:wrap}.bnt{font-size:12px;color:#4a504c;margin-top:8px}
+.bft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 16px 0;padding:12px 0 4px;border-top:1px solid var(--ln);font-size:11.5px;color:#6b726e}.bft b{color:#3b413e}
+@media (min-width:760px){
+ .bkw .cards{grid-template-columns:1fr 1fr;padding:18px 28px}.bkw .bev.wide{grid-column:1/-1}
+ .bkw .bev.wide .g4{grid-template-columns:repeat(4,1fr);gap:8px}.bkw .bev.wide .bbx{display:block;padding:8px 10px}.bkw .bev.wide .bbx .n{width:auto;margin-bottom:6px}
+ .heat{grid-template-columns:1fr 1fr 24px 1.4fr;align-items:stretch;gap:8px}.heat .bbx{display:block}.heat .bbx .n{width:auto;margin-bottom:6px}
+ .arw{height:auto}.arw:after{top:50%;transform:translate(-50%,-50%) rotate(-45deg)}
+ .bhd{margin:0 28px;padding:24px 4px 18px}.bhd h1{font-size:44px}.bhd .badge{width:96px;height:96px;font-size:24px}
+ .bgt{padding:12px 28px}.bgt button{flex:none;width:150px}.bmine,.bft{margin-left:28px;margin-right:28px}
+}
 /* 반 대표 */
 .rp-h{background:#fff;padding:18px 16px 12px;border-bottom:1px solid var(--line)}
 .rp-h h1{margin:0;font-size:20px;font-weight:900}
@@ -308,7 +353,7 @@ button,input{font-family:inherit}
 
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='3.9.2', PAGE_DEPLOYED='2026-11-30 19:33';
+const PAGE_VERSION='3.10.0', PAGE_DEPLOYED='2026-12-03 10:34';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
@@ -373,6 +418,7 @@ function draw(){
   if(!['home','time','bracket','banti','song','rules'].includes(TAB))TAB='home';
   if(NEWSITE[TAB]){ls.set('sd_tab','time');location.replace(NEWSITE[TAB]);return;}
   $('#tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===TAB));
+  $('#app').classList.toggle('wide',TAB==='bracket');
   ({home:vHome,time:vTime,score:()=>{SCO='score';vScore();},bracket:()=>{SCO='bracket';vScore();},banti:vBanti,song:vSong})[TAB]();
 }
 const footer=()=>`<div class="vf"><span id="ft">혜원 체육의 날</span> · v${PAGE_VERSION} · 배포 ${PAGE_DEPLOYED} (KST)<br>ⓒKIMJINHO</div>`;
@@ -440,23 +486,39 @@ function vTime(){
 
 /* ═══ 점수판 · 대진표 ═══ */
 async function refresh(){try{const r=await get('boot');if(r.ok){B=r;if(TAB==='score'&&SCO==='score')vScore();}}catch(e){}}
+/* 대진표 — 접수 폴더 카드뉴스 모양 · 학년 탭 (3.10.0) */
+function vBracket(my){
+  const g=G,ev=k=>(B.evAll||[]).find(e=>e.key===k)||{},pt=n=>{const r=(B.program||[]).find(x=>String(x.name).replace(/\s/g,'')===n.replace(/\s/g,''));return r?String(r.time).slice(0,5):'';};
+  const c=n=>n?`<span class="bc k${esc(n)}${g+'-'+n===my?' me':''}">${g}-${esc(n)}</span>`:'<span class="bw">?</span>',w=t=>`<span class="bw">${t}</span>`,V='<em>vs</em>';
+  const bx=(n,body,f)=>`<div class="bbx${f?' fin':''}"><div class="n">${n}</div><div class="vs">${body}</div></div>`;
+  const qt=k=>{const q=+ev(k).quota;return q?`반마다 <b>${q}명</b>`:'학급 전체';};
+  const head=(k,name,mt,tag,sim)=>`<div class="eh"><img src="ev/${k}.webp" alt="" loading="lazy"><div><h2>${name}</h2><div class="mt">${mt}</div></div></div><span class="tag${sim?' sim':''}">${tag}</span>`;
+  const ord=k=>{const b=B.bracket&&B.bracket[k];return b&&b.grades[g]?(b.grades[g].order||[]).map(String):[];};
+  const yet='<div class="bnt">아직 추첨 전이에요</div>';
+  const tour=o=>o.some(Boolean)?`<div class="g4">${bx('1회전 · 1경기',c(o[0])+V+c(o[1]))}${bx('1회전 · 2경기',c(o[2])+V+c(o[3]))}${bx(`2회전 · 3경기<br>${o[4]?g+'-'+esc(o[4])+' 부전승 진출':'부전승 진출'}`,w('1경기 승')+V+c(o[4]))}${bx('4경기 결승',w('2경기 승')+V+w('3경기 승'),1)}</div>`:yet;
+  const r=ord('relay'),f=ord('flip'),t=ord('tug'),five=CNs(g).map(n=>c(String(n))).join('');
+  const T=(n,d)=>pt(n)||d;
+  const relay=`<div class="bev wide">${head('relay','이어달리기',`예선 <b>${T('이어달리기 예선','09:10')}</b> · 결승 <b>${T('이어달리기 결승','11:45')}</b> · ${qt('relay')}`,'조 추첨')}
+    ${r.some(Boolean)?`<div class="heat">${bx('예선 1조 · 3반',c(r[0])+c(r[1])+c(r[2]))}${bx('예선 2조 · 2반',c(r[3])+c(r[4]))}<div class="arw"></div>${bx('결승 · 3반',w('1조 1위')+w('2조 1위')+w('2위 중 기록 좋은 1반'),1)}</div>`:yet}</div>`;
+  const flip=`<div class="bev wide">${head('flip','판 뒤집기',`<b>${T('판 뒤집기','09:40')}</b> · ${qt('flip')}`,'토너먼트')}${tour(f)}</div>`;
+  const all=(k,name,n,d)=>`<div class="bev">${head(k,name,`<b>${T(n,d)}</b> · ${qt(k)}`,'동시 진행',1)}<div class="all">${five}</div><div class="bnt">다섯 반이 한꺼번에 · 추첨 없음</div></div>`;
+  const tug=`<div class="bev wide">${head('tug','줄다리기',`<b>${T('줄다리기','11:15')}</b> · ${qt('tug')}`,'토너먼트')}${tour(t)}</div>`;
+  let mine='';
+  if(my&&my[0]===g){const n=my.split('-')[1],fi=f.indexOf(n),ti=t.indexOf(n),ri=r.indexOf(n);
+    const tw=(o,i)=>i<0?'추첨 전':i<4?`${i<2?1:2}경기 · ${g}-${esc(o[i%2?i-1:i+1])}와`:'3경기 · 1경기 이긴 반과 (1회전 부전승)';
+    mine=`<div class="bmine"><b>${esc(my)} 우리 반 경기</b><ul><li><span>이어달리기</span>${ri<0?'추첨 전':'예선 '+(ri<3?1:2)+'조'} · ${T('이어달리기 예선','09:10')}</li><li><span>판 뒤집기</span>${tw(f,fi)} · ${T('판 뒤집기','09:40')}</li><li><span>줄다리기</span>${tw(t,ti)} · ${T('줄다리기','11:15')}</li></ul></div>`;}
+  const cf=B.cfg||{},d=cf.eventDate?new Date(cf.eventDate+'T00:00:00+09:00'):null,dd=d?`${d.getMonth()+1}.${d.getDate()} ${'일월화수목금토'[d.getDay()]}`:'';
+  $('#app').innerHTML=`<div class="bkw"><div class="bgt">${['1','2','3'].map(x=>`<button data-g="${x}" class="${x===g?'on':''}">${x}학년${my&&my[0]===x?'<i>우리</i>':''}</button>`).join('')}</div>
+   <div class="bhd"><div class="badge">${g}학년</div><div><div class="s">혜원여자중학교 · ${g}학년</div><div class="t1">${esc(B.year)} 혜원 체육의 날</div><h1 id="htitle">${g}학년 대진표</h1><div class="m"><b>${dd}</b> · ${esc(cf.place||'체육관')} · ${esc(cf.startTime||'08:50')} 개회식 · 종목마다 1학년 → 2학년 → 3학년 순</div></div></div>
+   ${mine}<div class="cards">${relay}${flip}${all('rope','단체줄넘기','단체줄넘기','10:15')}${all('leg','2인3각 달리기','2인3각 달리기','10:35')}${tug}</div>
+   <div class="bft"><span><b>혜원여자중학교 체육과</b> · 대진 추첨 2026. 12. 2.(수)</span><span>시각은 종목 시작 시각</span></div></div>${footer()}`;
+  bindG(vScore);
+}
 function vScore(){
   const seg='<div style="height:8px;background:#121a15"></div>';   /* 점수·대진표 전환은 하단 메뉴에서 */
   const bindC=()=>$('#app').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>go(b.dataset.c==='bracket'?'bracket':'score'));
   const my=MYK||'';
-  if(SCO==='bracket'){
-    const sl=(o,i)=>`<span class="${o[i]?(o[i]===my?'me':''):'e'}">${esc(o[i]||'?')}</span>`;
-    const h=Object.keys(B.bracket).map(k=>{const b=B.bracket[k],x=b.grades[G],o=x.order||[];const has=o.some(v=>v);
-      let body='<div class="games">아직 추첨 전이에요</div>';
-      if(has&&b.mode==='heat'){const n=o.filter(Boolean).length,z=b.size===2?(n<=4?[2,2]:[2,2,1]):(n<=3?[n]:[3,n-3]);let i=0;
-        body=z.map((c,j)=>{const r=`<div class="order"><b class="gl">예선 ${j+1}조</b>${Array.from({length:c},(_,q)=>sl(o,i+q)).join('')}</div>`;i+=c;return r;}).join('')
-          +`<div class="games">결승 — ${z.length===2?'각 조 1위 + 2위 중 기록 좋은 1반 (3반)':'각 조 1위'}</div>`;}
-      else if(has){body=`<div class="order"><b class="gl">1경기</b>${sl(o,0)}${sl(o,1)}</div><div class="order"><b class="gl">2경기</b>${sl(o,2)}${sl(o,3)}</div>
-          <div class="order"><b class="gl">3경기</b><span class="e">1경기 승</span>${sl(o,4)}</div><div class="games">${esc(o[4]||'5번')} 1회전 부전승 · 4경기 결승: 2경기 승 대 3경기 승</div>`;}
-      return `<div class="bk card"><h3>${esc(b.name)} <small style="font-weight:700;color:var(--muted)">${b.mode==='heat'?'조 추첨':'토너먼트'}</small></h3>${body}</div>`;}).join('');
-    $('#app').innerHTML=`<div class="sb-h"><h1 id="htitle">대진표</h1><small>추첨 결과 · 우리 반은 파란색</small></div>${seg}${gchips()}${h||'<div class="note">대진표가 있는 종목이 없어요.</div>'}${footer()}`;
-    bindC();bindG(vScore);return;
-  }
+  if(SCO==='bracket'){vBracket(my);return;}
   const S=B.scores.rows;
   const rows=CNs(G).map(n=>({k:G+'-'+n,...(S[G+'-'+n]||{total:0,rank:'',ranks:{},pts:{}})})).sort((a,b)=>b.total-a.total||a.k.localeCompare(b.k));
   const mx=Math.max(1,...rows.map(r=>r.total));
