@@ -1,4 +1,4 @@
-<!-- 파일명: teacher.html | @version 1.8.0 -->
+<!-- 파일명: teacher.html | @version 1.9.0 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 담임교사 학급 관리 (교사용, GitHub Pages)
-  @version 1.8.0
+  @version 1.9.0
+  [1.9.0] 선수 명단: 서포터즈 노란 라벨, 1종목 초록·3종목 보라 바탕, 툴팁(마우스 올리기·폰은 꾹 누르기), 최대 3종목, 같은 묶음 겹침은 확인 창 뒤 넣기.
   [1.8.0] 선수 명단 안내 — 3학년은 «12월 15일(화)까지 골라 주세요» 띠(마감 뒤 보기만), 1·2학년은 «체육 선생님이 한꺼번에 정해요» 상자(담임은 보기만).
   [1.7.0] 선수 명단 고르기 학년별 — 3학년은 지금부터, 1·2학년은 12/10(목)부터(반마다 서버 pFrom·pOk).
   [1.6.2] 반티 모아 보기: 올린 시각을 초까지(12.02 08:00:15).
@@ -97,6 +98,16 @@ label.btn input{display:none}
 .ros button.on{background:var(--blue);border-color:var(--blue);color:#fff}.ros button.on small{color:#dfe7fb}
 .ros button.no{background:#f4f5f4;color:#b4bdb6;text-decoration:line-through;cursor:not-allowed}
 .ros button.cf{border-style:dashed}
+.ros button{position:relative;-webkit-touch-callout:none;user-select:none}
+.ros button.n1{background:#e7f6ee;border-color:#9fd6b6}.ros button.n3{background:#f1e9fd;border-color:#c5a8f0}
+.ros button.on{background:var(--blue-t,#e8eefc);color:var(--blue-d,#173ea9);outline:2.5px solid var(--blue);outline-offset:-1px}.ros button.on small{color:var(--blue-d,#173ea9)}
+.ros button.on.n1{background:#e7f6ee}.ros button.on.n3{background:#f1e9fd}
+.ros button.on .evt i{background:var(--ok-t);color:var(--ok)}
+.spl{position:absolute;top:-7px;right:-4px;z-index:1;font-style:normal;font-size:10px;font-weight:900;background:#ffd84a;color:#5c4300;border-radius:99px;padding:1px 6px;line-height:1.5;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.nlg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin:0 0 8px}.nlg span{display:inline-flex;align-items:center;gap:5px}.nlg .spl{position:static;box-shadow:none}
+.nlg i{width:15px;height:15px;border-radius:5px;border:1.5px solid var(--line2);display:inline-block;background:#fff}.nlg i.n1{background:#e7f6ee;border-color:#9fd6b6}.nlg i.n3{background:#f1e9fd;border-color:#c5a8f0}
+.ros button[data-tip]:hover::after,.ros button.tipon::after{content:attr(data-tip);position:absolute;z-index:20;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:220px;white-space:pre-line;text-align:left;background:#1d2420;color:#fff;font-size:12px;font-weight:600;line-height:1.45;padding:8px 10px;border-radius:9px;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.2);text-decoration:none}
+@media (hover:none){.ros button[data-tip]:hover::after{content:none}.ros button.tipon::after{content:attr(data-tip)}}
 .ros .evt{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:3px;text-decoration:none}
 .ros .evt i{font-style:normal;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:99px;background:var(--ok-t);color:var(--ok);white-space:nowrap}
 .ros button.on .evt i{background:rgba(255,255,255,.22);color:#fff}
@@ -178,7 +189,7 @@ button.lk2{cursor:pointer}.lk2 svg{width:14px;height:14px;fill:none;stroke:curre
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.8.0',PAGE_DEPLOYED='2026-12-02 11:36';
+const PAGE_VERSION='1.9.0',PAGE_DEPLOYED='2026-12-03 16:27';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -273,7 +284,7 @@ function vCls(){
   const evs=S.d.events;if(!evs.some(e=>e.key===S.ev))S.ev=evs[0]?evs[0].key:'';
   const ev=evs.find(e=>e.key===S.ev),ed=c.edit,nm=nmOf(c),q=ev?qOf(ev,c.key):0,pe=ed&&(c.pOk!=null?c.pOk:S.d.pOk)!==false;
   if(S.pick===null||S.pick.k!==c.key+ev.key)S.pick={k:c.key+ev.key,v:(c.players[ev.key]||[]).slice()};
-  const P=S.pick.v,MAX=S.d.evMax==null?2:S.d.evMax;
+  const P=S.pick.v,MAX=S.d.evMax==null?3:S.d.evMax;
   const other={};evs.forEach(e=>{if(e.key!==ev.key)(c.players[e.key]||[]).forEach(x=>(other[x]=other[x]||[]).push(e.key));});
   const gOf={};evs.forEach(e=>gOf[e.key]=e.grp);
   const dirty=JSON.stringify(P.slice().sort())!==JSON.stringify((c.players[ev.key]||[]).slice().sort());
@@ -288,10 +299,11 @@ function vCls(){
       <div class="evs">${evs.map(e=>{const n=(e.key===ev.key?P:(c.players[e.key]||[])).length,qq=qOf(e,c.key);return `<button data-e="${e.key}" class="${e.key===ev.key?'on':''} ${n>=qq?'full':''}">${esc(e.name)}<em>${n}/${qq}</em></button>`;}).join('')}</div>
       ${pNote(c,pe)}
       <div class="pk ${pe?'':'ro'}">${P.map(x=>`<span>${esc(nm[x]||x)}${pe?`<button data-x="${x}" aria-label="빼기">×</button>`:''}</span>`).join('')||`<em>${(c.pSt||{}).mode==='pe'&&!pe?'아직 정해지지 않았어요':'아직 아무도 없어요'}</em>`}</div>
-      ${pe?`<div class="ros">${c.roster.map(s=>{const on=P.includes(s.sid),o=other[s.sid]||[];const no=!on&&!!ev.grp&&o.some(k=>gOf[k]===ev.grp),cf=!on&&!no&&MAX>0&&o.length>=MAX;
-        const mine=evs.filter(e=>(e.key===ev.key?P:(c.players[e.key]||[])).includes(s.sid));
-        return `<button data-s="${s.sid}" class="${on?'on':no?'no':cf?'cf no':''}">${esc(s.name)}<small>${s.sid}</small>${mine.length?`<span class="evt">${mine.map(e=>`<i>${esc(e.name)}</i>`).join('')}</span>`:''}</button>`;}).join('')||'<div class="ro-note">이 반 학생 명단이 아직 없어요.</div>'}</div>
-        <div class="rule">${esc(S.d.evRule||'')} · 줄 그은 학생은 고를 수 없어요</div>
+      ${pe?`<div class="ros">${c.roster.length?`<div class="nlg"><span><i class="n1"></i>1종목</span><span><i></i>2종목</span><span><i class="n3"></i>3종목</span><span><b class="spl">서포터즈</b></span></div>`:''}<div class="ros">${c.roster.map(s=>{const on=P.includes(s.sid),o=other[s.sid]||[];const gw=!on&&!!ev.grp&&o.some(k=>gOf[k]===ev.grp),cf=!on&&MAX>0&&o.length>=MAX;
+        const mine=evs.filter(e=>(e.key===ev.key?P:(c.players[e.key]||[])).includes(s.sid)),n=mine.length;
+        const tip=`${s.name} · ${s.sid}`+(s.sup?`\n서포터즈${s.role?'('+s.role+')':''}`:'')+(n?`\n지금 ${n}종목: ${mine.map(e=>e.name).join('·')}`:'\n아직 나가는 종목이 없어요')+(MAX>0?(n>=MAX?'\n더 넣을 수 없어요':`\n${MAX-n}종목 더 나갈 수 있어요`):'')+(gw?'\n같은 묶음 종목에 이미 나가요':'');
+        return `<button data-s="${s.sid}" data-tip="${esc(tip)}" data-gw="${gw?esc(o.filter(k=>gOf[k]===ev.grp).map(k=>(evs.find(e=>e.key===k)||{}).name||k).join('·')):''}" class="${on?'on':cf?'cf no':''} ${n===1?'n1':n===3?'n3':''}">${s.sup?'<i class="spl">서포터즈</i>':''}${esc(s.name)}<small>${s.sid}</small>${mine.length?`<span class="evt">${mine.map(e=>`<i>${esc(e.name)}</i>`).join('')}</span>`:''}</button>`;}).join('')||'<div class="ro-note">이 반 학생 명단이 아직 없어요.</div>'}</div>
+        <div class="rule">${esc(S.d.evRule||'')} · 점선 학생은 이미 최대 종목이에요 · 이름에 손가락을 꾹(PC는 마우스를 올리면) 안내가 나와요</div>
         <div class="row"><button class="btn" id="psave" ${dirty?'':'disabled'}>${esc(ev.name)} 저장</button>${dirty?'<button class="btn line" id="pundo">되돌리기</button>':''}</div>`:''}
       ${c.bad&&c.bad.length?`<div class="bad">규칙에 어긋난 학생 ${c.bad.length}명: ${c.bad.map(x=>esc(nm[x]||x)).join(', ')}</div>`:''}
       ${savedTxt(c.saved.t,c.saved.by,S.fresh==='p'+c.key)}</div></div></section>`;
@@ -299,12 +311,17 @@ function vCls(){
   B.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{if(dirty&&!await uiConfirm('저장하지 않은 선수 고침이 있어요. 다른 반으로 갈까요?'))return;S.sel=b.dataset.c;S.pick=null;S.fresh='';vCls();});
   B.querySelectorAll('[data-e]').forEach(b=>b.onclick=async()=>{if(dirty&&!await uiConfirm('저장하지 않은 선수 고침이 있어요. 다른 종목으로 갈까요?'))return;S.ev=b.dataset.e;S.pick=null;S.fresh='';vCls();});
   B.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.pick.v=P.filter(x=>x!==b.dataset.x);vCls();});
-  B.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const x=b.dataset.s;
+  let lpT=0,lpOn=false;
+  B.querySelectorAll('[data-s]').forEach(b=>{
+    b.addEventListener('touchstart',()=>{lpOn=false;clearTimeout(lpT);lpT=setTimeout(()=>{lpOn=true;B.querySelectorAll('.tipon').forEach(x=>x.classList.remove('tipon'));b.classList.add('tipon');setTimeout(()=>b.classList.remove('tipon'),3000);},450);},{passive:true});
+    ['touchend','touchmove','touchcancel'].forEach(t=>b.addEventListener(t,()=>clearTimeout(lpT),{passive:true}));
+    b.addEventListener('contextmenu',e=>e.preventDefault());
+    b.onclick=async()=>{if(lpOn){lpOn=false;return;}const x=b.dataset.s;
     if(P.includes(x)){S.pick.v=P.filter(y=>y!==x);vCls();return;}
     if(b.classList.contains('cf')){toast('이미 '+MAX+'종목에 나가요');return;}
-    if(b.classList.contains('no')){toast('같은 묶음 종목에 이미 나가요');return;}
     if(P.length>=q){toast(ev.name+'은(는) '+q+'명까지예요');return;}
-    S.pick.v=P.concat(x);vCls();});
+    if(b.dataset.gw&&!await uiConfirm(`${nm[x]||x} 학생은 이미 «${b.dataset.gw}»에 나가요.\n${ev.name}·${b.dataset.gw}은(는) 되도록 한 학생이 하나만 나가는 묶음이에요.\n그래도 ${ev.name}에 넣을까요?`))return;
+    S.pick.v=P.concat(x);vCls();};});
   const pu=$('#pundo');if(pu)pu.onclick=()=>{S.pick=null;vCls();};
   const ps=$('#psave');if(ps)ps.onclick=async()=>{ps.disabled=true;ps.textContent='저장 중…';
     try{const r=await post({a:'tSave',key:S.auth.key,code:S.auth.code,cls:c.key,ev:ev.key,sids:P});
