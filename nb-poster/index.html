@@ -1,4 +1,4 @@
-<!-- 파일명: v1.0.2_넷볼큰잔치_포스터.html | @version 1.0.2 | 링크제 설명 상자 뺌 · 주소 끝 #p=…&print=1 이면 열리자마자 인쇄 창 | (1.0.1) 제목 «학급대항 넷볼 큰잔치»로 | 2학년 학급대항 넷볼 큰잔치(링크제) A4 포스터 — 빅발리볼대회 포스터(v1.4.0)와 같은 틀. 화면 위 «자리 넣기»에서 ①~⑤에 반을 고르면 오각형·예선 일정이 채워지고 바로 인쇄. 주소 끝 #p=2-1,2-3,... 로도 채울 수 있음 -->
+<!-- 파일명: v1.0.4_넷볼큰잔치_포스터.html | @version 1.0.4 | 일정 변경(12/7): 12/11 금 오전은 3학년 영화관람 → 1경기 금 방과후부터, 5경기 12/16 수 아침, 결승 12/21 월 방과후 · 예선 일정 4칸 | (1.0.3) 제목 글꼴 Gugi · KNF 이모지 · 문구 Netball for All · 경기 방식·경기 시각 문구 정리 | (1.0.2) 링크제 설명 상자 뺌 · 주소 끝 #p=…&print=1 이면 열리자마자 인쇄 창 | (1.0.1) 제목 «학급대항 넷볼 큰잔치»로 | 2학년 학급대항 넷볼 큰잔치(링크제) A4 포스터 — 빅발리볼대회 포스터(v1.4.0)와 같은 틀. 화면 위 «자리 넣기»에서 ①~⑤에 반을 고르면 오각형·예선 일정이 채워지고 바로 인쇄. 주소 끝 #p=2-1,2-3,... 로도 채울 수 있음 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -7,11 +7,11 @@
 <title>넷볼 큰잔치 포스터</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gugi&display=block">
 <style>
 @page{size:210mm 297mm;margin:0}
 :root{--paper:#fff;--line:rgba(0,0,0,.16);--teal:#0B97A0;--coral:#E2483A;--t2:#555;--t3:#888;
-  --disp:"Black Han Sans","Pretendard Variable",sans-serif;--font:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+  --gugi:"Gugi","Black Han Sans",sans-serif;--disp:"Black Han Sans","Pretendard Variable",sans-serif;--font:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#555;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:var(--font);color:#111;word-break:keep-all}
@@ -65,11 +65,12 @@ body{font-family:var(--font);color:#111;word-break:keep-all}
 
 /* ── 제목 ── */
 .ttl{position:absolute;left:14mm;right:14mm;top:110mm;z-index:2}
-.ttl .yr{font-family:var(--disp);font-size:27pt;line-height:1;color:var(--teal)}
-.ttl h1{font-family:var(--disp);font-weight:400;font-size:84pt;line-height:1;letter-spacing:-.02em;margin-top:2.5mm}
+.ttl .yr{font-family:var(--gugi);font-size:27pt;line-height:1;color:var(--teal)}
+.ttl h1{font-family:var(--gugi);font-weight:400;font-size:80pt;line-height:1;letter-spacing:-.02em;margin-top:2.5mm}
 .ttl .bar{width:30mm;height:2mm;background:var(--teal);margin-top:4mm}
 .ttl .tag{margin-top:3mm;font-size:13pt;font-weight:700;line-height:1.6}
-.ttl .tag em{font-style:normal;color:var(--coral)}
+.ttl .tag em{font-style:normal;color:var(--coral);font-family:var(--gugi);font-weight:400;font-size:15pt;letter-spacing:.01em}
+.knf{position:absolute;right:12mm;top:112mm;width:40mm;z-index:3;mix-blend-mode:multiply}
 .ttl .tag .s2{color:var(--t2);font-weight:500;font-size:10.5pt;margin-left:2mm}
 
 /* ── 예선 일정 ── */
@@ -77,14 +78,14 @@ body{font-family:var(--font);color:#111;word-break:keep-all}
 .sh{display:flex;align-items:baseline;justify-content:space-between;border-top:.6mm solid #111;padding-top:2.6mm}
 .sh h2{font-family:var(--disp);font-weight:400;font-size:17pt}
 .sh h2 small{font-family:var(--font);font-weight:600;font-size:9pt;color:var(--t2);margin-left:2.5mm}
-.sh .lg{font-size:8.5pt;color:var(--t2);font-weight:600}
-.cols{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:6mm;margin-top:3.2mm}
+.sh .lg{font-size:8.5pt;color:var(--t2);font-weight:600;text-align:right;line-height:1.45}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:5mm;margin-top:3.2mm}
 .day h3{font-family:var(--disp);font-weight:400;font-size:15pt;color:var(--teal);line-height:1;padding-bottom:2mm;border-bottom:.35mm solid var(--line)}
 .day h3 small{font-family:var(--font);font-size:9pt;font-weight:700;color:#111;margin-left:1.2mm}
 .g{padding:1.6mm 0 1.8mm;border-bottom:.35mm solid var(--line)}
 .g .m{display:flex;justify-content:space-between;font-size:8pt;color:var(--t2);font-weight:600;line-height:1.3}
 .g .m b{color:#111;font-weight:800}
-.g .vs{font-family:var(--disp);font-size:17pt;line-height:1.15;margin-top:.6mm;display:flex;align-items:baseline;gap:2mm}
+.g .vs{font-family:var(--disp);font-size:15pt;line-height:1.15;margin-top:.6mm;display:flex;align-items:baseline;gap:2mm}
 .g .vs i{font-style:normal;font-family:var(--font);font-weight:800;font-size:8pt;color:var(--coral)}
 .g .vs .e{color:#b5bcbc}
 .g .w{margin-top:.5mm;font-size:8pt;font-weight:600;color:var(--t2)}
@@ -109,30 +110,31 @@ body{font-family:var(--font);color:#111;word-break:keep-all}
     <h2>자리 넣기 <small>추첨한 꼭짓점 ①~⑤에 반을 고르면 포스터가 바로 바뀝니다 · 이 상자는 인쇄되지 않아요</small></h2>
     <div class="rows" id="rows"></div>
     <div class="acts"><button class="pr" id="print" type="button">인쇄하기 (A4)</button><button id="clear" type="button">자리 모두 비우기</button><span id="msg"></span></div>
-    <div style="font-size:11.5px;color:#888;text-align:center;line-height:1.6">넷볼 큰잔치 포스터 · v1.0.2 · 배포 2026-12-02 19:08 (KST)<br>ⓒKIMJINHO</div>
+    <div style="font-size:11.5px;color:#888;text-align:center;line-height:1.6">넷볼 큰잔치 포스터 · v1.0.4 · 배포 2026-12-07 22:03 (KST)<br>ⓒKIMJINHO</div>
   </section>
 
   <div class="page">
     <div class="pent" id="pent"></div>
     <div class="top">
       <div class="ey">혜원여자중학교<br>2학년</div>
-      <div class="dt">12.11 금<br>— 12.16 수<small>아침시간 · 방과후<br>체육관</small></div>
+      <div class="dt">12.11 금<br>— 12.21 월<small>아침시간 · 방과후<br>체육관</small></div>
     </div>
 
+    <img class="knf" src="knf.png" alt="KNF">
     <div class="ttl">
       <div class="yr">2026학년도 학급대항</div>
       <h1>넷볼 큰잔치</h1>
       <div class="bar"></div>
-      <p class="tag">공은 손에서 손으로, <em>응원은 반에서 반으로.</em> <span class="s2">반마다 8명 — 전반 10분, 후반 10분</span></p>
+      <p class="tag"><em>Netball for All</em> <span class="s2">반마다 8명 — 전반 10분, 후반 10분</span></p>
     </div>
 
     <section class="sch">
-      <div class="sh"><h2>예선 일정<small>5개 반 링크제 5경기</small></h2><div class="lg">아침 경기 08:10 시작 · 체육관</div></div>
+      <div class="sh"><h2>예선 일정<small>5개 반 링크제 5경기</small></h2><div class="lg">아침 경기 08:10 시작<br>방과후 경기 (월·수·금) 15:30 · (화·목) 16:30</div></div>
       <div class="cols" id="cols"></div>
     </section>
 
     <div class="rule">
-      <div><b>경기 방식</b>반마다 2경기, 오각형에서 <em>이웃한 두 반</em>과 한 번씩.<br>예선 <em>1위와 2위</em>가 결승에서 만납니다.</div>
+      <div><b>경기 방식</b>예선전 <em>링크제</em><br>예선 <em>1위 및 2위</em> 결승 진출</div>
       <div><b>선수 · 경기 시간</b>반마다 <em>8명</em>(후보 포함), 코트에 7명.<br><em>전반 10분 · 쉬는 시간 3분 · 후반 10분</em></div>
       <div><b>순위 정하기</b>① 승점 ② 승자승<br>③ 득실</div>
     </div>
@@ -143,9 +145,9 @@ body{font-family:var(--font);color:#111;word-break:keep-all}
 <script>
 var CLS=['2-1','2-2','2-3','2-4','2-5'];
 /* 예선 — [경기, 요일칸, 시간, 자리A, 자리B] · 같은 날 두 경기는 서로 다른 네 반 */
-var G=[[1,0,'아침시간',1,2,'08:10'],[2,0,'방과후',3,4,'15:30'],[3,1,'방과후',4,5,'15:30'],[4,2,'아침시간',2,3,'08:10'],[5,2,'방과후',5,1,'16:30']];
-var D=[['12.11','금'],['12.14','월'],['12.15','화']];
-var DS=['12.11 금 08:10','12.11 금 15:30','12.14 월 15:30','12.15 화 08:10','12.15 화 16:30'];
+var G=[[1,0,'방과후',1,2,'15:30'],[2,1,'방과후',3,4,'15:30'],[3,2,'아침시간',4,5,'08:10'],[4,2,'방과후',2,3,'16:30'],[5,3,'아침시간',5,1,'08:10']];
+var D=[['12.11','금'],['12.14','월'],['12.15','화'],['12.16','수']];
+var DS=['12.11 금 15:30','12.14 월 15:30','12.15 화 08:10','12.15 화 16:30','12.16 수 08:10'];
 var P=['','','','',''];
 function load(){
   var h=(location.hash.match(/p=([^&]*)/)||[])[1];
@@ -188,11 +190,12 @@ function sched(){
   var side=function(i){return nm(i)?nm(i):'<span class="e">'+i+'번</span>';},h='';
   D.forEach(function(d,i){
     h+='<div class="day"><h3>'+d[0]+'<small>'+d[1]+'</small></h3>';
+    if(i===0)h+='<div class="off">아침시간 — 3학년 영화관람<br>(경기 없음)</div>';
     if(i===1)h+='<div class="off">아침시간 — 혜원여고 배드민턴대회<br>(체육관 사용 없음)</div>';
     G.filter(function(g){return g[1]===i;}).forEach(function(g){
       h+='<div class="g"><div class="m"><span><b>'+g[0]+'경기</b> · '+g[2]+'</span><span>'+(g[5]||'')+'</span></div><div class="vs">'+side(g[3])+'<i>VS</i>'+side(g[4])+'</div><div class="w">'+circ[g[3]-1]+'번 자리 · '+circ[g[4]-1]+'번 자리</div></div>';
     });
-    if(i===2)h+='<div class="fin"><div class="k">결승</div><div class="d">12.16 수 · 아침 08:10 · 체육관</div><div class="vs">1위<i>VS</i>2위</div></div>';
+    if(i===3)h+='<div class="fin"><div class="k">결승</div><div class="d">12.21 월 · 방과후 15:30<br>체육관</div><div class="vs">1위<i>VS</i>2위</div></div>';
     h+='</div>';
   });
   document.getElementById('cols').innerHTML=h;
