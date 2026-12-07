@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- 파일명: hwon-m/index.html | @version 1.0.0 — 혜원온 마스터 를 hwon-m.arete929.kr 주소 그대로 보여 주는 틀(앱스크립트 화면을 iframe 으로). 원본: gas-apps/apps/hyewonon-master -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혜원온 마스터</title>
+<meta name="robots" content="noindex">
+<style>html,body{margin:0;height:100%;background:#f6f3ec}iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}
+.wait{position:fixed;inset:0;display:grid;place-items:center;font:15px/1.6 system-ui,'Malgun Gothic',sans-serif;color:#6b6457;pointer-events:none;transition:opacity .3s}.wait.off{opacity:0}</style>
+</head>
+<body>
+<div class="wait" id="wait">불러오는 중…</div>
+<iframe id="app" title="혜원온 마스터" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<script>
+(function(){
+  var BASE='https://script.google.com/macros/s/AKfycbwXTi0QiTXR6v7cxVGevIHg4dgNJjpKKg2rdI7FTajDBvA0kP2nl8UD4SNngVcJNu9Rgg/exec', FIX='';
+  var q=location.search.replace(/^\?/,'');
+  var src=BASE+(FIX||q?'?'+[FIX,q].filter(Boolean).join('&'):'');
+  var f=document.getElementById('app'); f.src=src;
+  f.addEventListener('load',function(){document.getElementById('wait').className='wait off'});
+})();
+</script>
+</body>
+</html>
