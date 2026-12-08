@@ -1,4 +1,4 @@
-<!-- 파일명: teacher.html | @version 1.9.0 -->
+<!-- 파일명: teacher.html | @version 1.9.1 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 담임교사 학급 관리 (교사용, GitHub Pages)
-  @version 1.9.0
+  @version 1.9.1
+  [1.9.1] 선수 고르기 학생 칸이 좁은 한 줄로 몰리던 것 고침(«ros» 칸 안에 «ros» 가 또 들어가 있었다 → 바깥은 rosw) · 고른 학생 칸의 종목 이름표가 흰 글씨로 안 보이던 것 고침.
   [1.9.0] 선수 명단: 서포터즈 노란 라벨, 1종목 초록·3종목 보라 바탕, 툴팁(마우스 올리기·폰은 꾹 누르기), 최대 3종목, 같은 묶음 겹침은 확인 창 뒤 넣기.
   [1.8.0] 선수 명단 안내 — 3학년은 «12월 15일(화)까지 골라 주세요» 띠(마감 뒤 보기만), 1·2학년은 «체육 선생님이 한꺼번에 정해요» 상자(담임은 보기만).
   [1.7.0] 선수 명단 고르기 학년별 — 3학년은 지금부터, 1·2학년은 12/10(목)부터(반마다 서버 pFrom·pOk).
@@ -110,7 +111,7 @@ label.btn input{display:none}
 @media (hover:none){.ros button[data-tip]:hover::after{content:none}.ros button.tipon::after{content:attr(data-tip)}}
 .ros .evt{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:3px;text-decoration:none}
 .ros .evt i{font-style:normal;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:99px;background:var(--ok-t);color:var(--ok);white-space:nowrap}
-.ros button.on .evt i{background:rgba(255,255,255,.22);color:#fff}
+
 .ros button.no .evt i{background:#e9ece9;color:#9aa49c}
 .rule{font-size:12px;color:var(--warn);background:var(--warn-t);border-radius:8px;padding:6px 10px;margin-top:8px}
 .bad{font-size:12px;color:var(--danger);background:var(--danger-t);border-radius:8px;padding:6px 10px;margin-top:8px}
@@ -189,7 +190,7 @@ button.lk2{cursor:pointer}.lk2 svg{width:14px;height:14px;fill:none;stroke:curre
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.9.0',PAGE_DEPLOYED='2026-12-03 16:27';
+const PAGE_VERSION='1.9.1',PAGE_DEPLOYED='2026-12-09 00:03';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -299,12 +300,12 @@ function vCls(){
       <div class="evs">${evs.map(e=>{const n=(e.key===ev.key?P:(c.players[e.key]||[])).length,qq=qOf(e,c.key);return `<button data-e="${e.key}" class="${e.key===ev.key?'on':''} ${n>=qq?'full':''}">${esc(e.name)}<em>${n}/${qq}</em></button>`;}).join('')}</div>
       ${pNote(c,pe)}
       <div class="pk ${pe?'':'ro'}">${P.map(x=>`<span>${esc(nm[x]||x)}${pe?`<button data-x="${x}" aria-label="빼기">×</button>`:''}</span>`).join('')||`<em>${(c.pSt||{}).mode==='pe'&&!pe?'아직 정해지지 않았어요':'아직 아무도 없어요'}</em>`}</div>
-      ${pe?`<div class="ros">${c.roster.length?`<div class="nlg"><span><i class="n1"></i>1종목</span><span><i></i>2종목</span><span><i class="n3"></i>3종목</span><span><b class="spl">서포터즈</b></span></div>`:''}<div class="ros">${c.roster.map(s=>{const on=P.includes(s.sid),o=other[s.sid]||[];const gw=!on&&!!ev.grp&&o.some(k=>gOf[k]===ev.grp),cf=!on&&MAX>0&&o.length>=MAX;
+      ${pe?`<div class="rosw">${c.roster.length?`<div class="nlg"><span><i class="n1"></i>1종목</span><span><i></i>2종목</span><span><i class="n3"></i>3종목</span><span><b class="spl">서포터즈</b></span></div>`:''}<div class="ros">${c.roster.map(s=>{const on=P.includes(s.sid),o=other[s.sid]||[];const gw=!on&&!!ev.grp&&o.some(k=>gOf[k]===ev.grp),cf=!on&&MAX>0&&o.length>=MAX;
         const mine=evs.filter(e=>(e.key===ev.key?P:(c.players[e.key]||[])).includes(s.sid)),n=mine.length;
         const tip=`${s.name} · ${s.sid}`+(s.sup?`\n서포터즈${s.role?'('+s.role+')':''}`:'')+(n?`\n지금 ${n}종목: ${mine.map(e=>e.name).join('·')}`:'\n아직 나가는 종목이 없어요')+(MAX>0?(n>=MAX?'\n더 넣을 수 없어요':`\n${MAX-n}종목 더 나갈 수 있어요`):'')+(gw?'\n같은 묶음 종목에 이미 나가요':'');
         return `<button data-s="${s.sid}" data-tip="${esc(tip)}" data-gw="${gw?esc(o.filter(k=>gOf[k]===ev.grp).map(k=>(evs.find(e=>e.key===k)||{}).name||k).join('·')):''}" class="${on?'on':cf?'cf no':''} ${n===1?'n1':n===3?'n3':''}">${s.sup?'<i class="spl">서포터즈</i>':''}${esc(s.name)}<small>${s.sid}</small>${mine.length?`<span class="evt">${mine.map(e=>`<i>${esc(e.name)}</i>`).join('')}</span>`:''}</button>`;}).join('')||'<div class="ro-note">이 반 학생 명단이 아직 없어요.</div>'}</div>
         <div class="rule">${esc(S.d.evRule||'')} · 점선 학생은 이미 최대 종목이에요 · 이름에 손가락을 꾹(PC는 마우스를 올리면) 안내가 나와요</div>
-        <div class="row"><button class="btn" id="psave" ${dirty?'':'disabled'}>${esc(ev.name)} 저장</button>${dirty?'<button class="btn line" id="pundo">되돌리기</button>':''}</div>`:''}
+        <div class="row"><button class="btn" id="psave" ${dirty?'':'disabled'}>${esc(ev.name)} 저장</button>${dirty?'<button class="btn line" id="pundo">되돌리기</button>':''}</div></div>`:''}
       ${c.bad&&c.bad.length?`<div class="bad">규칙에 어긋난 학생 ${c.bad.length}명: ${c.bad.map(x=>esc(nm[x]||x)).join(', ')}</div>`:''}
       ${savedTxt(c.saved.t,c.saved.by,S.fresh==='p'+c.key)}</div></div></section>`;
   const B=$('#body');
