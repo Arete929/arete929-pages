@@ -1,4 +1,4 @@
-<!-- 파일명: v1.0.5_넷볼큰잔치_포스터.html | @version 1.0.5 | 1경기↔5경기 대진 맞바꿈(반마다 아침 1·방과후 1, 2-3만 방과후 2 — 아침 칸이 2개뿐이라) · 결승 날짜·시각을 예선보다 크게(12.21 25pt 코랄 · 15:30 19pt) | (1.0.4) 일정 변경(12/7): 12/11 금 오전은 3학년 영화관람 → 1경기 금 방과후부터, 5경기 12/16 수 아침, 결승 12/21 월 방과후 · 예선 일정 4칸 | (1.0.3) 제목 글꼴 Gugi · KNF 이모지 · 문구 Netball for All · 경기 방식·경기 시각 문구 정리 | (1.0.2) 링크제 설명 상자 뺌 · 주소 끝 #p=…&print=1 이면 열리자마자 인쇄 창 | (1.0.1) 제목 «학급대항 넷볼 큰잔치»로 | 2학년 학급대항 넷볼 큰잔치(링크제) A4 포스터 — 빅발리볼대회 포스터(v1.4.0)와 같은 틀. 화면 위 «자리 넣기»에서 ①~⑤에 반을 고르면 오각형·예선 일정이 채워지고 바로 인쇄. 주소 끝 #p=2-1,2-3,... 로도 채울 수 있음 -->
+<!-- 파일명: v1.0.8_넷볼큰잔치_포스터.html | @version 1.0.8 | 월·수 방과후 두 경기씩(15:30·16:00) + 화 아침 1경기, 금·목 경기 없음, 결승은 따로 넷째 칸 | (1.0.7) 12/11 금 경기 없음 → 1경기 12/10 목 아침으로 당김(12/10·12/14·12/15·12/16), 아침 3·방과후 2 → 2-1만 아침 2경기 | (1.0.6) 12/11 금 경기 없음 → 12/14 월~12/17 목, 5경기 12/17 목 방과후 16:30 (대진 조합은 v1.0.5 그대로, 순서만) | (1.0.5) 1경기↔5경기 대진 맞바꿈(반마다 아침 1·방과후 1, 2-3만 방과후 2 — 아침 칸이 2개뿐이라) · 결승 날짜·시각을 예선보다 크게(12.21 25pt 코랄 · 15:30 19pt) | (1.0.4) 일정 변경(12/7): 12/11 금 오전은 3학년 영화관람 → 1경기 금 방과후부터, 5경기 12/16 수 아침, 결승 12/21 월 방과후 · 예선 일정 4칸 | (1.0.3) 제목 글꼴 Gugi · KNF 이모지 · 문구 Netball for All · 경기 방식·경기 시각 문구 정리 | (1.0.2) 링크제 설명 상자 뺌 · 주소 끝 #p=…&print=1 이면 열리자마자 인쇄 창 | (1.0.1) 제목 «학급대항 넷볼 큰잔치»로 | 2학년 학급대항 넷볼 큰잔치(링크제) A4 포스터 — 빅발리볼대회 포스터(v1.4.0)와 같은 틀. 화면 위 «자리 넣기»에서 ①~⑤에 반을 고르면 오각형·예선 일정이 채워지고 바로 인쇄. 주소 끝 #p=2-1,2-3,... 로도 채울 수 있음 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -114,14 +114,14 @@ body{font-family:var(--font);color:#111;word-break:keep-all}
     <h2>자리 넣기 <small>추첨한 꼭짓점 ①~⑤에 반을 고르면 포스터가 바로 바뀝니다 · 이 상자는 인쇄되지 않아요</small></h2>
     <div class="rows" id="rows"></div>
     <div class="acts"><button class="pr" id="print" type="button">인쇄하기 (A4)</button><button id="clear" type="button">자리 모두 비우기</button><span id="msg"></span></div>
-    <div style="font-size:11.5px;color:#888;text-align:center;line-height:1.6">넷볼 큰잔치 포스터 · v1.0.5 · 배포 2026-12-08 11:26 (KST)<br>ⓒKIMJINHO</div>
+    <div style="font-size:11.5px;color:#888;text-align:center;line-height:1.6">넷볼 큰잔치 포스터 · v1.0.8 · 배포 2026-12-08 11:55 (KST)<br>ⓒKIMJINHO</div>
   </section>
 
   <div class="page">
     <div class="pent" id="pent"></div>
     <div class="top">
       <div class="ey">혜원여자중학교<br>2학년</div>
-      <div class="dt">12.11 금<br>— 12.21 월<small>아침시간 · 방과후<br>체육관</small></div>
+      <div class="dt">12.14 월<br>— 12.21 월<small>아침시간 · 방과후<br>체육관</small></div>
     </div>
 
     <img class="knf" src="knf.png" alt="KNF">
@@ -133,7 +133,7 @@ body{font-family:var(--font);color:#111;word-break:keep-all}
     </div>
 
     <section class="sch">
-      <div class="sh"><h2>예선 일정<small>5개 반 링크제 5경기</small></h2><div class="lg">아침 경기 08:10 시작<br>방과후 경기 (월·수·금) 15:30 · (화·목) 16:30</div></div>
+      <div class="sh"><h2>예선 일정<small>5개 반 링크제 5경기</small></h2><div class="lg">아침 경기 08:10 시작<br>방과후 경기 15:30 · 16:00 (두 경기)</div></div>
       <div class="cols" id="cols"></div>
     </section>
 
@@ -149,9 +149,9 @@ body{font-family:var(--font);color:#111;word-break:keep-all}
 <script>
 var CLS=['2-1','2-2','2-3','2-4','2-5'];
 /* 예선 — [경기, 요일칸, 시간, 자리A, 자리B] · 같은 날 두 경기는 서로 다른 네 반 */
-var G=[[1,0,'방과후',5,1,'15:30'],[2,1,'방과후',3,4,'15:30'],[3,2,'아침시간',4,5,'08:10'],[4,2,'방과후',2,3,'16:30'],[5,3,'아침시간',1,2,'08:10']];
-var D=[['12.11','금'],['12.14','월'],['12.15','화'],['12.16','수']];
-var DS=['12.11 금 15:30','12.14 월 15:30','12.15 화 08:10','12.15 화 16:30','12.16 수 08:10'];
+var G=[[1,0,'방과후',3,4,'15:30'],[2,0,'방과후',1,2,'16:00'],[3,1,'아침시간',4,5,'08:10'],[4,2,'방과후',2,3,'15:30'],[5,2,'방과후',5,1,'16:00']];
+var D=[['12.14','월'],['12.15','화'],['12.16','수']];
+var DS=['12.14 월 15:30','12.14 월 16:00','12.15 화 08:10','12.16 수 15:30','12.16 수 16:00'];
 var P=['','','','',''];
 function load(){
   var h=(location.hash.match(/p=([^&]*)/)||[])[1];
@@ -194,12 +194,11 @@ function sched(){
   var side=function(i){return nm(i)?nm(i):'<span class="e">'+i+'번</span>';},h='';
   D.forEach(function(d,i){
     h+='<div class="day"><h3>'+d[0]+'<small>'+d[1]+'</small></h3>';
-    if(i===0)h+='<div class="off">아침시간 — 3학년 영화관람<br>(경기 없음)</div>';
-    if(i===1)h+='<div class="off">아침시간 — 혜원여고 배드민턴대회<br>(체육관 사용 없음)</div>';
+    if(i===0)h+='<div class="off">아침시간 — 혜원여고 배드민턴대회<br>(체육관 사용 없음)</div>';
     G.filter(function(g){return g[1]===i;}).forEach(function(g){
       h+='<div class="g"><div class="m"><span><b>'+g[0]+'경기</b> · '+g[2]+'</span><span>'+(g[5]||'')+'</span></div><div class="vs">'+side(g[3])+'<i>VS</i>'+side(g[4])+'</div><div class="w">'+circ[g[3]-1]+'번 자리 · '+circ[g[4]-1]+'번 자리</div></div>';
     });
-    if(i===3)h+='<div class="fin"><div class="k">결승</div><div class="dd">12.21<small>월</small></div><div class="tm"><small>방과후</small>15:30</div><div class="pl">체육관</div><div class="vs">1위<i>VS</i>2위</div></div>';
+    if(i===D.length-1)h+='</div><div class="day"><h3>&nbsp;</h3><div class="fin"><div class="k">결승</div><div class="dd">12.21<small>월</small></div><div class="tm"><small>방과후</small>15:30</div><div class="pl">체육관</div><div class="vs">1위<i>VS</i>2위</div></div>';
     h+='</div>';
   });
   document.getElementById('cols').innerHTML=h;
