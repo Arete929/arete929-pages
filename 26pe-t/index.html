@@ -1,4 +1,4 @@
-<!-- 파일명: teacher.html | @version 1.9.1 -->
+<!-- 파일명: teacher.html | @version 1.10.0 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 담임교사 학급 관리 (교사용, GitHub Pages)
-  @version 1.9.1
+  @version 1.10.0
+  [1.10.0] 선수 저장 기록 — 종목마다 마지막 저장(언제·어디서·무엇으로)과 반별 «저장 기록»(전자칠판·학생 사이트·담임 페이지·관리자 화면 / 반 대표 코드·마스터 번호), 현황 표에도.
   [1.9.1] 선수 고르기 학생 칸이 좁은 한 줄로 몰리던 것 고침(«ros» 칸 안에 «ros» 가 또 들어가 있었다 → 바깥은 rosw) · 고른 학생 칸의 종목 이름표가 흰 글씨로 안 보이던 것 고침.
   [1.9.0] 선수 명단: 서포터즈 노란 라벨, 1종목 초록·3종목 보라 바탕, 툴팁(마우스 올리기·폰은 꾹 누르기), 최대 3종목, 같은 묶음 겹침은 확인 창 뒤 넣기.
   [1.8.0] 선수 명단 안내 — 3학년은 «12월 15일(화)까지 골라 주세요» 띠(마감 뒤 보기만), 1·2학년은 «체육 선생님이 한꺼번에 정해요» 상자(담임은 보기만).
@@ -82,6 +83,7 @@ h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
 .btn{height:38px;padding:0 16px;border-radius:99px;border:0;background:var(--blue);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center}
 .btn.line{background:#fff;border:1.5px solid var(--line2);color:var(--ink2)}.btn:disabled{background:#c3cde3;cursor:default}
 label.btn input{display:none}
+.src{display:inline-block!important;width:auto!important;font-size:11.5px;font-weight:800;border-radius:7px;padding:1px 7px;margin:0 2px;white-space:nowrap}.src.sb{background:#efe7ff;color:#5b2fb8}.src.ss{background:#e3f6ea;color:#0d6b45}.src.st{background:#e3edff;color:#1d4bb8}.src.sad{background:#eceff3;color:#4a5160}.knd{font-size:12px;color:#7d8a80;white-space:nowrap}.knd.master{color:#b45309;font-weight:800}.evsv{font-size:12.5px;color:#7d8a80;margin-top:8px;line-height:1.9}.evsv.ok{color:#16884f;font-weight:700}.hist{margin-top:10px;border:1px solid #e3e8e3;border-radius:12px;padding:8px 12px;background:#fbfcfb}.hist summary{font-weight:800;font-size:13px;cursor:pointer;color:#2b3a30}.hist summary small{color:#7d8a80;font-weight:600;margin-left:4px}.hist table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}.hist td{padding:6px 4px;border-top:1px dashed #e3e8e3;vertical-align:middle}.hist td.t{white-space:nowrap;color:#7d8a80;width:74px}.hist td:nth-child(3),.hist td:nth-child(4){width:1%;white-space:nowrap;padding-left:10px}.hist td small{color:#7d8a80}.svlg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:#7d8a80;margin-top:6px}
 .saved{font-size:12.5px;color:var(--muted2);margin-top:6px}.saved.ok{color:var(--ok);font-weight:700}.saved b{color:var(--ink2)}
 .ro-note{font-size:12.5px;color:var(--muted);background:#f4f6f4;border-radius:8px;padding:7px 10px;margin-bottom:10px}
 .evs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
@@ -190,7 +192,16 @@ button.lk2{cursor:pointer}.lk2 svg{width:14px;height:14px;fill:none;stroke:curre
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.9.1',PAGE_DEPLOYED='2026-12-09 00:03';
+const PAGE_VERSION='1.10.0',PAGE_DEPLOYED='2026-12-09 19:19';
+const SRC={board:['전자칠판','sb'],site:['학생 사이트','ss'],tch:['담임 페이지','st'],admin:['관리자 화면','sad']},KIND={rep:'반 대표 코드',master:'마스터 번호',admin:'관리자 계정'};
+const svT=t=>{const m=String(t||'').match(/^\d{4}\.(\d{2})\.(\d{2}) (\d{2}:\d{2})/);return m?`${+m[1]}/${+m[2]} ${m[3]}`:esc(t||'');};
+const srcB=r=>{const s=SRC[r.src]||['기록 없음','sad'];return `<b class="src ${s[1]}">${s[0]}</b>`;};
+const kindT=r=>`<span class="knd ${esc(r.kind||'')}">${KIND[r.kind]||''}${r.kind==='master'&&r.who?' · '+esc(r.who):''}</span>`;
+function evSaved(c,k,fresh){const r=((c.plog||{}).sv||{})[k];if(!r)return '';return `<div class="evsv ${fresh?'ok':''}">${fresh?'✅ 방금 저장':'이 종목 마지막 저장'} · ${svT(r.t)} ${srcB(r)} ${kindT(r)}</div>`;}
+function histBox(c,evs){const h=(c.plog||{}).hist||[];if(!h.length)return '';const EN=k=>(evs.find(e=>e.key===k)||{}).name||k;
+  return `<details class="hist" open><summary>${esc(c.key)} 저장 기록<small>최근 ${Math.min(h.length,8)}번</small></summary><table>${h.slice(0,8).map(r=>`<tr><td class="t">${svT(r.t)}</td><td>${esc(EN(r.ev))} <small>${r.n}명</small></td><td>${srcB(r)}</td><td>${kindT(r)}</td></tr>`).join('')}</table></details>`;}
+function lastSv(c){const h=(c.plog||{}).hist||[];return h[0]||null;}
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -307,7 +318,7 @@ function vCls(){
         <div class="rule">${esc(S.d.evRule||'')} · 점선 학생은 이미 최대 종목이에요 · 이름에 손가락을 꾹(PC는 마우스를 올리면) 안내가 나와요</div>
         <div class="row"><button class="btn" id="psave" ${dirty?'':'disabled'}>${esc(ev.name)} 저장</button>${dirty?'<button class="btn line" id="pundo">되돌리기</button>':''}</div></div>`:''}
       ${c.bad&&c.bad.length?`<div class="bad">규칙에 어긋난 학생 ${c.bad.length}명: ${c.bad.map(x=>esc(nm[x]||x)).join(', ')}</div>`:''}
-      ${savedTxt(c.saved.t,c.saved.by,S.fresh==='p'+c.key)}</div></div></section>`;
+      ${evSaved(c,ev.key,S.fresh==='p'+c.key)||savedTxt(c.saved.t,c.saved.by,S.fresh==='p'+c.key)}${histBox(c,evs)}</div></div></section>`;
   const B=$('#body');
   B.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{if(dirty&&!await uiConfirm('저장하지 않은 선수 고침이 있어요. 다른 반으로 갈까요?'))return;S.sel=b.dataset.c;S.pick=null;S.fresh='';vCls();});
   B.querySelectorAll('[data-e]').forEach(b=>b.onclick=async()=>{if(dirty&&!await uiConfirm('저장하지 않은 선수 고침이 있어요. 다른 종목으로 갈까요?'))return;S.ev=b.dataset.e;S.pick=null;S.fresh='';vCls();});
@@ -392,7 +403,7 @@ function vSum(){
   $('#body').innerHTML=`<section class="panel"><div class="ph"><h3>종목별 선수 현황</h3><span>줄을 누르면 그 반을 열어요 · 초록=다 채움, 주황=채우는 중</span></div><div style="overflow-x:auto"><table class="sum">
     <tr><th>반</th>${evs.map(e=>`<th>${esc(e.name)}</th>`).join('')}<th class="sv">마지막 저장</th></tr>
     ${S.d.classes.map(c=>`<tr class="${c.key===S.d.me.key?'mine':''}" data-r="${c.key}"><td>${c.key}</td>${evs.map(e=>{const n=(c.players[e.key]||[]).length,qq=qOf(e,c.key);return `<td class="${n>=qq?'f':n?'p':'n'}">${n}/${qq}</td>`;}).join('')}
-      <td class="sv">${c.saved.t?esc(String(c.saved.t).slice(5,16))+(c.saved.by?' · '+esc(c.saved.by):''):'—'}</td></tr>`).join('')}</table></div></section>`;
+      <td class="sv">${lastSv(c)?svT(lastSv(c).t)+' '+srcB(lastSv(c))+' '+kindT(lastSv(c)):c.saved.t?esc(String(c.saved.t).slice(5,16))+(c.saved.by?' · '+esc(c.saved.by):''):'—'}</td></tr>`).join('')}</table></div></section>`;
   $('#body').querySelectorAll('[data-r]').forEach(r=>r.onclick=()=>{S.sel=r.dataset.r;S.tab='cls';S.pick=null;vMain();});
 }
 
