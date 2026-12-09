@@ -1,4 +1,4 @@
-<!-- 파일명: banti.html | @version 1.7.2 -->
+<!-- 파일명: banti.html | @version 1.8.0 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 반티 사진 올리기 (학생용, GitHub Pages)
-  @version 1.7.2
+  @version 1.8.0
+  [1.8.0] 종목별 선수 등록 열림 — 담임 화면처럼 학생 칸에 종목 수 색·종목 이름표, 같은 묶음 겹치면 한 번 더 묻기, «우리 반 한눈에» 표.
   [1.7.2] 반티 사진 칸을 세로형(3:4)으로, 사진은 잘리지 않게 통째로.
   [1.7.1] 마스터 코드로 들어오면 반 표시 카드에 «마스터 코드로 들어옴 · 체육교사 ○○○ · 모든 반·기간 상관없이 편집»(파란 테두리).
   [1.7.0] 코드 칸: 다 넣어도 저절로 들어가지 않고 «입장» 단추(Enter 도 됨). 체육 선생님 마스터 코드(4자리)로도 들어감 — 모든 반, 기간 상관없이.
@@ -160,13 +161,33 @@ label.big input{display:none}
 .roster button.cf{border-color:#f1c27a;background:var(--warn-t)}
 .rule{margin:12px 0 0;font-size:12.5px;color:var(--warn);background:var(--warn-t);border-radius:10px;padding:9px 11px;line-height:1.5}
 .save{margin-top:14px}
+.nlg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted);margin:12px 0 0}
+.nlg span{display:inline-flex;align-items:center;gap:5px}.nlg i{width:12px;height:12px;border-radius:4px;border:1.5px solid var(--line2);background:#fff}
+.nlg i.n1{background:#e7f6ee;border-color:#9fd6b6}.nlg i.n3{background:#f1e9fd;border-color:#c5a8f0}
+.roster button.n1{background:#e7f6ee;border-color:#9fd6b6}.roster button.n3{background:#f1e9fd;border-color:#c5a8f0}
+.roster button.on{outline:2.5px solid var(--blue);outline-offset:-1px}
+.roster .evt{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:3px}
+.roster .evt i{font-style:normal;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:99px;background:var(--ok-t);color:var(--ok);white-space:nowrap}
+.sumt{margin:16px 0 0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff}
+.sumt h4{margin:0;padding:10px 12px;font-size:14px;background:#f6f8f6;display:flex;justify-content:space-between;align-items:center}
+.sumt h4 small{font-size:12px;color:var(--muted);font-weight:600}
+.sumt .tw{overflow-x:auto}
+.sumt table{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.sumt col.cn{width:31%}.sumt col.cc{width:13%}
+.sumt th,.sumt td{padding:6px 5px;border-top:1px solid #eef0ee;text-align:center;white-space:nowrap}
+.sumt th{font-size:11px;color:var(--muted);font-weight:700;white-space:normal;line-height:1.2;word-break:keep-all}
+.sumt td.nm{text-align:left;font-weight:700;padding-left:10px}.sumt td.nm small{color:var(--muted2);font-weight:600;margin-right:6px}
+.sumt td.y{color:var(--blue-d);font-weight:900}
+.sumt td.c b{display:inline-block;min-width:22px;padding:2px 6px;border-radius:99px;background:#eef0ee;font-size:11.5px}
+.sumt td.c.c1 b{background:#e7f6ee;color:#16884f}.sumt td.c.c2 b{background:var(--blue-t);color:var(--blue-d)}.sumt td.c.c3 b{background:#f1e9fd;color:#6b3fb8}.sumt td.c.c0 b{background:#fde8ea;color:var(--danger)}
+.sumt tfoot td{background:#f6f8f6;font-weight:800;font-size:12px}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="top"><img class="mk" src="img/logo.webp" alt="혜원여자중학교 교표" width="58" height="58"><div><small id="yr">혜원 체육의 날</small><h1 id="htitle">반티·선수 등록</h1></div></div>
   <div class="pad" id="main"><div class="loading">불러오는 중…</div></div>
-  <footer class="vf"><span id="ft">반티·선수 등록</span> · v1.7.2 · 배포 <span id="dep">2026-11-30 00:53</span> (KST)<br>ⓒKIMJINHO</footer>
+  <footer class="vf"><span id="ft">반티·선수 등록</span> · v1.8.0 · 배포 <span id="dep">2026-12-09 13:12</span> (KST)<br>ⓒKIMJINHO</footer>
 </div>
 <div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true"><p id="dlgMsg"></p><div class="acts"><button class="no" id="dlgNo">취소</button><button class="ok" id="dlgOk">확인</button></div></div></div>
 <div class="toast" id="toast"></div>
@@ -292,10 +313,17 @@ function bindMain(){
   $('#back').onclick=()=>{S.d=null;S.code='';S.mode='';ss.del('sdb');$('#htitle').textContent='반티·선수 등록';B&&boot(false);};
   $('#main').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m==='players'&&PL_SOON){uiAlert('종목 선정은 추후 안내됩니다.');return;}S.mode=b.dataset.m;S.pick=null;S.fresh=false;S.pfresh=false;vMain();scrollTo(0,0);});}
 /* 종목 선수 등록은 아직 열지 않는다 — 열 때 false 로 */
-const PL_SOON=true;
+const PL_SOON=false;
 function vMain(){
   $('#htitle').textContent=S.mode==='players'?'선수 등록':S.mode==='banti'?'반티 사진 올리기':'반티·선수 등록';
   if(S.mode==='players')vPlayers();else if(S.mode==='banti')vUp();else vMenu();}
+/* 우리 반 한눈에 — 학생마다 나가는 종목(지금 고르는 종목은 저장 전 것까지)·종목 수 */
+function sumTable(d,ev){const cur=e=>e.key===ev.key?S.pick:(d.players[e.key]||[]);
+  const rows=d.roster.map(x=>{const on=d.events.map(e=>cur(e).includes(x.sid)),n=on.filter(Boolean).length;
+    return `<tr><td class="nm"><small>${x.sid.slice(2)}</small>${esc(x.name)}</td>${on.map(v=>`<td class="${v?'y':''}">${v?'●':''}</td>`).join('')}<td class="c c${Math.min(n,3)}"><b>${n}</b></td></tr>`;}).join('');
+  const zero=d.roster.filter(x=>!d.events.some(e=>cur(e).includes(x.sid))).length;
+  return `<div class="sumt"><h4>우리 반 한눈에<small>${d.roster.length}명 · 아직 0종목 ${zero}명</small></h4><div class="tw"><table><colgroup><col class="cn">${d.events.map(()=>'<col>').join('')}<col class="cc"></colgroup><thead><tr><th style="text-align:left;padding-left:10px">학생</th>${d.events.map(e=>`<th>${esc(e.name)}</th>`).join('')}<th>종목 수</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td class="nm">고른 인원</td>${d.events.map(e=>`<td>${cur(e).length}/${e.quota}</td>`).join('')}<td></td></tr></tfoot></table></div></div>`;}
 const EVN=k=>(S.d.events.find(e=>e.key===k)||{name:k}).name;
 function vPlayers(){
   const d=S.d;if(!S.ev||!d.events.some(e=>e.key===S.ev))S.ev=d.events[0].key;
@@ -309,19 +337,23 @@ function vPlayers(){
   $('#main').innerHTML=who('나가기')+mseg()+`<div class="evpal">${d.events.map(e=>`<button data-e="${e.key}" class="${e.key===ev.key?'on':''}">${esc(e.name)}<em>${(e.key===ev.key?S.pick:(d.players[e.key]||[])).length}/${e.quota}</em></button>`).join('')}</div>
     <div class="need"><span>${esc(ev.name)} <b class="num">${S.pick.length}/${ev.quota}</b></span>${left===0?'<span class="ok">다 골랐어요</span>':left>0?`<span>${left}명 더</span>`:''}</div>
     <div class="picked">${S.pick.map(x=>`<span>${esc(nm[x]||x)}</span>`).join('')||'<em>아래에서 나갈 친구를 눌러요</em>'}</div>
-    ${d.roster.length?`<div class="roster">${d.roster.map(x=>{const on=S.pick.includes(x.sid),o=other[x.sid]||[];const no=!on&&!!ev.grp&&o.some(k=>gOf[k]===ev.grp),cf=!on&&!no&&MAX>0&&o.length>=MAX;
-      return `<button data-s="${x.sid}" class="${on?'on':no?'no':cf?'cf':''}" ${no?'disabled':''}>${esc(x.name)}<small>${x.sid.slice(2)}번${o.length?' · '+o.map(EVN).join('·'):''}</small></button>`}).join('')}</div>`:'<div class="closed" style="margin-top:12px">아직 우리 반 명단이 없어요. 체육 선생님께 말씀드려 주세요.</div>'}
-    <div class="rule">한 사람은 최소 1종목${MAX>0?', 최대 '+MAX+'종목':''}!${d.evRule&&d.evRule.indexOf(' — ')>0?' '+esc(d.evRule.split(' — ')[1])+'만 나갈 수 있어요.':''}${mates.length?` 줄 그은 친구는 같은 묶음(${esc(mates.join('·'))})에 이미 들어가 있어요.`:''}</div>
+    ${d.roster.length?`<div class="nlg"><span><i class="n1"></i>1종목</span><span><i></i>2종목</span><span><i class="n3"></i>3종목</span><span>파란 테두리 = 지금 고른 친구</span></div><div class="roster">${d.roster.map(x=>{const on=S.pick.includes(x.sid),o=other[x.sid]||[];const gw=!on&&!!ev.grp&&o.some(k=>gOf[k]===ev.grp),cf=!on&&MAX>0&&o.length>=MAX;
+      const mine=d.events.filter(e=>(e.key===ev.key?S.pick:(d.players[e.key]||[])).includes(x.sid)),n=mine.length;
+      return `<button data-s="${x.sid}" data-gw="${gw?esc(o.filter(k=>gOf[k]===ev.grp).map(EVN).join('·')):''}" class="${on?'on':cf?'cf':''} ${n===1?'n1':n===3?'n3':''}">${esc(x.name)}<small>${x.sid.slice(2)}번</small>${n?`<span class="evt">${mine.map(e=>`<i>${esc(e.name)}</i>`).join('')}</span>`:''}</button>`}).join('')}</div>`:'<div class="closed" style="margin-top:12px">아직 우리 반 명단이 없어요. 체육 선생님께 말씀드려 주세요.</div>'}
+    <div class="rule">한 사람은 최소 1종목${MAX>0?', 최대 '+MAX+'종목':''}!${mates.length?` ${esc(ev.name)}·${esc(mates.join('·'))}은(는) 되도록 한 사람이 하나만 나가요(겹치면 한 번 더 물어봐요).`:''}</div>
     ${d.repOpen?`<button class="big save" id="psave">${esc(ev.name)} 저장</button>`:'<div class="closed" style="margin-top:12px"><b>선수 등록이 마감되었어요</b>바꿀 게 있으면 체육 선생님께 말씀드려 주세요.</div>'}
-    <div class="savedat ${S.pfresh?'ok':''}" style="margin-top:8px">${d.savedAt?(S.pfresh?'✅ 저장됨 · ':'마지막 저장 · ')+esc(d.savedAt):''}</div>`;
+    <div class="savedat ${S.pfresh?'ok':''}" style="margin-top:8px">${d.savedAt?(S.pfresh?'✅ 저장됨 · ':'마지막 저장 · ')+esc(d.savedAt):''}</div>
+    ${d.roster.length?sumTable(d,ev):''}`;
   bindMain();
   $('#main').querySelectorAll('[data-e]').forEach(b=>b.onclick=async()=>{
     const cur=(d.players[ev.key]||[]).slice().sort().join(),now=S.pick.slice().sort().join();
     if(cur!==now&&d.repOpen&&!await uiConfirm(`«${ev.name}»에서 고른 것을 아직 저장하지 않았어요.\n저장하지 않고 다른 종목으로 갈까요?`))return;
     S.ev=b.dataset.e;S.pick=null;S.pfresh=false;vPlayers();});
-  $('#main').querySelectorAll('.roster button').forEach(b=>b.onclick=()=>{const x=b.dataset.s;
+  $('#main').querySelectorAll('.roster button').forEach(b=>b.onclick=async()=>{const x=b.dataset.s;
     if(S.pick.includes(x))S.pick=S.pick.filter(y=>y!==x);
-    else{if(S.pick.length>=ev.quota){toast(ev.name+'은(는) '+ev.quota+'명까지예요');return;}if(b.classList.contains('cf')){toast('이미 '+MAX+'종목에 나가요');return;}S.pick.push(x);}
+    else{if(S.pick.length>=ev.quota){toast(ev.name+'은(는) '+ev.quota+'명까지예요');return;}if(b.classList.contains('cf')){toast('이미 '+MAX+'종목에 나가요');return;}
+      if(b.dataset.gw&&!await uiConfirm(`${nm[x]||x}은(는) 이미 «${b.dataset.gw}»에 나가요.\n${ev.name}·${b.dataset.gw}은(는) 되도록 한 사람이 하나만 나가요.\n그래도 ${ev.name}에 넣을까요?`))return;
+      S.pick.push(x);}
     S.pfresh=false;vPlayers();});
   const sv=$('#psave');sv&&(sv.onclick=async()=>{
     if(S.pick.length<ev.quota&&!await uiConfirm(`${ev.name}은(는) ${ev.quota}명인데 ${S.pick.length}명만 골랐어요.\n이대로 저장할까요? (나중에 더 넣을 수 있어요)`))return;
