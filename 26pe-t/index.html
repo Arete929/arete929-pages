@@ -1,4 +1,4 @@
-<!-- 파일명: teacher.html | @version 1.10.0 -->
+<!-- 파일명: teacher.html | @version 1.11.0 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -183,6 +183,7 @@ button.lk2{cursor:pointer}.lk2 svg{width:14px;height:14px;fill:none;stroke:curre
 .dline svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .dline b{font-size:15px}.dline span{font-size:13px;margin-left:auto;font-weight:700;opacity:.85}
 .rulesp{padding:0;overflow:hidden}.rulesp iframe{display:block;width:100%;height:max(620px,calc(100vh - 40px));height:max(620px,calc(100dvh - 40px));border:0;background:#f5f7f4}
+.ntg{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:800;font-style:normal;line-height:1.5;vertical-align:1px;white-space:nowrap;letter-spacing:0}.ntg.ns{background:#ffd84d;color:#5a3300}.ntg.nl{background:#6d28d9;color:#fff}
 </style>
 </head>
 <body>
@@ -192,7 +193,7 @@ button.lk2{cursor:pointer}.lk2 svg{width:14px;height:14px;fill:none;stroke:curre
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.10.0',PAGE_DEPLOYED='2026-12-09 19:19';
+const PAGE_VERSION='1.11.0',PAGE_DEPLOYED='2026-12-09 21:55';
 const SRC={board:['전자칠판','sb'],site:['학생 사이트','ss'],tch:['담임 페이지','st'],admin:['관리자 화면','sad']},KIND={rep:'반 대표 코드',master:'마스터 번호',admin:'관리자 계정'};
 const svT=t=>{const m=String(t||'').match(/^\d{4}\.(\d{2})\.(\d{2}) (\d{2}:\d{2})/);return m?`${+m[1]}/${+m[2]} ${m[3]}`:esc(t||'');};
 const srcB=r=>{const s=SRC[r.src]||['기록 없음','sad'];return `<b class="src ${s[1]}">${s[0]}</b>`;};
@@ -226,6 +227,7 @@ const S={auth:ss.get('sdt')||null,d:null,tab:'cls',sel:'',ev:'',pick:null,fresh:
 const C=k=>S.d.classes.find(c=>c.key===k);
 const qOf=(e,k)=>e.q&&e.q[k]!=null?e.q[k]:e.quota;
 const doneOf=c=>S.d.events.filter(e=>(c.players[e.key]||[]).length>=qOf(e,c.key)).length;
+const NT=s=>(s&&s.sup?'<b class="ntg ns">서포터즈</b>':'')+(s&&s.tag?'<b class="ntg nl">'+esc(s.tag)+'</b>':'');
 const nmOf=c=>{const m={};c.roster.forEach(s=>m[s.sid]=s.name);return m;};
 const savedTxt=(t,by,fresh)=>t?`<div class="saved ${fresh?'ok':''}">${fresh?'✅ 저장됨':'마지막 저장'} · ${esc(t)}${by?' · <b>'+esc(by)+'</b>':''}</div>`:'<div class="saved">아직 저장 안 함</div>';
 
@@ -310,11 +312,11 @@ function vCls(){
     <div><h4>종목 선수</h4>
       <div class="evs">${evs.map(e=>{const n=(e.key===ev.key?P:(c.players[e.key]||[])).length,qq=qOf(e,c.key);return `<button data-e="${e.key}" class="${e.key===ev.key?'on':''} ${n>=qq?'full':''}">${esc(e.name)}<em>${n}/${qq}</em></button>`;}).join('')}</div>
       ${pNote(c,pe)}
-      <div class="pk ${pe?'':'ro'}">${P.map(x=>`<span>${esc(nm[x]||x)}${pe?`<button data-x="${x}" aria-label="빼기">×</button>`:''}</span>`).join('')||`<em>${(c.pSt||{}).mode==='pe'&&!pe?'아직 정해지지 않았어요':'아직 아무도 없어요'}</em>`}</div>
-      ${pe?`<div class="rosw">${c.roster.length?`<div class="nlg"><span><i class="n1"></i>1종목</span><span><i></i>2종목</span><span><i class="n3"></i>3종목</span><span><b class="spl">서포터즈</b></span></div>`:''}<div class="ros">${c.roster.map(s=>{const on=P.includes(s.sid),o=other[s.sid]||[];const gw=!on&&!!ev.grp&&o.some(k=>gOf[k]===ev.grp),cf=!on&&MAX>0&&o.length>=MAX;
+      <div class="pk ${pe?'':'ro'}">${P.map(x=>`<span>${esc(nm[x]||x)}${NT(c.roster.find(s=>s.sid===x))}${pe?`<button data-x="${x}" aria-label="빼기">×</button>`:''}</span>`).join('')||`<em>${(c.pSt||{}).mode==='pe'&&!pe?'아직 정해지지 않았어요':'아직 아무도 없어요'}</em>`}</div>
+      ${pe?`<div class="rosw">${c.roster.length?`<div class="nlg"><span><i class="n1"></i>1종목</span><span><i></i>2종목</span><span><i class="n3"></i>3종목</span><span><b class="ntg ns" style="margin:0">서포터즈</b><b class="ntg nl">체육부</b> 이름표</span></div>`:''}<div class="ros">${c.roster.map(s=>{const on=P.includes(s.sid),o=other[s.sid]||[];const gw=!on&&!!ev.grp&&o.some(k=>gOf[k]===ev.grp),cf=!on&&MAX>0&&o.length>=MAX;
         const mine=evs.filter(e=>(e.key===ev.key?P:(c.players[e.key]||[])).includes(s.sid)),n=mine.length;
         const tip=`${s.name} · ${s.sid}`+(s.sup?`\n서포터즈${s.role?'('+s.role+')':''}`:'')+(n?`\n지금 ${n}종목: ${mine.map(e=>e.name).join('·')}`:'\n아직 나가는 종목이 없어요')+(MAX>0?(n>=MAX?'\n더 넣을 수 없어요':`\n${MAX-n}종목 더 나갈 수 있어요`):'')+(gw?'\n같은 묶음 종목에 이미 나가요':'');
-        return `<button data-s="${s.sid}" data-tip="${esc(tip)}" data-gw="${gw?esc(o.filter(k=>gOf[k]===ev.grp).map(k=>(evs.find(e=>e.key===k)||{}).name||k).join('·')):''}" class="${on?'on':cf?'cf no':''} ${n===1?'n1':n===3?'n3':''}">${s.sup?'<i class="spl">서포터즈</i>':''}${esc(s.name)}<small>${s.sid}</small>${mine.length?`<span class="evt">${mine.map(e=>`<i>${esc(e.name)}</i>`).join('')}</span>`:''}</button>`;}).join('')||'<div class="ro-note">이 반 학생 명단이 아직 없어요.</div>'}</div>
+        return `<button data-s="${s.sid}" data-tip="${esc(tip)}" data-gw="${gw?esc(o.filter(k=>gOf[k]===ev.grp).map(k=>(evs.find(e=>e.key===k)||{}).name||k).join('·')):''}" class="${on?'on':cf?'cf no':''} ${n===1?'n1':n===3?'n3':''}">${esc(s.name)}${NT(s)}<small>${s.sid}</small>${mine.length?`<span class="evt">${mine.map(e=>`<i>${esc(e.name)}</i>`).join('')}</span>`:''}</button>`;}).join('')||'<div class="ro-note">이 반 학생 명단이 아직 없어요.</div>'}</div>
         <div class="rule">${esc(S.d.evRule||'')} · 점선 학생은 이미 최대 종목이에요 · 이름에 손가락을 꾹(PC는 마우스를 올리면) 안내가 나와요</div>
         <div class="row"><button class="btn" id="psave" ${dirty?'':'disabled'}>${esc(ev.name)} 저장</button>${dirty?'<button class="btn line" id="pundo">되돌리기</button>':''}</div></div>`:''}
       ${c.bad&&c.bad.length?`<div class="bad">규칙에 어긋난 학생 ${c.bad.length}명: ${c.bad.map(x=>esc(nm[x]||x)).join(', ')}</div>`:''}
