@@ -1,4 +1,4 @@
-<!-- 파일명: index.html | @version 3.10.0 — 대진표를 카드뉴스 모양·학년 탭으로 | 학생 배부용 사이트: 홈·선수 명단·종목 설명(rules.html)·대진표(하단 탭)·반티 모아 보기·응원 음원 추천 -->
+<!-- 파일명: index.html | @version 3.10.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌, 12/10) | 3.10.0 대진표를 카드뉴스 모양·학년 탭으로 | 학생 배부용 사이트: 홈·선수 명단·종목 설명(rules.html)·대진표(하단 탭)·반티 모아 보기·응원 음원 추천 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -317,7 +317,6 @@ button,input{font-family:inherit}
 .mtag{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;background:#e6f5ec;color:#166534;white-space:nowrap}.mtag.no{background:#fde8e8;color:#991b1b}.mtag.pl{background:#e8eefc;color:#173ea9}
 .ttag{font-size:11px;font-weight:800;background:#ede6fd;color:#5b21b6;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
 
-/* HIDE_TABS — 하단 메뉴 잠시 숨김(2026-11-30). 다시 열 때 이 줄을 지운다 */ .tabs{display:none!important} body{padding-bottom:calc(16px + env(safe-area-inset-bottom))} .home1{display:inline-flex!important}
 </style>
 </head>
 <body>
@@ -353,7 +352,7 @@ button,input{font-family:inherit}
 
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='3.10.0', PAGE_DEPLOYED='2026-12-03 10:34';
+const PAGE_VERSION='3.10.1', PAGE_DEPLOYED='2026-12-10 23:08';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};

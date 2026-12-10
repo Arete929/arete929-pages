@@ -1,4 +1,4 @@
-<!-- 파일명: index.html | @version 1.7.0 — 디자인 점검 반영: PC(900px 이상) 큰 머리·바로가기 3칸 카드, 머리글 버전 알약, 글자 12px 이상, 키보드 초점, 움직임 줄이기 -->
+<!-- 파일명: index.html | @version 1.7.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌) | 1.7.0 디자인 점검 반영: PC(900px 이상) 큰 머리·바로가기 3칸 카드, 머리글 버전 알약, 글자 12px 이상, 키보드 초점, 움직임 줄이기 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 학생 배부용 링크 모음 (GitHub Pages, 코드 없이 누구나)
-  @version 1.6.2
+  @version 1.7.1
+  [1.7.1] 하단 메뉴(홈·선수·종목 설명·대진표·반티·음원 추천) 다시 엶(12/10).
   [1.6.2] «응원 음원 추천» 단추 → 노래 추천하기 화면부터 바로 열림(app.html?tab=song&add=1).
   [1.6.1] 반티 갤러리 사진이 잘리지 않게(contain).
   [1.6.0] 반티 갤러리 학년별 공개 — 그 학년 반티 올리기 시작 시각(3학년 11/30·2학년 12/2·1학년 12/4 아침 8시)부터 보이고, 그 전엔 «공개 전 · 언제 열려요».
@@ -83,7 +84,6 @@ button{font-family:inherit}
 @media (min-width:600px){.app{max-width:760px}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.links{max-width:520px;margin-left:auto;margin-right:auto}}
 @media (min-width:900px){.app{max-width:1100px}.gal{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
-/* HIDE_TABS — 하단 메뉴 잠시 숨김(2026-11-30). 다시 열 때 이 줄을 지운다 */ .tabs{display:none!important}
 /* ── 디자인 점검 반영(2026-12-10) ── */
 :focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -114,7 +114,7 @@ button{font-family:inherit}
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.7.0',PAGE_DEPLOYED='2026-12-10 22:34';
+const PAGE_VERSION='1.7.1',PAGE_DEPLOYED='2026-12-10 23:08';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
