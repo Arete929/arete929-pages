@@ -1,9 +1,10 @@
-<!-- 파일명: index.html | @version 1.6.2 -->
+<!-- 파일명: index.html | @version 1.7.0 — 디자인 점검 반영: PC(900px 이상) 큰 머리·바로가기 3칸 카드, 머리글 버전 알약, 글자 12px 이상, 키보드 초점, 움직임 줄이기 -->
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="2026 혜원 체육의 날 — 종목 설명, 반티 갤러리, 응원 음원 추천">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="img/logo64.png">
 <title>2026 혜원 체육의 날</title>
@@ -39,10 +40,10 @@ button{font-family:inherit}
 .app{max-width:520px;margin:0 auto;min-height:100vh;padding:0 16px calc(90px + env(safe-area-inset-bottom))}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;border-top:1px solid var(--line);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 .tabs div{display:flex;width:100%;max-width:520px;height:62px}
-.tabs a{flex:1;min-width:0;text-decoration:none;font-weight:700;font-size:11px;letter-spacing:-.03em;white-space:nowrap;color:var(--muted2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.tabs a{flex:1;min-width:0;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:-.03em;white-space:nowrap;color:var(--muted2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9}
 .tabs a.on{color:var(--blue)}
-@media (max-width:360px){.tabs a{font-size:11px}}
+@media (max-width:360px){.tabs a{font-size:12px}}
 .hero{padding:34px 4px 20px;text-align:center}
 .hero .mk{width:84px;height:84px;margin:0 auto 10px;display:block;filter:drop-shadow(0 4px 10px rgba(20,40,30,.18))}
 .hero small{display:block;color:var(--blue);font-weight:800;font-size:13px}
@@ -64,7 +65,7 @@ button{font-family:inherit}
 .gch{display:flex;gap:6px;margin:0 0 12px}
 .gch button{flex:1;height:38px;border-radius:99px;border:1.5px solid var(--line2);background:#fff;font-weight:800;font-size:14px;color:var(--muted);cursor:pointer}
 .gch button.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.gch button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}.gch button small{font-size:10.5px;font-weight:700;opacity:.8}.gch button.off:not(.on){color:var(--muted2);border-style:dashed}
+.gch button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}.gch button small{font-size:12px;font-weight:700;opacity:.8}.gch button.off:not(.on){color:var(--muted2);border-style:dashed}
 .note.soon{display:flex;flex-direction:column;gap:4px;padding:34px 16px}.note.soon b{font-size:16px;color:var(--ink2)}.note.soon span{font-size:14px;color:var(--blue);font-weight:800}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .gc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;padding:0;font:inherit;color:inherit;text-align:left}
@@ -73,7 +74,7 @@ button{font-family:inherit}
 .gc .cap{padding:8px 10px;display:flex;align-items:baseline;gap:6px}.gc .cap b{font-size:15px}.gc .cap small{color:var(--muted);font-size:12px}
 .gc[disabled]{cursor:default}
 .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-align:center;color:var(--muted);font-size:14px}
-.vf{text-align:center;font-size:11.5px;color:var(--muted2);padding:22px 0 4px;line-height:1.6}
+.vf{text-align:center;font-size:12px;color:var(--muted2);padding:22px 0 4px;line-height:1.6}
 .loading{color:var(--muted2);text-align:center;padding:60px 0}
 .lb{position:fixed;inset:0;background:rgba(8,10,16,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:54px 12px 12px}.lb.show{display:flex}
 .lb img{max-width:100%;max-height:calc(100vh - 70px);border-radius:10px;background:#fff}
@@ -83,6 +84,21 @@ button{font-family:inherit}
 @media (min-width:900px){.app{max-width:1100px}.gal{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
 /* HIDE_TABS — 하단 메뉴 잠시 숨김(2026-11-30). 다시 열 때 이 줄을 지운다 */ .tabs{display:none!important}
+/* ── 디자인 점검 반영(2026-12-10) ── */
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.verp{display:inline-block;padding:2px 9px;border-radius:999px;background:#e8eefc;color:#1d4ed8;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap}
+.hero .verp{margin:0 0 8px}
+@media (min-width:900px){
+  .app{max-width:1000px}
+  .hero{padding-top:56px}.hero .mk{width:124px;height:124px}.hero h1{font-size:48px}.hero p{font-size:18px}.hero small.sch{font-size:15px}
+  .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px;gap:18px}
+  .lk{flex-direction:column;align-items:flex-start;min-height:180px;padding:24px}
+  .lk .ic{width:56px;height:56px}.lk .go{margin-left:0;margin-top:auto}
+  .lk b{font-size:21px}.lk span{font-size:15px}
+  .gal{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .vf{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -98,7 +114,7 @@ button{font-family:inherit}
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.6.2',PAGE_DEPLOYED='2026-11-30 19:33';
+const PAGE_VERSION='1.7.0',PAGE_DEPLOYED='2026-12-10 22:34';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -116,7 +132,7 @@ function bantiSub(){if(!B)return '';const og=openGrades();if(B.cfg.bantiShow||og
 function vHome(){
   const dd=dday(),n=B?Object.values(B.banti||{}).filter(x=>x.fid).length:0;
   $('#app').innerHTML=`<div class="hero"><img class="mk" src="img/logo.webp" alt="혜원여자중학교 교표" width="84" height="84">
-    <h1>${esc(B?B.year:'')} 혜원 체육의 날</h1><small class="sch">혜원여자중학교</small><p>${whenTxt()}</p>${dd?`<span class="dd">${dd}</span>`:''}</div>
+    <h1>${esc(B?B.year:'')} 혜원 체육의 날</h1><small class="sch">혜원여자중학교</small><span class="verp">v${PAGE_VERSION}</span><p>${whenTxt()}</p>${dd?`<span class="dd">${dd}</span>`:''}</div>
   <div class="links">
     <a class="lk" href="rules.html"><span class="ic"><svg viewBox="0 0 24 24">${IC.rules}</svg></span><span><b>종목 설명</b><span>5종목 경기 방법 · 배점 · 3D로 미리 보기</span></span><span class="go">›</span></a>
     <button class="lk" data-go="banti"><span class="ic"><svg viewBox="0 0 24 24">${IC.banti}</svg></span><span><b>반티 갤러리</b><span>${bantiSub()}</span></span><span class="go">›</span></button>
@@ -149,6 +165,7 @@ let _w=innerWidth>=900;addEventListener('resize',()=>{const w=innerWidth>=900;if
 function route(){scrollTo(0,0);const bt=location.hash==='#banti';document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===(bt?'banti':'home')));(bt?vBanti:vHome)();}
 window.addEventListener('hashchange',route);
 (async()=>{try{B=await get('boot');if(!B.ok)throw 0;}catch(e){$('#app').innerHTML='<div class="loading">연결이 안 돼요. 잠시 뒤 새로고침해 주세요.</div>';return;}route();})();
+new MutationObserver(()=>document.querySelectorAll('#app svg:not([aria-hidden])').forEach(x=>x.setAttribute('aria-hidden','true'))).observe(document.getElementById('app'),{childList:true,subtree:true});
 </script>
 </body>
 </html>

@@ -1,9 +1,10 @@
-<!-- 파일명: survey.html | @version 1.0.0 — 서포터즈 모집 설문(학생용). 문항은 관리자 화면 «서포터즈 › 모집 설문»에서 정한다 -->
+<!-- 파일명: survey.html | @version 1.1.0 — 디자인 점검 반영: 학교 로고·버전 알약·체육의 날 배경, 글자 12px 이상, 키보드 초점 | 1.0.0 — 서포터즈 모집 설문(학생용). 문항은 관리자 화면 «서포터즈 › 모집 설문»에서 정한다 -->
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
+<meta name="description" content="혜원 체육의 날 서포터즈 모집 설문">
 <meta name="theme-color" content="#1d4ed8">
 <title>서포터즈 모집 설문</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
@@ -54,12 +55,21 @@ h1{font-size:25px;font-weight:900;letter-spacing:-.03em;margin:0 0 8px;line-heig
 .sk{height:16px;border-radius:8px;background:linear-gradient(90deg,#eceeec,#f6f7f6,#eceeec);background-size:200% 100%;animation:sk 1.2s linear infinite;margin:10px 0}
 @keyframes sk{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
-.vf{text-align:center;color:var(--muted2);font-size:11.5px;line-height:1.7;padding:24px 0 6px}
+.vf{text-align:center;color:var(--muted2);font-size:12px;line-height:1.7;padding:24px 0 6px}
 .ov{position:fixed;inset:0;background:rgba(15,25,18,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
 .ov.show{display:flex}
 .dlg{background:#fff;border-radius:18px;width:min(380px,100%);padding:20px}
 .dlg p{margin:0 0 16px;font-size:16px;line-height:1.6;white-space:pre-wrap}
 .dlg button{width:100%;height:46px;border-radius:12px;border:0;font-weight:800;font-size:15px;background:var(--blue);color:#fff;cursor:pointer}
+/* ── 디자인 점검 반영(2026-12-10) ── */
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.verp{display:inline-block;padding:2px 9px;border-radius:999px;background:#e8eefc;color:#1d4ed8;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap}
+html{background:#eef2ee}html body{background:transparent}
+body::before{content:"";position:fixed;inset:0;background:url(img/bg_tall.webp) center/cover no-repeat;opacity:.2;z-index:-1;pointer-events:none}
+@media (orientation:landscape){body::before{background-image:url(img/bg_wide.webp)}}
+.sbr{display:flex;align-items:center;gap:10px;margin:2px 0 6px}.sbr img{width:44px;height:44px;flex:none;filter:drop-shadow(0 2px 6px rgba(20,40,30,.16))}
+.sbr small{display:block;color:var(--muted);font-weight:700;font-size:12px;line-height:1.3}.sbr b{font-size:15px;color:var(--blue-d)}.sbr .verp{margin-left:auto}
 </style>
 </head>
 <body>
@@ -67,7 +77,7 @@ h1{font-size:25px;font-weight:900;letter-spacing:-.03em;margin:0 0 8px;line-heig
 <div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true"><p id="dlgMsg"></p><button id="dlgOk">확인</button></div></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.0.0', PAGE_DEPLOYED='2026-11-15 23:55';
+const PAGE_VERSION='1.1.0', PAGE_DEPLOYED='2026-12-10 22:34';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -79,19 +89,20 @@ $('#dlgOk').onclick=()=>{$('#ov').classList.remove('show');const r=dlgR;dlgR=nul
 document.addEventListener('keydown',e=>{if($('#ov').classList.contains('show')&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();$('#dlgOk').click();}});
 const footer=()=>`<div class="vf">서포터즈 모집 설문 · v${PAGE_VERSION} · 배포 ${PAGE_DEPLOYED} (KST)<br>ⓒKIMJINHO</div>`;
 const back=`<a href="./">‹ 체육의 날 홈</a>`;
+const brand=`<div class="sbr"><img src="img/logo.webp" alt="혜원여자중학교 교표" width="44" height="44"><div><small>혜원여자중학교</small><b>혜원 체육의 날</b></div><span class="verp">v${PAGE_VERSION}</span></div>`;
 
 let S=null, ANS={};
 const WHO=ls.get('sd_who');
 async function load(){
   try{const r=await (await fetch(API+'?a=supForm')).json();if(!r.ok)throw new Error(r.msg);S=r.sup;draw();}
-  catch(e){$('#app').innerHTML=`<div class="top">${back}</div><div class="note"><b>설문을 불러오지 못했어요</b>인터넷 연결을 확인하고 다시 열어 주세요.<br><button class="go" style="margin-top:16px" onclick="location.reload()">다시 열기</button></div>${footer()}`;}
+  catch(e){$('#app').innerHTML=`${brand}<div class="top">${back}</div><div class="note"><b>설문을 불러오지 못했어요</b>인터넷 연결을 확인하고 다시 열어 주세요.<br><button class="go" style="margin-top:16px" onclick="location.reload()">다시 열기</button></div>${footer()}`;}
 }
 function draw(){
-  if(!S||S.state==='hidden'){$('#app').innerHTML=`<div class="top">${back}</div><div class="note"><b>지금은 받는 설문이 없어요</b>서포터즈 모집이 열리면 체육 선생님이 알려 줄 거예요.</div>${footer()}`;return;}
+  if(!S||S.state==='hidden'){$('#app').innerHTML=`${brand}<div class="top">${back}</div><div class="note"><b>지금은 받는 설문이 없어요</b>서포터즈 모집이 열리면 체육 선생님이 알려 줄 거예요.</div>${footer()}`;return;}
   const intro=String(S.duties||'').split(/\n/).map(x=>x.trim()).filter(Boolean);
   const pill=S.state==='open'?`<span class="pt">${S.to?esc(when(S.to))+'까지':'받는 중'}</span>`:S.state==='soon'?`<span class="pt b">${esc(when(S.from))}부터</span>`:'<span class="pt g">마감</span>';
   const q=S.quota||{},qtxt=[3,2,1].every(g=>+q[g]===+q[3])?(+q[3]?'학년마다 '+q[3]+'명':''):[3,2,1].map(g=>g+'학년 '+(+q[g]||0)+'명').join(' · ');
-  const head=`<div class="top">${back}${pill}</div><h1>${esc(S.title)}</h1>${intro.length?`<ul class="intro">${intro.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  const head=`${brand}<div class="top">${back}${pill}</div><h1>${esc(S.title)}</h1>${intro.length?`<ul class="intro">${intro.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
     <div class="meta">${qtxt?'뽑는 인원 '+esc(qtxt)+' · ':''}비밀번호 없이 학번과 이름만 적어요</div>`;
   if(S.state!=='open'){$('#app').innerHTML=head+`<div class="note"><b>${S.state==='soon'?'아직 열리지 않았어요':'설문이 마감되었어요'}</b>${S.state==='soon'?esc(when(S.from))+'부터 답할 수 있어요.':'함께해 줘서 고마워요. 뽑힌 학생은 선생님이 알려 줘요.'}</div>${footer()}`;return;}
   const qs=S.qs||[];
@@ -149,13 +160,14 @@ async function send(){
   try{const r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'supApply',sid,name,ans})})).json();
     if(!r.ok){b.disabled=false;b.textContent='설문 보내기';$('#msg').textContent=r.msg;if(/명단|학번|이름/.test(r.msg))bad('#cWho',r.msg);return;}
     ls.set('sd_who',{sid,name:r.name});
-    $('#app').innerHTML=`<div class="top">${back}</div><div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    $('#app').innerHTML=`${brand}<div class="top">${back}</div><div class="done"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2>${esc(r.name)} 학생, ${r.again?'답을 고쳤어요':'잘 받았어요'}</h2><p>뽑히면 체육 선생님이 알려 줘요.<br>${S.to?esc(when(S.to))+'까지는':'설문 기간 안에는'} 다시 보내서 고칠 수 있어요.</p><div class="t">보낸 시각 ${esc(r.savedAt)}</div>
       <div class="acts"><button type="button" id="again">답 고치기</button><a href="./">체육의 날 홈으로</a></div></div>${footer()}`;
     $('#again').onclick=()=>{draw();scrollTo(0,0);};}
   catch(e){b.disabled=false;b.textContent='설문 보내기';$('#msg').textContent='연결이 안 돼요. 다시 눌러 주세요.';}
 }
 load();
+new MutationObserver(()=>document.querySelectorAll('#app svg:not([aria-hidden])').forEach(x=>x.setAttribute('aria-hidden','true'))).observe(document.getElementById('app'),{childList:true,subtree:true});
 </script>
 </body>
 </html>
