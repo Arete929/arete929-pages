@@ -1,4 +1,4 @@
-<!-- 파일명: teacher.html | @version 1.11.0 -->
+<!-- 파일명: teacher.html | @version 1.12.0 — 출력 버튼(반 선수 명단·선수 현황 표·반티 모아 보기를 A4 로) -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -184,6 +184,25 @@ button.lk2{cursor:pointer}.lk2 svg{width:14px;height:14px;fill:none;stroke:curre
 .dline b{font-size:15px}.dline span{font-size:13px;margin-left:auto;font-weight:700;opacity:.85}
 .rulesp{padding:0;overflow:hidden}.rulesp iframe{display:block;width:100%;height:max(620px,calc(100vh - 40px));height:max(620px,calc(100dvh - 40px));border:0;background:#f5f7f4}
 .ntg{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:800;font-style:normal;line-height:1.5;vertical-align:1px;white-space:nowrap;letter-spacing:0}.ntg.ns{background:#ffd84d;color:#5a3300}.ntg.nl{background:#6d28d9;color:#fff}
+.tabs .prt{margin-left:auto}.tabs .prt+.lnk{margin-left:0}
+/* 1.12.0 출력 */
+#prt{display:none}
+@media print{@page{size:A4;margin:11mm}
+ body.pr>*:not(#prt){display:none!important}body.pr #prt{display:block}body.pr{background:#fff}
+ #prt *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#prt{font-family:Pretendard,"Malgun Gothic",sans-serif;color:#111;font-size:10.5pt}
+#prt h1{font-size:16pt;margin:0 0 2px}#prt .sub{color:#555;font-size:9.5pt;margin-bottom:10px}
+#prt h2{font-size:11.5pt;margin:12px 0 5px;padding-left:7px;border-left:4px solid #1f7a4d}
+#prt table{width:100%;border-collapse:collapse;margin-bottom:6px}
+#prt th,#prt td{border:1px solid #9aa39d;padding:4px 6px;text-align:left;vertical-align:top}
+#prt th{background:#eef2ee;font-weight:700}
+#prt td.c,#prt th.c{text-align:center;white-space:nowrap}
+#prt .nm{display:inline-block;margin:1px 10px 1px 0;white-space:nowrap}#prt .nm small{color:#666;margin-right:3px}
+#prt .ntg{font-size:7.5pt;padding:0 4px;border-radius:3px;margin-left:3px}
+#prt .gal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#prt .gc{break-inside:avoid;text-align:center;font-size:9.5pt}
+#prt .gc img{width:100%;height:150px;object-fit:contain;border:1px solid #ccc;border-radius:4px}
+#prt .gc .e{height:150px;border:1px dashed #bbb;border-radius:4px;display:grid;place-items:center;color:#999}
+#prt table.st td,#prt table.st th{padding:1.5px 6px;font-size:9.5pt}#prt .f{background:#e6f4ea}#prt .p{background:#fff4e0}#prt .foot{margin-top:10px;color:#777;font-size:8.5pt;text-align:right}
 </style>
 </head>
 <body>
@@ -193,7 +212,7 @@ button.lk2{cursor:pointer}.lk2 svg{width:14px;height:14px;fill:none;stroke:curre
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.11.0',PAGE_DEPLOYED='2026-12-09 21:55';
+const PAGE_VERSION='1.12.0',PAGE_DEPLOYED='2026-12-10 09:20';
 const SRC={board:['전자칠판','sb'],site:['학생 사이트','ss'],tch:['담임 페이지','st'],admin:['관리자 화면','sad']},KIND={rep:'반 대표 코드',master:'마스터 번호',admin:'관리자 계정'};
 const svT=t=>{const m=String(t||'').match(/^\d{4}\.(\d{2})\.(\d{2}) (\d{2}:\d{2})/);return m?`${+m[1]}/${+m[2]} ${m[3]}`:esc(t||'');};
 const srcB=r=>{const s=SRC[r.src]||['기록 없음','sad'];return `<b class="src ${s[1]}">${s[0]}</b>`;};
@@ -265,11 +284,12 @@ function vMain(){
   const d=S.d,me=d.me,ms=me.role==='master';
   $('#app').innerHTML=`<header class="top"><img class="mk" src="img/logo.webp" alt="혜원여자중학교 교표" width="46" height="46"><div class="t"><small>${esc(d.year)} 혜원 체육의 날</small><b id="apptitle">담임교사 학급 관리</b><span class="ver">v${PAGE_VERSION}</span></div>
     <div class="me"><div><b>${esc(me.name)}</b><small>${ms?'마스터 코드로 들어옴':'반 대표 코드로 들어옴'}</small></div><span class="tag ${ms?'ms':'ed'}">${ms?'모든 반 편집':me.key+' 편집 · 다른 반 보기'}</span><button id="out">나가기</button></div></header>
-  <main><div class="tabs">${[['cls','반별 자세히'],['gal','반티 모아 보기'],['sum','선수 현황 표'],['rules','종목 설명']].map(t=>`<button data-t="${t[0]}" class="${S.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}<button class="lnk" id="re">새로 고침</button></div>
+  <main><div class="tabs">${[['cls','반별 자세히'],['gal','반티 모아 보기'],['sum','선수 현황 표'],['rules','종목 설명']].map(t=>`<button data-t="${t[0]}" class="${S.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}${S.tab==='rules'?'':`<button class="btn line prt" id="prtB">${S.tab==='cls'?esc(S.sel||'')+' 선수 명단 출력':S.tab==='sum'?'현황 표 출력':'반티 출력'}</button>`}<button class="lnk" id="re">새로 고침</button></div>
   <div id="body"></div>${foot()}</main>`;
   $('#out').onclick=async()=>{if(!await uiConfirm('나갈까요? 다시 들어오려면 코드를 넣어야 해요.'))return;ss.del('sdt');S.auth=null;S.d=null;S.pick=null;vGate();};
   $('#app').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;vMain();scrollTo(0,0);});
   $('#re').onclick=()=>reload(true);
+  const pb=$('#prtB');if(pb)pb.onclick=doPrint;
   ({cls:vCls,gal:vGal,sum:vSum,rules:vRules})[S.tab]();
 }
 /* 종목 설명 — 학생 안내의 종목 설명 화면을 그대로(경기 방법·배점·3D 시연) */
@@ -407,6 +427,34 @@ function vSum(){
     ${S.d.classes.map(c=>`<tr class="${c.key===S.d.me.key?'mine':''}" data-r="${c.key}"><td>${c.key}</td>${evs.map(e=>{const n=(c.players[e.key]||[]).length,qq=qOf(e,c.key);return `<td class="${n>=qq?'f':n?'p':'n'}">${n}/${qq}</td>`;}).join('')}
       <td class="sv">${lastSv(c)?svT(lastSv(c).t)+' '+srcB(lastSv(c))+' '+kindT(lastSv(c)):c.saved.t?esc(String(c.saved.t).slice(5,16))+(c.saved.by?' · '+esc(c.saved.by):''):'—'}</td></tr>`).join('')}</table></div></section>`;
   $('#body').querySelectorAll('[data-r]').forEach(r=>r.onclick=()=>{S.sel=r.dataset.r;S.tab='cls';S.pick=null;vMain();});
+}
+
+/* 1.12.0 출력 — 지금 탭을 A4 로: 반별 자세히 = 그 반 종목별 선수 명단 + 학생별 출전 종목, 선수 현황 = 표, 반티 = 사진 모음 */
+function doPrint(){
+  const d=S.d,evs=d.events,now=new Date(),ts=`${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  let h='';
+  if(S.tab==='cls'){
+    const c=C(S.sel)||d.classes[0],nm=nmOf(c),rs=x=>c.roster.find(s=>s.sid===x)||{sid:x,name:nm[x]||x};
+    const P=k=>(S.pick&&S.pick.k===c.key+k?S.pick.v:(c.players[k]||[])).slice().sort();
+    h=`<h1>${esc(c.key)} 종목 선수 명단</h1><div class="sub">${esc(d.year)} 혜원 체육의 날${c.teacher?' · 담임 '+esc(c.teacher)+' 선생님':''} · 학생 ${c.size}명</div>
+    <h2>종목별 선수</h2><table><tr><th class="c" style="width:17%">종목</th><th class="c" style="width:9%">인원</th><th>선수</th></tr>
+    ${evs.map(e=>{const L=P(e.key);return `<tr><td class="c"><b>${esc(e.name)}</b></td><td class="c">${L.length} / ${qOf(e,c.key)}</td><td>${L.map(x=>{const s=rs(x);return `<span class="nm"><small>${esc(s.sid)}</small>${esc(s.name)}${NT(s)}</span>`;}).join('')||'<span style="color:#999">아직 없음</span>'}</td></tr>`;}).join('')}</table>
+    <h2>학생별 출전 종목</h2><table class="st"><tr><th class="c" style="width:12%">학번</th><th class="c" style="width:16%">이름</th><th>나가는 종목</th><th class="c" style="width:9%">종목 수</th></tr>
+    ${c.roster.map(s=>{const m=evs.filter(e=>P(e.key).includes(s.sid));return `<tr><td class="c">${esc(s.sid)}</td><td class="c">${esc(s.name)}${NT(s)}</td><td>${m.map(e=>esc(e.name)).join(' · ')||'<span style="color:#999">—</span>'}</td><td class="c">${m.length}</td></tr>`;}).join('')}</table>`;
+  }else if(S.tab==='sum'){
+    h=`<h1>종목별 선수 현황</h1><div class="sub">${esc(d.year)} 혜원 체육의 날 · 숫자 = 고른 선수 / 필요한 인원 · 초록 = 다 채움, 주황 = 채우는 중</div>
+    <table><tr><th class="c">반</th><th class="c">담임</th>${evs.map(e=>`<th class="c">${esc(e.name)}</th>`).join('')}</tr>
+    ${d.classes.map(c=>`<tr><td class="c"><b>${c.key}</b></td><td class="c">${esc(c.teacher||'')}</td>${evs.map(e=>{const n=(c.players[e.key]||[]).length,q=qOf(e,c.key);return `<td class="c ${n>=q?'f':n?'p':''}">${n} / ${q}</td>`;}).join('')}</tr>`).join('')}</table>`;
+  }else if(S.tab==='gal'){
+    const gs=[...new Set(d.classes.map(c=>c.key[0]))].sort();
+    h=`<h1>반티 모아 보기</h1><div class="sub">${esc(d.year)} 혜원 체육의 날 · 올린 반 ${d.classes.filter(c=>c.banti.fid).length} / ${d.classes.length}</div>
+    ${gs.map(g=>`<h2>${g}학년</h2><div class="gal">${d.classes.filter(c=>c.key[0]===g).map(c=>{const u=c.banti.fid&&(PH[c.banti.fid+'w480']||PH[c.banti.fid+'w1000']);return `<div class="gc">${u?`<img alt="${c.key} 반티" src="${u}">`:`<div class="e">${c.banti.fid?'사진':'아직 안 올림'}</div>`}<b>${c.key}</b> ${esc(c.teacher||'')}</div>`;}).join('')}</div>`).join('')}`;
+  }else return;
+  let el=document.getElementById('prt');if(!el){el=document.createElement('div');el.id='prt';document.body.appendChild(el);}
+  el.innerHTML=h+`<div class="foot">출력 ${ts} · 담임교사 학급 관리 v${PAGE_VERSION}</div>`;
+  document.body.classList.add('pr');
+  const done=()=>{document.body.classList.remove('pr');removeEventListener('afterprint',done);};addEventListener('afterprint',done);
+  setTimeout(()=>window.print(),60);
 }
 
 /* 시작 — 같은 탭에서는 새로고침해도 들어온 채로 */
