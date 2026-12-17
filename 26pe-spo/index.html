@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 파일명: support.html | @version 1.1.1 — PC 전용 배치(좁은 창에서도 폰 모양으로 바뀌지 않음) | 1.1.0 — 일회용 번호(관리자 «서포터즈 › 페이지 열쇠»)로 들어오기, 탭은 «순서 슬라이드»·«점수판» 두 개(PC 화면), 학생 사이트(26pe)와 따로 | 1.0.0 — 혜원 서포터즈: 오늘 할 일 · 진행 화면 슬라이드 고치기 · 점수 입력(GitHub Pages).
+<!-- 파일명: support.html | @version 1.2.0 — 순서 슬라이드 미리보기에 학년별 순위 사이드바, «전체 화면»(4:3 스크린 모양 · 화살표로 넘김) | 1.1.1 — PC 전용 배치(좁은 창에서도 폰 모양으로 바뀌지 않음) | 1.1.0 — 일회용 번호(관리자 «서포터즈 › 페이지 열쇠»)로 들어오기, 탭은 «순서 슬라이드»·«점수판» 두 개(PC 화면), 학생 사이트(26pe)와 따로 | 1.0.0 — 혜원 서포터즈: 오늘 할 일 · 진행 화면 슬라이드 고치기 · 점수 입력(GitHub Pages).
   만드는 법: _tools/체육의날/build_support.py 가 «support_틀.html» 에 진행 화면(체육의날-진행화면/index.html)의 모양·슬라이드 코드를 넣어 만든다. 이 파일을 바로 고치지 말 것 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>혜원 서포터즈</title><link rel="icon" href="img/logo64.png">
@@ -20,7 +20,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:di
 .sl3{display:grid;grid-template-columns:250px minmax(0,1fr) 340px;gap:14px;align-items:start}
 .ls{padding:8px;max-height:720px;overflow:auto}.ls h4{margin:10px 8px 4px;font-size:13px;color:var(--mut)}.ls button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;border-radius:9px;padding:7px 9px;font-weight:700;font-size:14px}
 .ls button:hover{background:#f1f4f1}.ls i{font-style:normal;font-size:12px;color:var(--mut);width:20px;flex:none;font-variant-numeric:tabular-nums}.ls .on,.ls .on:hover{background:var(--navy);color:#fff}.ls .on i,.ls .on u{color:#cfe0ff}.ls u{margin-left:auto;text-decoration:none;font-size:12px;font-weight:800;color:var(--ok);flex:none}.ls .off span{text-decoration:line-through;color:#7d8a80}
-.pv{position:relative;width:100%;aspect-ratio:1130/780;border-radius:10px;overflow:hidden;background:#1d4a7a}.pv iframe{position:absolute;left:0;top:0;width:1130px;height:780px;border:0;transform-origin:0 0;pointer-events:none}
+.pv{position:relative;width:100%;aspect-ratio:1440/780;border-radius:10px;overflow:hidden;background:#1d4a7a}.pv iframe{position:absolute;left:0;top:0;width:1440px;height:780px;border:0;transform-origin:0 0;pointer-events:none}
+#fsv{position:fixed;inset:0;z-index:60;background:#000;display:none}#fsv.on{display:block}#fsv iframe{position:absolute;left:50%;top:50%;width:1440px;height:1080px;border:0;transform-origin:50% 50%;pointer-events:none}
+#fsv .fx{position:absolute;right:14px;top:12px;z-index:2;display:flex;gap:6px;opacity:.12;transition:opacity .2s}#fsv:hover .fx{opacity:1}#fsv .fx button{height:40px;min-width:44px;border-radius:10px;border:1.5px solid rgba(255,255,255,.5);background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:15px;padding:0 12px}
 .pvh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.pvh b{font-size:17px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ac{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .lb{display:block;font-weight:800;font-size:13.5px;color:var(--mut);margin:0 0 5px}.in{width:100%;height:42px;border:1.5px solid var(--ln2);border-radius:10px;padding:0 12px;font-size:16px;font-weight:700;margin-bottom:12px;background:#fff}
@@ -57,7 +59,7 @@ body{min-width:920px}.lsT{display:none!important}
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PV_VER='1.1.1',PV_AT='2026-12-17 22:10',TITLE='혜원 서포터즈';
+const PV_VER='1.2.0',PV_AT='2026-12-17 22:20',TITLE='혜원 서포터즈';
 /*공용-시작*/
 const EV={relay:{n:'이어 달리기',s:'이어',pts:[300,200,100,100,100]},flip:{n:'판 뒤집기',s:'판',pts:[200,150,100,100,100]},
   rope:{n:'단체 줄넘기',s:'줄넘기',pts:[220,150,100,100,100]},leg:{n:'2인3각 달리기',s:'2인3각',pts:[200,150,100,100,100]},tug:{n:'줄다리기',s:'줄다리기',pts:[300,200,100,100,100]}};
@@ -267,7 +269,7 @@ function vSlide(){
   if(T==='cover')F+=d.foot.map((x,n)=>`<label class="lb">${n?'장소':'일시'}<input class="in" data-ft="${n}" maxlength="60" value="${esc(x)}" style="margin-top:5px;color:var(--ink)"></label>`).join('');
   if(!['order','board','cover'].includes(T))F+=inp('meta','왼쪽 위 시간');
   return `<div class="sl3"><div class="box ls ${S.list?'open':''}">${L}</div>
-   <div class="col"><div class="box"><div class="pvh"><b>${i+1}. ${esc(s.l)}</b><button class="pill lsT" id="lsT">목록</button><button class="pill" id="pv" ${i?'':'disabled'} aria-label="이전 슬라이드">‹</button><button class="pill" id="nx" ${i<V.length-1?'':'disabled'} aria-label="다음 슬라이드">›</button></div>
+   <div class="col"><div class="box"><div class="pvh"><b>${i+1}. ${esc(s.l)}</b><button class="pill lsT" id="lsT">목록</button><button class="pill" id="pv" ${i?'':'disabled'} aria-label="이전 슬라이드">‹</button><button class="pill" id="nx" ${i<V.length-1?'':'disabled'} aria-label="다음 슬라이드">›</button><button class="pill" id="fsb" title="체육관 스크린(4:3) 모양으로 전체 화면 · 화살표로 넘기기 · Esc 나가기">전체 화면</button></div>
     <div class="pv"><iframe id="fr" title="슬라이드 미리보기" tabindex="-1"></iframe></div>${s.hide?'<div class="at no">숨긴 슬라이드예요. 스크린에는 나오지 않아요.</div>':''}
     <div class="ac"><button class="pill" id="up" ${i?'':'disabled'}>앞으로</button><button class="pill" id="dn" ${i<V.length-1?'':'disabled'}>뒤로</button><button class="pill" id="hd">${s.hide?'다시 보이기':'숨기기'}</button><button class="pill" id="rs" ${s.ed?'':'disabled'}>${s.isNew?'지우기':'원래대로'}</button><button class="pill" id="nw">새 슬라이드</button></div></div></div>
    <div class="col"><div class="box">${F}<button class="save" id="sv">저장하고 스크린에 반영</button><div class="at" id="sat"></div></div>${logs('slide:')}</div></div>`;
@@ -275,19 +277,45 @@ function vSlide(){
 let frOK=false;
 function paintP(){const f=$('#fr');if(!f||!frOK||!f.contentDocument)return;const h=f.contentDocument.querySelector('#deck');if(!h)return;
   h.innerHTML=`<section class="sl">${slideHTML(drView())}</section>`;fitText(h);
-  const dd=scoreRows();GR.forEach(g=>h.querySelectorAll(`[data-b^="${g}-"]`).forEach((el,n)=>{const r=dd[g][n];el.querySelector('.r').textContent=r.t?r.r+'위':'-';el.querySelector('.c').textContent=r.k;el.querySelector('.t').textContent=r.t;}));}
+  const dd=scoreRows();GR.forEach(g=>h.querySelectorAll(`[data-b^="${g}-"]`).forEach((el,n)=>{const r=dd[g][n];el.querySelector('.r').textContent=r.t?r.r+'위':'-';el.querySelector('.c').textContent=r.k;el.querySelector('.t').textContent=r.t;}));paintSide(f.contentDocument);}
 function scoreRows(){const o={};GR.forEach(g=>{const a=CL.map(c=>{const k=g+'-'+c;let t=0;S.d.events.forEach(e=>{const n=+((S.d.ranks[e.key]||{})[g]||{})[k];if(n)t+=e.pts[n-1]||0;});return {k,t};});a.forEach(x=>x.r=1+a.filter(y=>y.t>x.t).length);o[g]=a.sort((x,y)=>x.r-y.r||(x.k<y.k?-1:1));});return o;}
-function scaleP(){const f=$('#fr');if(f)f.style.transform=`scale(${f.parentNode.clientWidth/1130})`;}
+function scaleP(){const f=$('#fr');if(f)f.style.transform=`scale(${f.parentNode.clientWidth/1440})`;}
+/* 1.2.0 미리보기·전체 화면 문서 — 진행 화면처럼 무대(1130) + 학년별 순위(310), 전체 화면은 4:3(1440×1080) */
+function frDoc(h){return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css"><style>'+PCSS+'</style></head><body><div id="scr" style="left:0;top:0;transform:none;height:'+h+'px"><section class="stage"><div class="top"><img src="img/logo.webp" alt=""><div><div id="ttl">2026 혜원 체육의 날</div><div class="t2">2026. 12. 24.(목) · 체육관</div></div></div><div id="deck"></div></section>'
+ +'<aside class="side"><div class="sh"><b>실시간 순위</b><span id="st" class="ok">서포터즈 점수</span></div><div id="grs">'+GR.map(g=>`<div class="gr"><h3>${g}학년<small id="gs${g}">경기 전</small></h3><div class="gl">${CL.map(c=>`<div class="rw k${c}" id="r${g}-${c}"><span class="r">-</span><span class="c">${g}-${c}</span><span class="bar"><i></i></span><span class="p">0</span><span class="d"></span></div>`).join('')}</div></div>`).join('')+'</div></aside>'
+ +(h>780?'<footer class="ctl"><div class="bottom"><span class="lb">다음</span><span id="nx"></span><span id="nxT"></span><div class="nav"><span id="cnt"></span></div></div></footer>':'')
+ +'</div>'+$('#starSvg').outerHTML+'</body></html>';}
+function paintSide(d){if(!d||!S.d)return;const o=scoreRows();GR.forEach(g=>{const rows=o[g],mx=Math.max(1,...rows.map(r=>r.t)),done=S.d.events.filter(e=>Object.values((S.d.ranks[e.key]||{})[g]||{}).some(Boolean)).length,gs=d.getElementById('gs'+g);
+  if(gs)gs.textContent=done?done+' / '+S.d.events.length+' 종목':'경기 전';
+  rows.forEach((r,i)=>{const el=d.getElementById('r'+r.k);if(!el)return;el.style.transition='none';el.style.transform=`translateY(${i*36}px)`;el.querySelector('.r').textContent=done?r.r:'-';el.querySelector('.p').textContent=r.t;const b=el.querySelector('.bar i');b.style.transition='none';b.style.width=(r.t/mx*100)+'%';el.classList.toggle('first',!!done&&r.r===1);});});}
+/* 전체 화면 — 숨긴 슬라이드는 건너뛰고 스크린과 같은 순서로 넘긴다. 지금 고치는 중인 슬라이드는 고친 글 그대로 */
+let FS=null;
+function fsSlides(){return view().filter(x=>!x.hide||x.id===S.id);}
+function fsPaint(){if(!FS||!FS.ok)return;const d=FS.f.contentDocument,h=d&&d.querySelector('#deck');if(!h)return;const V=fsSlides();FS.j=Math.max(0,Math.min(V.length-1,FS.j));const s=V[FS.j];
+  h.innerHTML=`<section class="sl">${slideHTML(s.id===S.id&&S.dr?drView():s)}</section>`;fitText(h);
+  const dd=scoreRows();GR.forEach(g=>h.querySelectorAll(`[data-b^="${g}-"]`).forEach((el,n)=>{const r=dd[g][n];el.querySelector('.r').textContent=r.t?r.r+'위':'-';el.querySelector('.c').textContent=r.k;el.querySelector('.t').textContent=r.t;}));
+  paintSide(d);const n=V[FS.j+1];d.getElementById('nx').textContent=n?n.l:'끝';d.getElementById('nxT').textContent=n&&n.meta?n.meta:'';d.getElementById('cnt').textContent=(FS.j+1)+' / '+V.length;}
+function fsScale(){if(FS)FS.f.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1440,innerHeight/1080)})`;}
+function fsOpen(){let w=$('#fsv');if(!w){document.body.insertAdjacentHTML('beforeend','<div id="fsv" role="dialog" aria-label="전체 화면 슬라이드"><div class="fx"><button id="fsP" aria-label="이전">‹</button><button id="fsN" aria-label="다음">›</button><button id="fsX">나가기 (Esc)</button></div><iframe title="전체 화면 슬라이드" tabindex="-1"></iframe></div>');w=$('#fsv');
+    $('#fsP').onclick=()=>fsGo(-1);$('#fsN').onclick=()=>fsGo(1);$('#fsX').onclick=fsClose;w.onclick=e=>{if(e.target===w)fsGo(1);};}
+  const V=fsSlides();FS={f:w.querySelector('iframe'),j:Math.max(0,V.findIndex(x=>x.id===S.id)),ok:false};
+  FS.f.onload=()=>{FS.ok=true;fsPaint();const F=FS.f.contentDocument.fonts;if(F)F.ready.then(fsPaint);setTimeout(fsPaint,700);};FS.f.srcdoc=frDoc(1080);
+  w.classList.add('on');fsScale();const q=document.documentElement.requestFullscreen;if(q)document.documentElement.requestFullscreen().catch(()=>{});}
+function fsGo(k){if(!FS)return;FS.j+=k;fsPaint();}
+function fsClose(){const w=$('#fsv');if(w)w.classList.remove('on');FS=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
+addEventListener('resize',fsScale);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&FS)fsClose();});
+document.addEventListener('keydown',e=>{if(!FS)return;const k=e.key;if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();fsGo(1);}else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();fsGo(-1);}else if(k==='Escape'){e.preventDefault();fsClose();}});
 addEventListener('resize',scaleP);
 function satS(){const e=$('#sat');if(!e)return;const d=dirtyS();e.className='at'+(d?' no':'');e.textContent=d?'아직 저장하지 않았어요':S.atS?'마지막 저장 · '+S.atS:'';}
 const saveS=(v,ok,key,label)=>{const c=S.d.slides[key];return send({a:'spSlide',key,v,base:c===undefined?null:c,label},ok);};
 function bSlide(){
   frOK=false;const f=$('#fr');f.onload=()=>{frOK=true;paintP();const F=f.contentDocument.fonts;if(F)F.ready.then(paintP);setTimeout(paintP,700);};
-  f.srcdoc='<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css"><style>'+PCSS+'</style></head><body><div id="scr" style="left:0;top:0;transform:none"><section class="stage"><div class="top"><img src="img/logo.webp" alt=""><div><div id="ttl">2026 혜원 체육의 날</div><div class="t2">2026. 12. 24.(목) · 체육관</div></div></div><div id="deck"></div></section></div>'+$('#starSvg').outerHTML+'</body></html>';
+  f.srcdoc=frDoc(780);/*<html lang="ko"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css"><style>'+PCSS+'</style></head><body><div id="scr" style="left:0;top:0;transform:none"><section class="stage"><div class="top"><img src="img/logo.webp" alt=""><div><div id="ttl">2026 혜원 체육의 날</div><div class="t2">2026. 12. 24.(목) · 체육관</div></div></div><div id="deck"></div></section></div>'+$('#starSvg').outerHTML+'</body></html>';*/
   scaleP();satS();bLogs();
   const V=view(),s=V.find(x=>x.id===S.id),i=V.indexOf(s);
   const to=async id=>{if(id===S.id||!await leave())return;S.id=id;S.dr=null;S.list=false;draw();};
-  $$('.ls [data-id]').forEach(b=>b.onclick=()=>to(b.dataset.id));$('#pv').onclick=()=>to(V[i-1].id);$('#nx').onclick=()=>to(V[i+1].id);
+  $$('.ls [data-id]').forEach(b=>b.onclick=()=>to(b.dataset.id));$('#pv').onclick=()=>to(V[i-1].id);$('#fsb').onclick=fsOpen;$('#nx').onclick=()=>to(V[i+1].id);
   $('#lsT').onclick=()=>{S.list=!S.list;$('.ls').classList.toggle('open',S.list);};
   $$('[data-f]').forEach(e=>e.oninput=()=>{S.dr[e.dataset.f]=e.value;paintP();satS();});
   $$('[data-ft]').forEach(e=>e.oninput=()=>{S.dr.foot[+e.dataset.ft]=e.value;paintP();satS();});
@@ -348,7 +376,7 @@ const held=()=>!S.d||S.busy||!!dR||dirty()||/INPUT|TEXTAREA/.test((document.acti
 async function poll(){if(held()||document.hidden)return;
   const c=S.code;let r;try{r=await post({a:'spBoot',code:c});}catch(e){return;}
   if(!r.ok||S.code!==c||held())return;
-  const k=x=>J([x.ranks,x.slides,x.log,x.bracket]),ch=k(r)!==k(S.d);got(r);if(ch||S.tab==='t'){S.dr=null;loadR();draw();}}
+  const k=x=>J([x.ranks,x.slides,x.log,x.bracket]),ch=k(r)!==k(S.d);got(r);if(ch||S.tab==='t'){S.dr=null;loadR();draw();}if(ch)fsPaint();}
 setInterval(poll,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
 (async()=>{zap();if(S.code){try{const r=await post({a:'spBoot',code:S.code});if(r.ok){got(r);loadR();draw();return;}ls.del('sdsp_tok');S.code='';gate(r.msg);return;}catch(e){}}gate();})();
 }
