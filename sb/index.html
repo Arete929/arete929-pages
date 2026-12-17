@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<!-- 파일명: slides.html | @version 1.0.0 | 야구비트 16:9 전자칠판 슬라이드 — 혜원여중 스포츠 시간, 진호쌤 캐릭터+말풍선 소개, 꽉 찬 QR
+     v1.0.0(12/18): 진호쌤 캐릭터(PE TEACHER 스티커) 9동작 + 말풍선, 카드뉴스(index.html v1.2.1)를 전자칠판용 16:9 슬라이드 9장으로 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>야구비트 슬라이드 · 혜원여중 스포츠 시간</title>
+<meta name="claude:search" content="프로야구 응원가 리듬게임 Baseball Beat를 소개하는 16:9 수업 슬라이드 9장. 남색 밤 야구장에 금색 글씨, 안경 쓴 선생님 캐릭터가 말풍선으로 한 줄씩 설명하고, 마지막은 화면을 꽉 채운 접속 QR 코드다. 전자칠판에 띄워 화살표나 터치로 넘긴다.">
+<base target="_blank">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{font-family:BC;src:url(bc.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#031027;--navy:#061a44;--deep:#020a1a;--blue:#1668e3;--cyan:#6cc5ff;--gold:#ffd23f;--red:#ff5d73;--text:#f2f7ff;--muted:#9db4d8;--line:rgba(120,170,255,.22);
+  --body:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;--disp:BC,"Pretendard Variable",Pretendard,sans-serif;--z:1}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{height:100%;word-break:keep-all;background:#000;color:var(--text);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img{display:block}
+
+/* 무대: 화면에 맞춘 16:9, 안쪽 크기는 cqw(무대 너비의 1%) */
+.wrap{position:fixed;inset:0;display:grid;place-items:center;touch-action:pan-y}
+.stage{position:relative;width:calc(min(100vw,100vh*16/9)*var(--z));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:var(--deep)}
+.sl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;isolation:isolate}
+.sl.on{opacity:1;visibility:visible;transition:opacity .45s}
+.bg{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat}
+.sh{position:absolute;inset:0;z-index:-1}
+.in{position:absolute;inset:0;padding:4.4cqw 5cqw}
+.kick{font-family:var(--disp);font-style:italic;font-size:2.2cqw;color:var(--cyan);letter-spacing:.04em}
+.h2{font-size:4.6cqw;font-weight:900;line-height:1.12;letter-spacing:-.02em;margin-top:.6cqw}
+.h2 em{font-style:normal;color:var(--gold)}
+.en{font-family:var(--disp);font-style:italic}
+
+/* 진호쌤 + 말풍선 — 말풍선은 캐릭터 머리 왼쪽 위에 붙는다 */
+.jh{position:absolute;right:3cqw;bottom:0;height:30cqw;z-index:3;pointer-events:none}
+.jh.full{height:44cqw}
+.jh img{height:100%;width:auto;filter:drop-shadow(0 1.2cqw 2cqw rgba(0,0,0,.5))}
+.bub{position:absolute;right:6%;bottom:97%;width:max-content;max-width:26cqw;background:#fff;color:var(--ink);border-radius:2cqw;padding:1.4cqw 1.8cqw;font-size:1.75cqw;font-weight:800;line-height:1.4;box-shadow:0 1cqw 3cqw rgba(0,0,0,.4);transform-origin:100% 100%;z-index:4}
+.jh.full .bub{bottom:auto;top:3cqw;right:60%}
+.sq .jh .bub,.sq .jh.full .bub{top:auto;bottom:97%;right:4%}
+.bub::after{content:"";position:absolute;right:4cqw;bottom:-1.3cqw;border:1.4cqw solid transparent;border-top-color:#fff;border-bottom:0;transform:skewX(-30deg)}
+.bub b{color:var(--blue)}
+.bub small{display:block;font-size:1.15cqw;font-weight:700;color:#5c6f8f;margin-bottom:.3cqw}
+.sl.on .bub{animation:pop .55s .35s cubic-bezier(.2,1.5,.4,1) both}
+.sl.on .jh img{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.5) translateY(2cqw)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(5cqw)}to{opacity:1;transform:none}}
+
+/* 1 표지 */
+.s1 .sh{background:linear-gradient(90deg,rgba(2,10,26,.88) 0%,rgba(2,10,26,.45) 45%,rgba(2,10,26,0) 70%),linear-gradient(0deg,rgba(2,10,26,.85) 0%,transparent 40%)}
+.chip{display:inline-flex;align-items:center;gap:1cqw;font-size:1.6cqw;font-weight:800;color:#fff;background:rgba(3,16,39,.7);border:1px solid rgba(255,210,63,.5);border-radius:999px;padding:.7cqw 1.6cqw}
+.chip i{width:1cqw;height:1cqw;border-radius:50%;background:var(--red);box-shadow:0 0 1.2cqw var(--red);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.title{font-family:var(--disp);font-style:italic;line-height:.84;font-size:12.5cqw;margin-top:2cqw;text-shadow:0 .6cqw 3cqw rgba(0,0,0,.5)}
+.title span{display:block}.title .b2{color:var(--gold)}
+.lead{font-size:2.6cqw;font-weight:800;margin-top:2cqw;text-shadow:0 2px 6px #000}
+.lead b{color:var(--gold)}
+.s1 .tag{position:absolute;left:5cqw;bottom:4cqw;font-size:1.5cqw;color:#c7d6ef;font-weight:600}
+.s1 .tag b{color:#fff}
+.s1 .jh{height:52cqw;right:6cqw}
+.s1 .bub{font-size:2cqw;max-width:30cqw}
+
+/* 2 체육 선생님 */
+.s2{background:radial-gradient(60% 70% at 20% 0%,rgba(255,210,63,.14),transparent 70%),linear-gradient(180deg,#04132f,var(--deep))}
+.s2 .grid{display:grid;grid-template-columns:20cqw 1fr;gap:3cqw;margin-top:3.4cqw;max-width:58cqw;align-items:center}
+.s2 .grid img{width:100%;border-radius:4cqw;box-shadow:0 1.6cqw 4cqw rgba(0,0,0,.5)}
+.s2 .nm{font-size:3.4cqw;font-weight:900}
+.s2 .nm span{display:block;font-size:1.7cqw;color:var(--cyan);font-weight:700;margin-top:.3cqw}
+.s2 .st{font-size:1.9cqw;line-height:1.6;color:#d8e6ff;margin-top:1.4cqw}
+.s2 .st b{color:#fff}
+.heart{position:absolute;left:5cqw;bottom:4.4cqw;width:58cqw;border-left:.7cqw solid var(--gold);padding:1.6cqw 0 1.6cqw 2.2cqw;background:linear-gradient(90deg,rgba(255,210,63,.13),transparent)}
+.heart p{font-size:2.4cqw;font-weight:800;line-height:1.45}
+.heart em{font-style:normal;color:var(--gold)}
+
+/* 3 하는·보는 */
+.s3{background:var(--deep)}
+.pw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6cqw;margin-top:2.6cqw;height:33cqw;width:58cqw}
+.pw div{position:relative;border-radius:2cqw;overflow:hidden;padding:2.4cqw;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;border:1px solid var(--line)}
+.pw .im{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat}
+.pw div::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(2,10,26,.95) 18%,rgba(2,10,26,.15) 75%)}
+.pw .w{font-family:var(--disp);font-style:italic;font-size:6cqw;line-height:.9}
+.pw .play .w{color:var(--gold)}.pw .watch .w{color:var(--cyan)}
+.pw b{display:block;font-size:2.6cqw;font-weight:900;margin-top:.8cqw}
+.pw p{font-size:1.7cqw;color:#c7d6ef;margin-top:.4cqw}
+
+/* 4 이런 게임 */
+.s4{background:radial-gradient(70% 70% at 30% 0%,rgba(22,104,227,.3),transparent 70%),var(--deep)}
+.s4 .row{display:grid;grid-template-columns:38cqw 22cqw;gap:3cqw;margin-top:2.6cqw;align-items:start}
+.s4 .shot{aspect-ratio:3/2;border-radius:2cqw;border:1px solid var(--line);background:url(img/phone.webp) center/cover}
+.judge{display:grid;gap:1.1cqw}
+.judge div{display:flex;align-items:baseline;justify-content:space-between;border-radius:1.4cqw;padding:1.2cqw 1.8cqw;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.judge b{font-size:2.8cqw;font-weight:900}
+.judge span{font-family:var(--disp);font-style:italic;font-size:1.6cqw;color:var(--muted)}
+.judge .hr{background:var(--gold);color:#1a1300;border-color:var(--gold)}.judge .hr span{color:#5a4500}
+.judge .hit b{color:var(--cyan)}.judge .miss b{color:var(--red)}
+
+/* 5 하는 법 */
+.s5{background:linear-gradient(180deg,var(--deep),#04132f 55%,var(--deep))}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4cqw;margin-top:3.4cqw;width:63cqw;counter-reset:s}
+.steps li{border-radius:2cqw;border:1px solid var(--line);background:rgba(6,26,68,.6);padding:2.2cqw 1.8cqw;min-height:19cqw}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);display:block;font-family:var(--disp);font-style:italic;font-size:4.4cqw;line-height:1;color:var(--gold)}
+.steps b{display:block;font-size:2.1cqw;font-weight:900;margin-top:1.4cqw;line-height:1.25}
+.steps span{display:block;font-size:1.5cqw;color:var(--muted);margin-top:.6cqw;line-height:1.45}
+.keys{display:flex;gap:.5cqw;margin-top:1cqw;flex-wrap:wrap}
+.keys kbd{min-width:3cqw;height:3cqw;padding:0 .7cqw;display:grid;place-items:center;border-radius:.6cqw;border:1px solid rgba(255,255,255,.35);border-bottom-width:.3cqw;font:800 1.3cqw var(--body);background:rgba(255,255,255,.06)}
+.tip{position:absolute;left:5cqw;bottom:4.4cqw;width:63cqw;border:1px solid rgba(255,210,63,.45);border-radius:1.4cqw;background:rgba(3,16,39,.7);padding:1.3cqw 2cqw;font-size:1.6cqw;color:#d8e6ff}
+.tip b{color:var(--gold)}
+
+/* 6 미션 */
+.s6 .bg{background-image:url(img/mascots.webp);background-position:center 25%}
+.s6 .sh{background:linear-gradient(90deg,var(--deep) 30%,rgba(2,10,26,.7) 55%,rgba(2,10,26,.2) 80%),linear-gradient(0deg,var(--deep),transparent 40%)}
+.mis{display:grid;gap:1.4cqw;margin-top:3cqw;width:52cqw}
+.mi{display:flex;align-items:center;gap:2cqw;border-radius:1.6cqw;border:1px solid var(--line);background:rgba(6,26,68,.85);padding:1.6cqw 2cqw}
+.mi .n{font-family:var(--disp);font-style:italic;font-size:5cqw;line-height:.9;color:var(--gold);width:4.4cqw;text-align:center}
+.mi b{display:block;font-size:2.6cqw;font-weight:900}
+.mi span{display:block;font-size:1.6cqw;color:var(--muted);margin-top:.2cqw}
+.mi.last{border-color:rgba(255,210,63,.6);background:linear-gradient(90deg,rgba(255,210,63,.18),rgba(6,26,68,.85))}
+
+/* 7 약속 */
+.s7{background:radial-gradient(60% 60% at 100% 100%,rgba(255,93,115,.16),transparent 70%),radial-gradient(60% 60% at 0% 0%,rgba(22,104,227,.24),transparent 70%),var(--deep)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6cqw;margin-top:3cqw;width:62cqw}
+.rule{display:flex;gap:1.8cqw;align-items:center;border-radius:1.8cqw;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:2cqw}
+.rule .ic{width:6cqw;height:6cqw;border-radius:1.6cqw;display:grid;place-items:center;background:rgba(108,197,255,.12);border:1px solid rgba(108,197,255,.35);flex:none}
+.rule .ic svg{width:3.2cqw;height:3.2cqw;stroke:var(--cyan);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rule.no .ic{background:rgba(255,93,115,.12);border-color:rgba(255,93,115,.4)}.rule.no .ic svg{stroke:var(--red)}
+.rule b{display:block;font-size:2.4cqw;font-weight:900}
+.rule span{display:block;font-size:1.55cqw;color:var(--muted);margin-top:.3cqw;line-height:1.4}
+
+/* 8·9 꽉 찬 QR */
+.sq{background:#fff;color:var(--ink)}
+.sq .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:3cqw;padding:2.2cqw 3cqw}
+.sq .qr{display:block;height:51.8cqw;aspect-ratio:1}
+.sq .qr img{width:100%;height:100%}
+.sq .side{display:flex;flex-direction:column;gap:1.4cqw}
+.sq .side.l{align-items:flex-end;text-align:right}
+.sq .big{font-family:var(--disp);font-style:italic;font-size:5.4cqw;line-height:.9;color:var(--ink)}
+.sq .big b{color:var(--blue);font-weight:400;display:block}
+.sq .url{font-family:var(--disp);font-style:italic;font-size:2.8cqw;color:var(--blue)}
+.sq .go{display:inline-flex;align-items:center;gap:.8cqw;height:5cqw;padding:0 2.4cqw;border-radius:999px;background:var(--gold);color:#1a1300;font-weight:900;font-size:1.9cqw;white-space:nowrap}
+.sq .note{font-size:1.5cqw;color:#41557a;font-weight:600;line-height:1.5}
+.sq .note b{color:var(--ink)}
+.sq .mk{display:flex;align-items:center;gap:1cqw;font-size:1.3cqw;color:#41557a;line-height:1.45}
+.sq .mk img{width:4.6cqw;border-radius:1cqw}
+.sq .jh{position:relative;right:auto;height:30cqw}
+.sq .jh.full{height:42cqw}
+.sq .bub{background:var(--ink);color:#fff;max-width:20cqw}
+.sq .bub::after{border-top-color:var(--ink)}
+.sq .bub b{color:var(--gold)}
+.sq .r{position:relative;align-self:end;height:100%;display:flex;align-items:flex-end;justify-content:flex-start}
+.s9 .big{font-family:var(--body);font-style:normal;font-weight:900;font-size:4cqw;line-height:1.15}
+.s9 .big b{color:var(--red)}
+
+/* 조작 막대 — 마우스를 움직이면 잠깐 보임 */
+.bar{position:fixed;left:50%;bottom:1.2vh;translate:-50% 0;display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:rgba(2,10,26,.86);border:1px solid var(--line);backdrop-filter:blur(8px);transition:opacity .3s;z-index:20}
+body.idle .bar{opacity:0;pointer-events:none}
+.bar button,.bar a{height:40px;min-width:40px;padding:0 12px;border-radius:999px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.bar button:hover,.bar a:hover{background:rgba(255,255,255,.1)}
+.bar .arw{background:var(--gold);color:#1a1300;font-size:20px}
+.bar .arw:hover{background:#ffe27a}
+.bar .cnt{font-family:var(--disp);font-style:italic;font-size:18px;min-width:64px;text-align:center;color:var(--muted)}
+.bar .pct{color:var(--muted);font-size:13px;min-width:54px}
+.bar .sep{width:1px;height:24px;background:var(--line)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.foot{position:fixed;left:12px;bottom:8px;font-size:11px;line-height:1.5;color:rgba(157,180,216,.7);z-index:19;transition:opacity .3s;pointer-events:none}
+body.idle .foot{opacity:0}
+@media(max-width:700px){.bar .hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"><div class="stage" id="stage">
+
+  <!-- 1 표지 -->
+  <section class="sl s1 on" aria-label="1. 표지">
+    <div class="bg" style="background-image:url(img/hero.webp)"></div><div class="sh"></div>
+    <div class="in">
+      <span class="chip"><i></i>혜원여중 스포츠 시간</span>
+      <h1 class="title" id="apptitle"><span>BASEBALL</span><span class="b2">BEAT</span></h1>
+      <p class="lead">야구장 응원가, <b>박자 맞춰</b> 쳐 볼까?</p>
+      <p class="tag">프로야구 10개 구단 응원가 리듬게임 · 만든 사람 <b>김주현 선생님</b>(경북 체육교사)</p>
+    </div>
+    <div class="jh full"><div class="bub"><small>진호쌤</small>혜원여중 여러분, 오늘은 진호쌤이<br><b>특별한 게임</b>을 소개할게요!</div><img src="img/pe-wave.webp" alt="진호쌤 캐릭터"></div>
+  </section>
+
+  <!-- 2 체육 선생님이 만든 게임 -->
+  <section class="sl s2" aria-label="2. 체육 선생님이 만든 게임">
+    <div class="in">
+      <div class="kick">MADE BY A PE TEACHER</div>
+      <h2 class="h2">체육 선생님이 <em>직접 만든</em> 게임</h2>
+      <div class="grid">
+        <img src="img/icon-192.webp" alt="Baseball Beat 앱 아이콘">
+        <div>
+          <div class="nm">김주현 선생님<span>경상북도 · 체육교사</span></div>
+          <p class="st">야구가 좋아서 만든 응원가 리듬게임이에요. <b>광고도 결제도 없이</b> 선생님이 사비로 운영해요.</p>
+        </div>
+      </div>
+      <div class="heart"><p>전국의 체육 선생님들은 오늘도 여러분이<br><em>체육과 스포츠를 사랑하길</em> 바라며 수업을 준비해요.</p></div>
+    </div>
+    <div class="jh"><div class="bub"><small>진호쌤</small>경북의 체육 선생님이<br><b>학생들을 위해</b> 직접 만들었대요!</div><img src="img/pe-thumb.webp" alt=""></div>
+  </section>
+
+  <!-- 3 하는 스포츠 · 보는 스포츠 -->
+  <section class="sl s3" aria-label="3. 하는 스포츠와 보는 스포츠">
+    <div class="in">
+      <div class="kick">PLAY &amp; WATCH</div>
+      <h2 class="h2">하는 스포츠, <em>보는 스포츠</em></h2>
+      <div class="pw">
+        <div class="play"><span class="im" style="background-image:url(img/phone.webp)"></span><span class="w">PLAY</span><b>하는 스포츠</b><p>직접 뛰고, 던지고, 치며 내 몸으로 느끼는 즐거움</p></div>
+        <div class="watch"><span class="im" style="background-image:url(img/stadium.webp)"></span><span class="w">WATCH</span><b>보는 스포츠</b><p>응원가를 함께 부르며 한 팀이 되는 즐거움</p></div>
+      </div>
+    </div>
+    <div class="jh full"><div class="bub"><small>진호쌤</small>응원가에 맞춰 손이 움직이면<br><b>보는 스포츠가 하는 스포츠</b>가 돼요!</div><img src="img/pe-stretch.webp" alt=""></div>
+  </section>
+
+  <!-- 4 이런 게임 -->
+  <section class="sl s4" aria-label="4. 이런 게임이에요">
+    <div class="in">
+      <div class="kick">CHEER SONG RHYTHM GAME</div>
+      <h2 class="h2">떨어지는 공을 <em>박자에 맞춰</em> 쳐요</h2>
+      <div class="row">
+        <div class="shot" role="img" aria-label="폰을 가로로 들고 레인에 떨어지는 공을 치는 화면"></div>
+        <div class="judge">
+          <div class="hr"><b>홈런</b><span>PERFECT</span></div>
+          <div class="hit"><b>안타</b><span>GOOD</span></div>
+          <div><b>파울</b><span>BAD</span></div>
+          <div class="miss"><b>헛스윙</b><span>MISS</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="jh"><div class="bub"><small>진호쌤</small>공이 선에 닿는 순간<br>딱! 치면 <b>홈런</b>이에요</div><img src="img/pe-laugh.webp" alt=""></div>
+  </section>
+
+  <!-- 5 하는 법 -->
+  <section class="sl s5" aria-label="5. 하는 법">
+    <div class="in">
+      <div class="kick">HOW TO PLAY</div>
+      <h2 class="h2">이렇게 <em>시작해요</em></h2>
+      <ol class="steps">
+        <li><b>QR 찍고 접속</b><span>폰은 가로로 돌리면 화면이 넓어져요</span></li>
+        <li><b>닉네임 정하기</b><span>실명 대신 바른 말 별명으로</span></li>
+        <li><b>구단 → 응원가</b><span>타자 · 팀 · 레전드 응원가</span></li>
+        <li><b>공이 닿으면 탭!</b><span>PC·디벗 키보드는</span><div class="keys"><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd><kbd>SPACE</kbd></div></li>
+      </ol>
+      <p class="tip"><b>소리가 안 나요?</b> 무음 스위치 확인 &nbsp;·&nbsp; <b>박자가 밀려요?</b> 블루투스 이어폰은 설정 › 싱크 조절</p>
+    </div>
+    <div class="jh"><div class="bub"><small>진호쌤</small><b>이어폰</b> 꼭 끼고 시작해요!</div><img src="img/pe-clap.webp" alt=""></div>
+  </section>
+
+  <!-- 6 미션 -->
+  <section class="sl s6" aria-label="6. 오늘의 미션">
+    <div class="bg"></div><div class="sh"></div>
+    <div class="in">
+      <div class="kick">TODAY'S MISSION</div>
+      <h2 class="h2">오늘의 <em>미션</em></h2>
+      <div class="mis">
+        <div class="mi"><span class="n">1</span><div><b>내 구단 응원가 한 곡 완주</b><span>좋아하는 팀이 없다면 마스코트로 골라요</span></div></div>
+        <div class="mi"><span class="n">2</span><div><b>정확도 90% 넘기기</b><span>홈런 판정을 많이 낼수록 올라가요</span></div></div>
+        <div class="mi last"><span class="n">3</span><div><b>짝과 1:1 대결</b><span>한 명이 방을 만들고, 방 코드로 들어가요</span></div></div>
+      </div>
+    </div>
+    <div class="jh"><div class="bub"><small>진호쌤</small>미션 세 개, <b>몇 개까지</b> 성공할까요?</div><img src="img/pe-fists.webp" alt=""></div>
+  </section>
+
+  <!-- 7 약속 -->
+  <section class="sl s7" aria-label="7. 함께 즐기는 약속">
+    <div class="in">
+      <div class="kick">FAIR PLAY</div>
+      <h2 class="h2">함께 즐기는 <em>약속</em></h2>
+      <div class="rules">
+        <div class="rule"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><div><b>닉네임은 바른 말로</b><span>실명·욕설·남을 놀리는 별명은 안 돼요</span></div></div>
+        <div class="rule"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg></div><div><b>소리는 이어폰으로</b><span>옆 친구도 자기 박자를 들어야 해요</span></div></div>
+        <div class="rule no"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01"/><path d="M3 3l18 18"/></svg></div><div><b>자동 치기 금지</b><span>매크로·봇은 순위에서 지워져요</span></div></div>
+        <div class="rule"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="8" height="13" rx="1.5"/><rect x="13" y="6" width="8" height="13" rx="1.5"/><path d="M9 3h6"/></svg></div><div><b>기기 바꾸면 이동 코드</b><span>배지·설정은 그 기기에만 저장돼요</span></div></div>
+      </div>
+    </div>
+    <div class="jh"><div class="bub"><small>진호쌤</small>약속 지키면서<br><b>즐겁게</b> 해요!</div><img src="img/pe-pickle.webp" alt=""></div>
+  </section>
+
+  <!-- 8 꽉 찬 QR -->
+  <section class="sl sq s8" aria-label="8. 접속 QR">
+    <div class="in">
+      <div class="side l">
+        <div class="big">SCAN<b>&amp; PLAY</b></div>
+        <div class="url">kimju.kr/kbo</div>
+        <a class="go" href="https://kimju.kr/kbo/" rel="noopener">눌러서 바로 열기 ↗</a>
+        <div class="mk"><img src="img/icon-192.webp" alt=""><span>만든 사람 김주현 선생님<br>경북 · 체육교사</span></div>
+      </div>
+      <a class="qr" href="https://kimju.kr/kbo/" rel="noopener"><img src="img/qr-main.svg" alt="https://kimju.kr/kbo/ 접속 QR 코드 — 눌러도 열려요"></a>
+      <div class="r">
+        <div class="jh full"><div class="bub"><small>진호쌤</small>폰·디벗 카메라로<br><b>찍어서</b> 들어와요!</div><img src="img/pe-ball.webp" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 학교 와이파이용 QR -->
+  <section class="sl sq s9" aria-label="9. 학교 와이파이용 QR">
+    <div class="in">
+      <div class="side l">
+        <div class="big">안 열리면<b>여기로</b></div>
+        <p class="note"><b>학교 와이파이에서 막히면</b><br>이 QR로 들어가요.<br>예전 판이라 곡 수가 적을 수 있어요.</p>
+        <a class="go" href="https://kimju1416.github.io/baseball-beat/" rel="noopener">눌러서 바로 열기 ↗</a>
+      </div>
+      <a class="qr" href="https://kimju1416.github.io/baseball-beat/" rel="noopener"><img src="img/qr-school.svg" alt="학교 와이파이용 예비 주소 QR 코드"></a>
+      <div class="r">
+        <div class="jh"><div class="bub"><small>진호쌤</small>앞 QR이 안 되면<br><b>이걸로!</b></div><img src="img/pe-think.webp" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+</div></div>
+
+<nav class="bar" aria-label="슬라이드 조작">
+  <button class="arw" id="prev" aria-label="이전">‹</button>
+  <span class="cnt" id="cnt">1 / 9</span>
+  <button class="arw" id="next" aria-label="다음">›</button>
+  <span class="sep hide-s"></span>
+  <button id="qrj" class="hide-s">QR로</button>
+  <button id="zm" aria-label="작게">−</button><button id="zr" class="pct" aria-label="100%로">100%</button><button id="zp" aria-label="크게">+</button>
+  <span class="sep hide-s"></span>
+  <a href="card.html" target="_self" class="hide-s">카드뉴스</a>
+  <button id="fs">전체 화면</button>
+</nav>
+<div class="foot"><span id="ftitle">야구비트 슬라이드</span> · v1.0.0 · 배포 2026-12-18 03:51 (KST)<br>ⓒKIMJINHO</div>
+
+<script>
+{
+  const sl = [...document.querySelectorAll('.sl')];
+  const cnt = document.getElementById('cnt');
+  let cur = 0;
+  const show = i => {
+    i = Math.max(0, Math.min(sl.length - 1, i));
+    if (i === cur && sl[i].classList.contains('on')) return;
+    sl[cur].classList.remove('on'); cur = i; sl[cur].classList.add('on');
+    cnt.textContent = (cur + 1) + ' / ' + sl.length;
+    if (location.hash !== '#s' + (cur + 1)) history.replaceState(null, '', '#s' + (cur + 1));
+  };
+  const start = parseInt((location.hash.match(/^#s(\d+)$/) || [])[1] || '1', 10) - 1;
+  if (start > 0) { sl[0].classList.remove('on'); cur = start; sl[cur].classList.add('on'); cnt.textContent = (cur + 1) + ' / ' + sl.length; }
+
+  document.getElementById('prev').addEventListener('click', () => show(cur - 1));
+  document.getElementById('next').addEventListener('click', () => show(cur + 1));
+  document.getElementById('qrj').addEventListener('click', () => show(7));
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key) && !e.target.closest('a,button')) { e.preventDefault(); show(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(sl.length - 1);
+    else if (e.key === 'q' || e.key === 'Q') show(7);
+  });
+
+  /* 전자칠판: 화면 왼쪽 1/3 누르면 이전, 나머지 누르면 다음, 밀어서 넘기기 */
+  const wrap = document.getElementById('wrap');
+  let sx = null;
+  wrap.addEventListener('pointerdown', e => { sx = e.clientX; });
+  wrap.addEventListener('pointerup', e => {
+    if (sx === null || e.target.closest('a')) { sx = null; return; }
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1));
+    else show(cur + (e.clientX < innerWidth / 3 ? -1 : 1));
+  });
+
+  /* 조작 막대 자동 숨김 */
+  let t;
+  const wake = () => { document.body.classList.remove('idle'); clearTimeout(t); t = setTimeout(() => document.body.classList.add('idle'), 2500); };
+  ['mousemove', 'pointerdown', 'keydown'].forEach(x => addEventListener(x, wake));
+  wake();
+
+  document.getElementById('fs').addEventListener('click', async () => {
+    try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); } catch (_) {}
+  });
+
+  /* 화면 확대·축소 */
+  const steps = [70, 80, 90, 100, 110, 125, 140, 160];
+  const pct = document.getElementById('zr');
+  let z = 100;
+  try { z = +localStorage.getItem('bbslide-zoom') || 100; } catch (_) {}
+  const zoomApply = () => { document.documentElement.style.setProperty('--z', z / 100); pct.textContent = z + '%'; try { localStorage.setItem('bbslide-zoom', z); } catch (_) {} };
+  const zoomStep = d => { const i = steps.indexOf(z); z = steps[Math.max(0, Math.min(steps.length - 1, (i < 0 ? 3 : i) + d))]; zoomApply(); };
+  document.getElementById('zm').addEventListener('click', () => zoomStep(-1));
+  document.getElementById('zp').addEventListener('click', () => zoomStep(1));
+  pct.addEventListener('click', () => { z = 100; zoomApply(); });
+  zoomApply();
+}
+</script>
+</body>
+</html>
