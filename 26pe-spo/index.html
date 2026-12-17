@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 파일명: support.html | @version 1.4.0 — 진행 화면 1.5.0 모양 · 전체 화면 버튼 화면 아래 가운데로 | 1.3.1 — 페이퍼로지 글꼴 내장 | 1.3.0 — 진행 화면 1.4.0 모양(종목 이모지·빗썸고딕·파스텔 반 타일) | 1.2.1 — 전체 화면이 모니터를 꽉 채움(16:9·4:3 모두, 검은 여백 없음), 화면 왼쪽 누르면 이전·나머지 누르면 다음 | 1.2.0 — 순서 슬라이드 미리보기에 학년별 순위 사이드바, «전체 화면»(4:3 스크린 모양 · 화살표로 넘김) | 1.1.1 — PC 전용 배치(좁은 창에서도 폰 모양으로 바뀌지 않음) | 1.1.0 — 일회용 번호(관리자 «서포터즈 › 페이지 열쇠»)로 들어오기, 탭은 «순서 슬라이드»·«점수판» 두 개(PC 화면), 학생 사이트(26pe)와 따로 | 1.0.0 — 혜원 서포터즈: 오늘 할 일 · 진행 화면 슬라이드 고치기 · 점수 입력(GitHub Pages).
+<!-- 파일명: support.html | @version 1.5.0 — 경기 슬라이드에 «이긴 반» 버튼(다음 경기·결승 칸에 바로 저장) | 1.4.0 — 진행 화면 1.5.0 모양 · 전체 화면 버튼 화면 아래 가운데로 | 1.3.1 — 페이퍼로지 글꼴 내장 | 1.3.0 — 진행 화면 1.4.0 모양(종목 이모지·빗썸고딕·파스텔 반 타일) | 1.2.1 — 전체 화면이 모니터를 꽉 채움(16:9·4:3 모두, 검은 여백 없음), 화면 왼쪽 누르면 이전·나머지 누르면 다음 | 1.2.0 — 순서 슬라이드 미리보기에 학년별 순위 사이드바, «전체 화면»(4:3 스크린 모양 · 화살표로 넘김) | 1.1.1 — PC 전용 배치(좁은 창에서도 폰 모양으로 바뀌지 않음) | 1.1.0 — 일회용 번호(관리자 «서포터즈 › 페이지 열쇠»)로 들어오기, 탭은 «순서 슬라이드»·«점수판» 두 개(PC 화면), 학생 사이트(26pe)와 따로 | 1.0.0 — 혜원 서포터즈: 오늘 할 일 · 진행 화면 슬라이드 고치기 · 점수 입력(GitHub Pages).
   만드는 법: _tools/체육의날/build_support.py 가 «support_틀.html» 에 진행 화면(체육의날-진행화면/index.html)의 모양·슬라이드 코드를 넣어 만든다. 이 파일을 바로 고치지 말 것 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>혜원 서포터즈</title><link rel="icon" href="img/logo64.png">
@@ -26,6 +26,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:di
 .pvh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.pvh b{font-size:17px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ac{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .lb{display:block;font-weight:800;font-size:13.5px;color:var(--mut);margin:0 0 5px}.in{width:100%;height:42px;border:1.5px solid var(--ln2);border-radius:10px;padding:0 12px;font-size:16px;font-weight:700;margin-bottom:12px;background:#fff}
+.wn{border:2px solid #ffcf3f;background:#fffbea;border-radius:12px;padding:10px 12px;margin:4px 0 8px}.wn .pal{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.wnh{margin:0 0 12px;font-size:12.5px}.mut{color:var(--mut)}
 .bxr{border-top:1px solid var(--line);padding:9px 0;font-size:14px}.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.pal button{height:42px;border-radius:9px;border:1.5px solid var(--ln2);background:#fff;font-weight:800;font-size:15px}.pal .on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .ft{display:flex;gap:6px;margin-bottom:6px}.ft .in{margin:0;font-size:16px;font-weight:600}.ft button{width:42px;flex:none;border:1.5px solid var(--ln2);border-radius:10px;background:#fff;font-weight:800}
 .add{width:100%;height:40px;border:1.5px dashed #94a294;border-radius:10px;background:none;font-weight:800;color:var(--mut);margin-bottom:12px}
@@ -59,7 +60,7 @@ body{min-width:920px}.lsT{display:none!important}
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PV_VER='1.4.0',PV_AT='2026-12-17 23:45',TITLE='혜원 서포터즈';
+const PV_VER='1.5.0',PV_AT='2026-12-17 23:54',TITLE='혜원 서포터즈';
 /*공용-시작*/
 const EV={relay:{n:'이어 달리기',s:'이어',pts:[300,200,100,100,100]},flip:{n:'판 뒤집기',s:'판',pts:[200,150,100,100,100]},
   rope:{n:'단체 줄넘기',s:'줄넘기',pts:[220,150,100,100,100]},leg:{n:'2인3각 달리기',s:'2인3각',pts:[200,150,100,100,100]},tug:{n:'줄다리기',s:'줄다리기',pts:[300,200,100,100,100]}};
@@ -248,6 +249,17 @@ function bDay(){bLogs();$$('[data-ev]').forEach(b=>b.onclick=()=>{S.tab='p';S.ev
 /* 슬라이드 */
 const view=()=>applyEdits(baseSlides(),S.d.slides),baseOf=id=>baseSlides().find(x=>x.id===id);
 function loadS(){const V=view(),s=V.find(x=>x.id===S.id)||V[0];S.id=s.id;S.dr={title:s.title||'',sub:s.sub||'',meta:s.meta||'',foot:(s.foot||[]).slice(),items:s.items?s.items.slice():null,n:s.isNew?s.t:''};S.drJ=J(S.dr);}
+/* 1.5.0 이긴 반 버튼 — 경기 슬라이드에서 이긴 반을 누르면 다음 경기·결승 슬라이드 칸에 바로 들어간다 */
+function advOf(s){if(!s||s.t!=='match')return null;let m=s.id.match(/^(flip|tug)([123])-([123])$/);
+  if(m){const k=m[1],g=m[2],n=+m[3];return n===1?[{to:`${k}${g}-3`,slot:0,lb:'이긴 반 → 3경기'}]:[{to:`${k}${g}-f`,slot:n===2?0:1,lb:'이긴 반 → 결승'}];}
+  m=s.id.match(/^relay([123])-([12])$/);
+  if(m){const g=m[1],j=+m[2];return [{to:`relayF${g}`,slot:j-1,lb:`${j}조 1위 → 결승`},{to:`relayF${g}`,slot:2,lb:'2위 중 기록 1위 → 결승'}];}
+  return null;}
+const curIt=(id,slot)=>{const x=view().find(y=>y.id===id);return x&&x.items?x.items[slot]||'':'';};
+async function setWin(to,slot,k){const b=baseOf(to);if(!b)return;const c=S.d.slides[to],v=c&&typeof c==='object'?JSON.parse(J(c)):{};
+  const it=b.items.map((x,i)=>Array.isArray(v.items)?v.items[i]||'':'');const off=curIt(to,slot)===k;it[slot]=off?'':k;
+  const w={};Object.keys(v).forEach(q=>{if(q!=='items')w[q]=v[q];});if(it.some(Boolean))w.items=it;
+  const r=await saveS(Object.keys(w).length?w:null,off?'칸을 비웠어요':`${k} 을(를) «${b.l}» 에 넣었어요`,to,b.l+' 칸 '+(slot+1)+(off?' 비움':' ← '+k));if(r===true)draw();}
 /* 기본과 다른 칸만 저장한다 */
 function diff(hide){
   const b=baseOf(S.id),d=S.dr,o={},f=d.foot.filter(x=>x.trim());
@@ -268,6 +280,7 @@ function vSlide(){
   F+=inp('title','큰 제목');
   if(T!=='order'&&T!=='board')F+=inp('sub','작은 제목');
   if(T==='match')F+=`<span class="lb">반 넣기</span>`+d.items.map((v,n)=>`<div class="bxr"><b>${n+1}번째 칸</b>${b0.items[n]?'':' · '+esc(b0.ph[n])}<div class="pal">${CL.map(c=>{const k=s.g+'-'+c;return `<button data-it="${n}" data-k="${k}" aria-pressed="${v===k}" class="${v===k?'on':''}">${k}</button>`;}).join('')}</div></div>`).join('')+'<div style="height:8px"></div>';
+  if(T==='match'&&!s.isNew){const A=advOf(s),cls=(s.items||[]).filter(Boolean);if(A)F+=A.map(a=>`<div class="wn"><span class="lb">${a.lb}</span>${cls.length?`<div class="pal">${cls.map(k=>{const on=curIt(a.to,a.slot)===k;return `<button data-wn="${a.to}|${a.slot}|${k}" aria-pressed="${on}" class="${on?'on':''}">${k}</button>`;}).join('')}</div>`:'<p class="mut">먼저 이 경기 칸에 반을 넣어 주세요</p>'}</div>`).join('')+'<p class="mut wnh">누르면 바로 저장돼요 · 한 번 더 누르면 빠져요</p>';}
   if(T==='ev'||T==='match')F+=`<span class="lb">아래 안내 글</span>${d.foot.map((x,n)=>`<div class="ft"><input class="in" data-ft="${n}" aria-label="안내 글 ${n+1}" maxlength="60" value="${esc(x)}"><button data-fx="${n}" aria-label="안내 글 ${n+1} 지우기">×</button></div>`).join('')}${d.foot.length<8?'<button class="add" id="fa">안내 글 넣기</button>':''}`;
   if(T==='cover')F+=d.foot.map((x,n)=>`<label class="lb">${n?'장소':'일시'}<input class="in" data-ft="${n}" maxlength="60" value="${esc(x)}" style="margin-top:5px;color:var(--ink)"></label>`).join('');
   if(!['order','board','cover'].includes(T))F+=inp('meta','왼쪽 위 시간');
@@ -329,6 +342,7 @@ function bSlide(){
   $$('[data-n]').forEach(e=>e.onclick=()=>{S.dr.n=e.dataset.n;draw();});
   $$('[data-it]').forEach(e=>e.onclick=()=>{const n=+e.dataset.it,b=baseOf(S.id).items[n];S.dr.items[n]=S.dr.items[n]===e.dataset.k?b:e.dataset.k;
     $$(`[data-it="${n}"]`).forEach(x=>{const on=S.dr.items[n]===x.dataset.k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});paintP();satS();});
+  $$('[data-wn]').forEach(e=>e.onclick=async()=>{if(dirtyS()){toast('고치던 내용을 먼저 저장해 주세요');return;}const q=e.dataset.wn.split('|');await setWin(q[0],+q[1],q[2]);});
   const done=r=>{if(!S.d)return;if(r)S.dr=null;draw();};
   $('#sv').onclick=async()=>{if(!dirtyS()){toast('바뀐 내용이 없어요');return;}
     if(S.dr.items){const u=S.dr.items.filter(Boolean);if(new Set(u).size<u.length&&!await dlg('같은 반이 두 칸에 들어가 있어요. 그래도 저장할까요?','저장'))return;}
