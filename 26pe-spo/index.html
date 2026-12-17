@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 파일명: support.html | @version 1.1.0 — 일회용 번호(관리자 «서포터즈 › 페이지 열쇠»)로 들어오기, 탭은 «순서 슬라이드»·«점수판» 두 개(PC 화면), 학생 사이트(26pe)와 따로 | 1.0.0 — 혜원 서포터즈: 오늘 할 일 · 진행 화면 슬라이드 고치기 · 점수 입력(GitHub Pages).
+<!-- 파일명: support.html | @version 1.1.1 — PC 전용 배치(좁은 창에서도 폰 모양으로 바뀌지 않음) | 1.1.0 — 일회용 번호(관리자 «서포터즈 › 페이지 열쇠»)로 들어오기, 탭은 «순서 슬라이드»·«점수판» 두 개(PC 화면), 학생 사이트(26pe)와 따로 | 1.0.0 — 혜원 서포터즈: 오늘 할 일 · 진행 화면 슬라이드 고치기 · 점수 입력(GitHub Pages).
   만드는 법: _tools/체육의날/build_support.py 가 «support_틀.html» 에 진행 화면(체육의날-진행화면/index.html)의 모양·슬라이드 코드를 넣어 만든다. 이 파일을 바로 고치지 말 것 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>혜원 서포터즈</title><link rel="icon" href="img/logo64.png">
@@ -44,9 +44,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:di
 .vf{text-align:center;font-size:12.5px;color:#55645a;padding:18px 0 4px;line-height:1.6}.load{text-align:center;padding:80px 0;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:90vw;text-align:center}.toast.show{opacity:1}
 .ov{position:fixed;inset:0;background:rgba(10,14,12,.5);display:none;place-items:center;z-index:50;padding:20px}.ov.show{display:grid}.dlg{background:#fff;border-radius:16px;padding:18px;max-width:420px;width:100%}.dlg p{margin:0 0 14px;font-size:16px;font-weight:600;white-space:pre-wrap}.dlg textarea{width:100%;height:150px;border:1.5px solid var(--ln2);border-radius:10px;padding:10px 12px;font-size:16px;margin-bottom:12px;resize:vertical}.dlg .acts{display:flex;gap:8px;justify-content:flex-end}.dlg .ok{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media(max-width:1099px){.sl3{grid-template-columns:minmax(0,1fr) 320px}.ls{display:none}.ls.open{display:block;grid-column:1/-1;max-height:420px}}
-@media(min-width:1100px){.lsT{display:none!important}}
-@media(max-width:759px){.app{padding:12px 13px}.hd{gap:9px;flex-wrap:wrap}.hd img{width:42px;height:42px}.hd h1{font-size:18px}.rt{gap:5px;width:100%;margin:0;justify-content:flex-start}.rt .pill{padding:0 10px}.tabs button{flex:1;padding:9px 2px;font-size:15px}.sl3,.pg{grid-template-columns:minmax(0,1fr);gap:10px}.box{padding:12px}
+/* 1.1.1 PC 전용 — 창이 좁아도(윈도 배율 125% 노트북 등) 폰 모양으로 바꾸지 않고 세 칸 그대로, 더 좁으면 옆으로 밀어 본다 */
+body{min-width:920px}.lsT{display:none!important}
+@media(max-width:1279px){.sl3{grid-template-columns:190px minmax(0,1fr) 270px;gap:10px}.pg{grid-template-columns:minmax(0,1fr) 310px}.app{padding:12px 14px}}
  .evs{gap:5px}.evs button{padding:0 3px;font-size:13.5px;letter-spacing:-.04em}.two .pill{font-size:13px;letter-spacing:-.03em}.cl{gap:5px}.cl button{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -57,7 +57,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:di
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PV_VER='1.1.0',PV_AT='2026-12-17 21:41',TITLE='혜원 서포터즈';
+const PV_VER='1.1.1',PV_AT='2026-12-17 22:10',TITLE='혜원 서포터즈';
 /*공용-시작*/
 const EV={relay:{n:'이어 달리기',s:'이어',pts:[300,200,100,100,100]},flip:{n:'판 뒤집기',s:'판',pts:[200,150,100,100,100]},
   rope:{n:'단체 줄넘기',s:'줄넘기',pts:[220,150,100,100,100]},leg:{n:'2인3각 달리기',s:'2인3각',pts:[200,150,100,100,100]},tug:{n:'줄다리기',s:'줄다리기',pts:[300,200,100,100,100]}};
