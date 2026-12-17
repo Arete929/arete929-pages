@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 파일명: support.html | @version 1.2.0 — 순서 슬라이드 미리보기에 학년별 순위 사이드바, «전체 화면»(4:3 스크린 모양 · 화살표로 넘김) | 1.1.1 — PC 전용 배치(좁은 창에서도 폰 모양으로 바뀌지 않음) | 1.1.0 — 일회용 번호(관리자 «서포터즈 › 페이지 열쇠»)로 들어오기, 탭은 «순서 슬라이드»·«점수판» 두 개(PC 화면), 학생 사이트(26pe)와 따로 | 1.0.0 — 혜원 서포터즈: 오늘 할 일 · 진행 화면 슬라이드 고치기 · 점수 입력(GitHub Pages).
+<!-- 파일명: support.html | @version 1.2.1 — 전체 화면이 모니터를 꽉 채움(16:9·4:3 모두, 검은 여백 없음), 화면 왼쪽 누르면 이전·나머지 누르면 다음 | 1.2.0 — 순서 슬라이드 미리보기에 학년별 순위 사이드바, «전체 화면»(4:3 스크린 모양 · 화살표로 넘김) | 1.1.1 — PC 전용 배치(좁은 창에서도 폰 모양으로 바뀌지 않음) | 1.1.0 — 일회용 번호(관리자 «서포터즈 › 페이지 열쇠»)로 들어오기, 탭은 «순서 슬라이드»·«점수판» 두 개(PC 화면), 학생 사이트(26pe)와 따로 | 1.0.0 — 혜원 서포터즈: 오늘 할 일 · 진행 화면 슬라이드 고치기 · 점수 입력(GitHub Pages).
   만드는 법: _tools/체육의날/build_support.py 가 «support_틀.html» 에 진행 화면(체육의날-진행화면/index.html)의 모양·슬라이드 코드를 넣어 만든다. 이 파일을 바로 고치지 말 것 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>혜원 서포터즈</title><link rel="icon" href="img/logo64.png">
@@ -21,7 +21,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:di
 .ls{padding:8px;max-height:720px;overflow:auto}.ls h4{margin:10px 8px 4px;font-size:13px;color:var(--mut)}.ls button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;border-radius:9px;padding:7px 9px;font-weight:700;font-size:14px}
 .ls button:hover{background:#f1f4f1}.ls i{font-style:normal;font-size:12px;color:var(--mut);width:20px;flex:none;font-variant-numeric:tabular-nums}.ls .on,.ls .on:hover{background:var(--navy);color:#fff}.ls .on i,.ls .on u{color:#cfe0ff}.ls u{margin-left:auto;text-decoration:none;font-size:12px;font-weight:800;color:var(--ok);flex:none}.ls .off span{text-decoration:line-through;color:#7d8a80}
 .pv{position:relative;width:100%;aspect-ratio:1440/780;border-radius:10px;overflow:hidden;background:#1d4a7a}.pv iframe{position:absolute;left:0;top:0;width:1440px;height:780px;border:0;transform-origin:0 0;pointer-events:none}
-#fsv{position:fixed;inset:0;z-index:60;background:#000;display:none}#fsv.on{display:block}#fsv iframe{position:absolute;left:50%;top:50%;width:1440px;height:1080px;border:0;transform-origin:50% 50%;pointer-events:none}
+#fsv{position:fixed;inset:0;z-index:60;background:#000;display:none}#fsv.on{display:block}#fsv iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}#fsv{cursor:pointer}#fsv.idle{cursor:none}#fsv.idle .fx{opacity:0}
 #fsv .fx{position:absolute;right:14px;top:12px;z-index:2;display:flex;gap:6px;opacity:.12;transition:opacity .2s}#fsv:hover .fx{opacity:1}#fsv .fx button{height:40px;min-width:44px;border-radius:10px;border:1.5px solid rgba(255,255,255,.5);background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:15px;padding:0 12px}
 .pvh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.pvh b{font-size:17px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ac{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
@@ -59,7 +59,7 @@ body{min-width:920px}.lsT{display:none!important}
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PV_VER='1.2.0',PV_AT='2026-12-17 22:20',TITLE='혜원 서포터즈';
+const PV_VER='1.2.1',PV_AT='2026-12-17 22:58',TITLE='혜원 서포터즈';
 /*공용-시작*/
 const EV={relay:{n:'이어 달리기',s:'이어',pts:[300,200,100,100,100]},flip:{n:'판 뒤집기',s:'판',pts:[200,150,100,100,100]},
   rope:{n:'단체 줄넘기',s:'줄넘기',pts:[220,150,100,100,100]},leg:{n:'2인3각 달리기',s:'2인3각',pts:[200,150,100,100,100]},tug:{n:'줄다리기',s:'줄다리기',pts:[300,200,100,100,100]}};
@@ -281,10 +281,9 @@ function paintP(){const f=$('#fr');if(!f||!frOK||!f.contentDocument)return;const
 function scoreRows(){const o={};GR.forEach(g=>{const a=CL.map(c=>{const k=g+'-'+c;let t=0;S.d.events.forEach(e=>{const n=+((S.d.ranks[e.key]||{})[g]||{})[k];if(n)t+=e.pts[n-1]||0;});return {k,t};});a.forEach(x=>x.r=1+a.filter(y=>y.t>x.t).length);o[g]=a.sort((x,y)=>x.r-y.r||(x.k<y.k?-1:1));});return o;}
 function scaleP(){const f=$('#fr');if(f)f.style.transform=`scale(${f.parentNode.clientWidth/1440})`;}
 /* 1.2.0 미리보기·전체 화면 문서 — 진행 화면처럼 무대(1130) + 학년별 순위(310), 전체 화면은 4:3(1440×1080) */
-function frDoc(h){return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css"><style>'+PCSS+'</style></head><body><div id="scr" style="left:0;top:0;transform:none;height:'+h+'px"><section class="stage"><div class="top"><img src="img/logo.webp" alt=""><div><div id="ttl">2026 혜원 체육의 날</div><div class="t2">2026. 12. 24.(목) · 체육관</div></div></div><div id="deck"></div></section>'
+function frDoc(h,full){return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css"><style>'+PCSS+(full?'html,body{height:100%}#scr{width:100%!important;height:100%!important;grid-template-columns:minmax(0,1fr) 310px!important;grid-template-rows:minmax(0,1fr)!important}#deck{bottom:104px!important}.stage>.bottom{bottom:26px;color:#fff}.stage>.bottom #nx{color:#fff}.stage>.bottom #cnt{color:#fff;opacity:.85}':'')+'</style></head><body><div id="scr" style="left:0;top:0;transform:none;height:'+h+'px"><section class="stage"><div class="top"><img src="img/logo.webp" alt=""><div><div id="ttl">2026 혜원 체육의 날</div><div class="t2">2026. 12. 24.(목) · 체육관</div></div></div><div id="deck"></div>'+(full?'<div class="bottom"><span class="lb">다음</span><span id="nx"></span><span id="nxT"></span><div class="nav"><span id="cnt"></span></div></div>':'')+'</section>'
  +'<aside class="side"><div class="sh"><b>실시간 순위</b><span id="st" class="ok">서포터즈 점수</span></div><div id="grs">'+GR.map(g=>`<div class="gr"><h3>${g}학년<small id="gs${g}">경기 전</small></h3><div class="gl">${CL.map(c=>`<div class="rw k${c}" id="r${g}-${c}"><span class="r">-</span><span class="c">${g}-${c}</span><span class="bar"><i></i></span><span class="p">0</span><span class="d"></span></div>`).join('')}</div></div>`).join('')+'</div></aside>'
- +(h>780?'<footer class="ctl"><div class="bottom"><span class="lb">다음</span><span id="nx"></span><span id="nxT"></span><div class="nav"><span id="cnt"></span></div></div></footer>':'')
- +'</div>'+$('#starSvg').outerHTML+'</body></html>';}
+  +'</div>'+$('#starSvg').outerHTML+'</body></html>';}
 function paintSide(d){if(!d||!S.d)return;const o=scoreRows();GR.forEach(g=>{const rows=o[g],mx=Math.max(1,...rows.map(r=>r.t)),done=S.d.events.filter(e=>Object.values((S.d.ranks[e.key]||{})[g]||{}).some(Boolean)).length,gs=d.getElementById('gs'+g);
   if(gs)gs.textContent=done?done+' / '+S.d.events.length+' 종목':'경기 전';
   rows.forEach((r,i)=>{const el=d.getElementById('r'+r.k);if(!el)return;el.style.transition='none';el.style.transform=`translateY(${i*36}px)`;el.querySelector('.r').textContent=done?r.r:'-';el.querySelector('.p').textContent=r.t;const b=el.querySelector('.bar i');b.style.transition='none';b.style.width=(r.t/mx*100)+'%';el.classList.toggle('first',!!done&&r.r===1);});});}
@@ -295,12 +294,13 @@ function fsPaint(){if(!FS||!FS.ok)return;const d=FS.f.contentDocument,h=d&&d.que
   h.innerHTML=`<section class="sl">${slideHTML(s.id===S.id&&S.dr?drView():s)}</section>`;fitText(h);
   const dd=scoreRows();GR.forEach(g=>h.querySelectorAll(`[data-b^="${g}-"]`).forEach((el,n)=>{const r=dd[g][n];el.querySelector('.r').textContent=r.t?r.r+'위':'-';el.querySelector('.c').textContent=r.k;el.querySelector('.t').textContent=r.t;}));
   paintSide(d);const n=V[FS.j+1];d.getElementById('nx').textContent=n?n.l:'끝';d.getElementById('nxT').textContent=n&&n.meta?n.meta:'';d.getElementById('cnt').textContent=(FS.j+1)+' / '+V.length;}
-function fsScale(){if(FS)FS.f.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1440,innerHeight/1080)})`;}
+function fsScale(){if(!FS)return;const W=innerWidth,H=innerHeight,s=Math.min(H/780,W/1440),f=FS.f;f.style.width=W/s+'px';f.style.height=H/s+'px';f.style.transform=`scale(${s})`;if(FS.ok)fitText(f.contentDocument.querySelector('#deck'));}
+let fsT=0;function fsWake(){const w=$('#fsv');if(!w)return;w.classList.remove('idle');clearTimeout(fsT);fsT=setTimeout(()=>w.classList.add('idle'),2500);}
 function fsOpen(){let w=$('#fsv');if(!w){document.body.insertAdjacentHTML('beforeend','<div id="fsv" role="dialog" aria-label="전체 화면 슬라이드"><div class="fx"><button id="fsP" aria-label="이전">‹</button><button id="fsN" aria-label="다음">›</button><button id="fsX">나가기 (Esc)</button></div><iframe title="전체 화면 슬라이드" tabindex="-1"></iframe></div>');w=$('#fsv');
-    $('#fsP').onclick=()=>fsGo(-1);$('#fsN').onclick=()=>fsGo(1);$('#fsX').onclick=fsClose;w.onclick=e=>{if(e.target===w)fsGo(1);};}
+    $('#fsP').onclick=()=>fsGo(-1);$('#fsN').onclick=()=>fsGo(1);$('#fsX').onclick=fsClose;w.onclick=e=>{if(e.target===w)fsGo(e.clientX<innerWidth/3?-1:1);};w.onmousemove=fsWake;}
   const V=fsSlides();FS={f:w.querySelector('iframe'),j:Math.max(0,V.findIndex(x=>x.id===S.id)),ok:false};
-  FS.f.onload=()=>{FS.ok=true;fsPaint();const F=FS.f.contentDocument.fonts;if(F)F.ready.then(fsPaint);setTimeout(fsPaint,700);};FS.f.srcdoc=frDoc(1080);
-  w.classList.add('on');fsScale();const q=document.documentElement.requestFullscreen;if(q)document.documentElement.requestFullscreen().catch(()=>{});}
+  FS.f.onload=()=>{FS.ok=true;fsPaint();const F=FS.f.contentDocument.fonts;if(F)F.ready.then(fsPaint);setTimeout(fsPaint,700);};FS.f.srcdoc=frDoc(780,true);
+  w.classList.add('on');fsScale();fsWake();const q=document.documentElement.requestFullscreen;if(q)document.documentElement.requestFullscreen().catch(()=>{});}
 function fsGo(k){if(!FS)return;FS.j+=k;fsPaint();}
 function fsClose(){const w=$('#fsv');if(w)w.classList.remove('on');FS=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
 addEventListener('resize',fsScale);
