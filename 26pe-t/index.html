@@ -1,4 +1,4 @@
-<!-- 파일명: teacher.html | @version 1.16.0 — 열외자(결석 예정) 상자 — 학생 이름을 끌어다 놓고(폰은 꾹 눌러 끌기) 짧은 사유(병결·체험학습·가정 사정·직접), 종목에 나가던 학생은 확인 뒤 빠짐(마감 뒤엔 그대로), 서버 tAbs·탭 «연도 열외자» / 1.15.0 — 화면 확대·축소(머리글 «− 100% +», 70~160%, 이 기기에 기억)·전체화면(반티·머리글·탭·반 고르기는 숨기고 종목 선수 배정만, 저장 단추는 아래에 붙음, Esc 로 끝) / 1.14.0 — 디자인 점검 반영: 구글 계정으로 로그인(관리자 설정에 클라이언트 ID 가 있을 때 — 처음 한 번 반 대표 코드로 계정을 반에 묶음, 색 G=로그인됨·흑백 G=로그인 안 됨) · 폰에서 빈 반티 칸 줄이기·저장 기록 두 줄·머리글 줄바꿈 · 작은 글자 11px 이상 · 못 고르는 학생 이름 대비 · 움직임 줄이기 | 1.13.0 — 출력을 기록지 모양으로, 맨 위 출력 시각(KST·초), 반 명단 한 장(종목별 선수+두 단 명렬 ●·총, 26명 기준) | 1.12.0 — 출력 버튼 -->
+<!-- 파일명: teacher.html | @version 1.17.0 — 열외자: 끌어다 놓으면 바로 상자에 들어가고(저장 전 표시), 사유를 고른 뒤 «저장» 단추로 한 번에 저장 · 저장할 때 원형 게이지로 진행률 · 전체 화면(전자칠판)에서는 열외 사유 숨김 | 1.16.0 — 열외자(결석 예정) 상자 — 학생 이름을 끌어다 놓고(폰은 꾹 눌러 끌기) 짧은 사유(병결·체험학습·가정 사정·직접), 종목에 나가던 학생은 확인 뒤 빠짐(마감 뒤엔 그대로), 서버 tAbs·탭 «연도 열외자» / 1.15.0 — 화면 확대·축소(머리글 «− 100% +», 70~160%, 이 기기에 기억)·전체화면(반티·머리글·탭·반 고르기는 숨기고 종목 선수 배정만, 저장 단추는 아래에 붙음, Esc 로 끝) / 1.14.0 — 디자인 점검 반영: 구글 계정으로 로그인(관리자 설정에 클라이언트 ID 가 있을 때 — 처음 한 번 반 대표 코드로 계정을 반에 묶음, 색 G=로그인됨·흑백 G=로그인 안 됨) · 폰에서 빈 반티 칸 줄이기·저장 기록 두 줄·머리글 줄바꿈 · 작은 글자 11px 이상 · 못 고르는 학생 이름 대비 · 움직임 줄이기 | 1.13.0 — 출력을 기록지 모양으로, 맨 위 출력 시각(KST·초), 반 명단 한 장(종목별 선수+두 단 명렬 ●·총, 26명 기준) | 1.12.0 — 출력 버튼 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -232,6 +232,23 @@ body.fs .row:has(#psave){position:sticky;bottom:0;z-index:4;background:#fff;marg
 @media (max-width:600px){.top .t{flex:1;min-width:0}.hdt{gap:6px}.zb{height:34px}.zb button{width:31px}.zb .zl{min-width:46px;font-size:12px}.fsb{height:34px;padding:0 9px}.fsb:not(.x) span{display:none}
   body.fs main{padding:0 10px 16px}body.fs .fsbar{margin:0 -10px 10px;padding:8px 10px;gap:8px;flex-wrap:wrap}.fsbar .k{width:38px;height:38px;font-size:14px}.fsbar .ft b{font-size:16px}.fsbar .ft{flex-basis:calc(100% - 46px)}.fsbar .zb{margin-left:auto}
   body.fs .ros{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}body.fs .ros button{min-height:52px;font-size:14px}}
+/* 1.17.0 열외자 저장 단추 · 원형 게이지 */
+.abr.nw{border-color:#d92d20;border-style:dashed}.abr .nm small i{font-style:normal;color:#d92d20;font-weight:800;display:block}
+.absv{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.absv button{height:42px;padding:0 26px;border-radius:99px;border:0;background:#c9cfcb;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:not-allowed}
+.absv button.on{background:#b42318;cursor:pointer;box-shadow:0 4px 12px rgba(180,35,24,.25)}.absv button.on:active{transform:scale(.97)}
+.absv span{font-size:12.5px;color:var(--muted2)}.absv span.dt{color:#b42318;font-weight:800}
+.svg2{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:rgba(15,23,18,.42)}.svg2.show{display:grid}
+.svc{background:#fff;border-radius:22px;padding:26px 34px 22px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 18px 50px rgba(0,0,0,.25);min-width:240px}
+.ring{position:relative;width:120px;height:120px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}.ring .bg{stroke:#eef1ee}.ring .fg{stroke:#16884f;stroke-linecap:round;transition:stroke-dashoffset .25s}
+.svg2.bad .ring .fg{stroke:#d92d20}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.svc strong{font-size:16px;margin-top:4px}.svc span{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.ring .fg{transition:none}}
+/* 전체 화면(전자칠판으로 학생에게 보이는 선수 명단)에서는 열외 사유를 숨기고 이름만 */
+body.fs .abr input,body.fs .abq,body.fs .abr .why,body.fs .abh small{display:none!important}body.fs .abr{flex-wrap:nowrap}body.fs .abr .x{margin-left:auto}
+.abq button.on:hover{color:#fff!important;border-color:#b42318}   /* 고른 사유에 마우스를 올려도 글자가 안 사라지게 */
 /* 열외자(결석 예정) 상자 — 1.16.0 */
 .abx{border:2px dashed #e7b3ae;background:#fff8f7;border-radius:12px;padding:10px 12px;margin:2px 0 10px;transition:border-color .15s,background .15s,box-shadow .15s}
 .abx.ro{border-style:solid;border-color:var(--line);background:#fbfcfb}
@@ -323,7 +340,7 @@ body.abdrag.abfar .abdrop{display:block}.abdrop.over{background:#d92d20;color:#f
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.16.0',PAGE_DEPLOYED='2026-12-15 11:53';
+const PAGE_VERSION='1.17.0',PAGE_DEPLOYED='2026-12-17 21:11';
 const SRC={board:['전자칠판','sb'],site:['학생 사이트','ss'],tch:['담임 페이지','st'],admin:['관리자 화면','sad']},KIND={rep:'반 대표 코드',master:'마스터 번호',admin:'관리자 계정'};
 const svT=t=>{const m=String(t||'').match(/^\d{4}\.(\d{2})\.(\d{2}) (\d{2}:\d{2})/);return m?`${+m[1]}/${+m[2]} ${m[3]}`:esc(t||'');};
 const srcB=r=>{const s=SRC[r.src]||['기록 없음','sad'];return `<b class="src ${s[1]}">${s[0]}</b>`;};
@@ -474,29 +491,48 @@ function pNote(c,pe){const st=c.pSt||{},g=c.key[0];
 const pfmt=s=>{if(!s)return '';const x=new Date(s+':00');return `${x.getMonth()+1}월 ${x.getDate()}일(${'일월화수목금토'[x.getDay()]})`;};
 /* 열외자(결석 예정) — 학생을 상자로 끌어다 놓고 짧은 사유를 적는다(1.16.0). 종목에 들어 있던 학생은 확인 뒤 그 종목에서 빠진다 */
 const ABQ=['병결','체험학습','가정 사정'];
-const absIds=c=>(c.abs||[]).map(a=>a.sid);
-function absBox(c,ed,pe){const A=c.abs||[];if(!ed&&!A.length)return '';const nm=nmOf(c);
+/* 1.17.0 열외자 초안: 끌어다 놓기·사유·빼기는 바로 화면에 들어가고, «저장» 단추를 눌러야 서버에 저장된다 */
+const absCur=c=>S.absD&&S.absD.key===c.key?S.absD.L:(c.abs||[]);
+const absIds=c=>absCur(c).map(a=>a.sid);
+const absIdsSaved=c=>(c.abs||[]).map(a=>a.sid);
+const absDirty=c=>!!(S.absD&&S.absD.key===c.key&&JSON.stringify(S.absD.L)!==JSON.stringify((c.abs||[]).map(a=>({sid:a.sid,why:a.why||''}))));
+function absEdit(c,fn,focus){const L=fn(absCur(c).map(a=>({sid:a.sid,why:a.why||''})));S.absD={key:c.key,L};S.fresh='';vCls();
+  if(focus){const i=document.querySelector(`[data-abw="${focus}"]`);if(i){i.focus();i.scrollIntoView({block:'nearest'});}}}
+function absBox(c,ed,pe){const A=absCur(c),dt=absDirty(c),was=absIdsSaved(c);if(!ed&&!A.length)return '';const nm=nmOf(c);
   return `<div class="abx ${ed?'':'ro'}" id="abx"><div class="abh"><b>열외자</b><span>결석 예정 ${A.length}명</span>${ed?'<small>학생 이름을 꾹 눌러 이 상자로 끌어다 놓으세요</small>':''}</div>
-  <div class="abl">${A.map(a=>{const n=esc(nm[a.sid]||a.sid);return `<div class="abr"><div class="nm">${n}<small>${a.sid}</small></div>${ed?`<input class="abw" data-abw="${a.sid}" value="${esc(a.why||'')}" maxlength="30" placeholder="사유 (예: 병원 진료)" aria-label="${n} 결석 사유"><span class="abq">${ABQ.map(q=>`<button type="button" data-abq="${a.sid}" data-v="${q}" class="${a.why===q?'on':''}">${q}</button>`).join('')}</span><button type="button" class="x" data-abx="${a.sid}" aria-label="${n} 열외 취소" title="명단으로 되돌리기">×</button>`:`<div class="why">${esc(a.why||'사유 없음')}</div>`}</div>`;}).join('')||'<em>아직 없어요</em>'}</div>
+  <div class="abl">${A.map(a=>{const n=esc(nm[a.sid]||a.sid);return `<div class="abr${was.includes(a.sid)?'':' nw'}"><div class="nm">${n}<small>${a.sid}${was.includes(a.sid)?'':'<i>저장 전</i>'}</small></div>${ed?`<input class="abw" data-abw="${a.sid}" value="${esc(a.why||'')}" maxlength="30" placeholder="사유 (예: 병원 진료)" aria-label="${n} 결석 사유"><span class="abq">${ABQ.map(q=>`<button type="button" data-abq="${a.sid}" data-v="${q}" class="${a.why===q?'on':''}">${q}</button>`).join('')}</span><button type="button" class="x" data-abx="${a.sid}" aria-label="${n} 열외 취소" title="명단으로 되돌리기">×</button>`:`<div class="why">${esc(a.why||'사유 없음')}</div>`}</div>`;}).join('')||'<em>아직 없어요</em>'}</div>
+  ${ed?`<div class="absv"><button type="button" id="absGo" class="${dt?'on':''}" ${dt?'':'disabled'}>저장</button><span class="${dt?'dt':''}">${dt?'저장하지 않은 고침이 있어요 · 사유를 고른 뒤 저장을 눌러 주세요':'고친 것이 없어요'}</span></div>`:''}
   ${ed||c.absT?savedTxt(c.absT,c.absBy,S.fresh==='a'+c.key):''}</div>`;}
 let absQ=Promise.resolve();
-function absSave(k,fn,focus){absQ=absQ.then(async()=>{const c=C(k);if(!c)return;
+function gaugeOn(title){let g=$('#svg2');if(!g){document.body.insertAdjacentHTML('beforeend','<div class="svg2" id="svg2" role="status" aria-live="polite"><div class="svc"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="svgFg"/></svg><b id="svgP">0%</b></div><strong id="svgT"></strong><span id="svgS"></span></div></div>');g=$('#svg2');}
+  const fg=$('#svgFg'),L=2*Math.PI*52;fg.style.strokeDasharray=L;let v=0,tm=null;
+  const set=(p,s)=>{v=p;fg.style.strokeDashoffset=L*(1-p/100);$('#svgP').textContent=Math.round(p)+'%';if(s)$('#svgS').textContent=s;};
+  $('#svgT').textContent=title;set(0,'보내는 중');g.classList.add('show');
+  tm=setInterval(()=>{if(v<88)set(v+(88-v)*0.08,v>40?'시트에 저장하는 중':'보내는 중');},120);   // 서버 답이 오기 전까지 88%까지 천천히
+  return {done:async(ok,s)=>{clearInterval(tm);set(ok?100:v,s);g.classList.toggle('bad',!ok);await new Promise(r=>setTimeout(r,ok?650:1400));g.classList.remove('show','bad');},step:s=>{$('#svgS').textContent=s;}};}
+function absSave(k,fn,focus){absQ=absQ.then(async()=>{const c=C(k);if(!c)return;const gg=gaugeOn('열외자 저장');
   try{const r=await post({a:'tAbs',key:S.auth.key,code:S.auth.code,cls:k,abs:fn((c.abs||[]).map(a=>({sid:a.sid,why:a.why})))});
-    if(!r.ok){await uiAlert(r.msg||'저장하지 못했어요');return;}
-    S.d=r;S.fresh='a'+k;const gone=(r.absOut||[]).map(o=>o.split(' ')[0]);if(S.pick)S.pick.v=S.pick.v.filter(x=>!gone.includes(x));
+    if(!r.ok){await gg.done(false,'저장하지 못했어요');await uiAlert(r.msg||'저장하지 못했어요');return;}
+    gg.step('화면에 반영하는 중');S.d=r;S.absD=null;S.fresh='a'+k;const gone=(r.absOut||[]).map(o=>o.split(' ')[0]);if(S.pick)S.pick.v=S.pick.v.filter(x=>!gone.includes(x));
     toast('✅ 열외자 저장됨 · '+r.savedAt+((r.absOut||[]).length?' · 종목에서 뺌 '+r.absOut.length+'건':''));
+    await gg.done(true,'저장됨 · '+r.savedAt);
     if(S.tab==='cls'&&S.sel===k){vCls();if(focus){const i=document.querySelector(`[data-abw="${focus}"]`);if(i)i.focus();}}
-  }catch(e){toast('연결이 안 돼요. 다시 해 주세요.');}});return absQ;}
+  }catch(e){await gg.done(false,'연결이 안 돼요');toast('연결이 안 돼요. 다시 해 주세요.');}});return absQ;}
 async function absAdd(c,sid,pe){const nm=nmOf(c),inE=S.d.events.filter(e=>(c.players[e.key]||[]).includes(sid)),en=inE.map(e=>'«'+e.name+'»').join('·');
   if(inE.length&&!await uiConfirm(pe?`${nm[sid]||sid} 학생은 ${en}에 나가요.\n열외자로 옮기면 ${inE.length>1?'이 종목들':'이 종목'}에서 빠져요. 옮길까요?`
     :`${nm[sid]||sid} 학생은 ${en}에 나가요.\n선수 고르기가 끝나서 종목 선수는 그대로 둬요(바꿀 일은 체육 선생님께 알려 주세요). 열외자로 표시할까요?`))return;
-  absSave(c.key,L=>L.concat({sid,why:''}),sid);}
+  absEdit(c,L=>L.concat({sid,why:''}),sid);}
 function absRos(c,evs){const L=c.roster.filter(s=>!absIds(c).includes(s.sid));if(!L.length)return '';
   return `<div class="rosw"><div class="ros">${L.map(s=>{const mine=evs.filter(e=>(c.players[e.key]||[]).includes(s.sid));return `<button data-s="${s.sid}" data-tip="${esc(s.name+' · '+s.sid+(mine.length?'\n'+mine.map(e=>e.name).join('·'):''))}">${esc(s.name)}${NT(s)}<small>${s.sid}</small>${mine.length?`<span class="evt">${mine.map(e=>`<i>${esc(e.name)}</i>`).join('')}</span>`:''}</button>`;}).join('')}</div><div class="rule">선수는 지금 고를 수 없어요 · 결석할 학생은 이름을 꾹 눌러 위 열외자 상자로 끌어 오세요</div></div>`;}
 function absWire(B,c,ed,pe){
-  B.querySelectorAll('[data-abx]').forEach(b=>b.onclick=()=>absSave(c.key,L=>L.filter(a=>a.sid!==b.dataset.abx)));
-  B.querySelectorAll('[data-abq]').forEach(b=>b.onclick=()=>absSave(c.key,L=>L.map(a=>a.sid===b.dataset.abq?{sid:a.sid,why:a.why===b.dataset.v?'':b.dataset.v}:a)));
-  B.querySelectorAll('[data-abw]').forEach(i=>{i.onchange=()=>{const v=i.value.replace(/\s+/g,' ').trim().slice(0,30);absSave(c.key,L=>L.map(a=>a.sid===i.dataset.abw?{sid:a.sid,why:v}:a));};i.onkeydown=e=>{if(e.key==='Enter')i.blur();};});
+  B.querySelectorAll('[data-abx]').forEach(b=>b.onclick=()=>absEdit(c,L=>L.filter(a=>a.sid!==b.dataset.abx)));
+  B.querySelectorAll('[data-abq]').forEach(b=>b.onclick=()=>absEdit(c,L=>L.map(a=>a.sid===b.dataset.abq?{sid:a.sid,why:a.why===b.dataset.v?'':b.dataset.v}:a)));
+  /* 직접 쓰는 사유: 글자마다 초안에만 담고(화면은 그대로), 저장 단추 상태만 바꾼다 */
+  B.querySelectorAll('[data-abw]').forEach(i=>{i.oninput=()=>{const v=i.value.replace(/\s+/g,' ').trim().slice(0,30);const L=absCur(c).map(a=>({sid:a.sid,why:a.sid===i.dataset.abw?v:(a.why||'')}));S.absD={key:c.key,L};
+      i.closest('.abr').querySelectorAll('[data-abq]').forEach(q=>q.classList.toggle('on',q.dataset.v===v));const go=$('#absGo'),sp=go&&go.nextElementSibling,dt=absDirty(c);
+      if(go){go.disabled=!dt;go.classList.toggle('on',dt);sp.className=dt?'dt':'';sp.textContent=dt?'저장하지 않은 고침이 있어요 · 사유를 고른 뒤 저장을 눌러 주세요':'고친 것이 없어요';}};
+    i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const go=$('#absGo');if(go&&!go.disabled)go.click();}};});
+  const sv=$('#absGo');if(sv)sv.onclick=()=>{if(!absDirty(c))return;const L=S.absD.L.map(a=>({sid:a.sid,why:a.why}));absSave(c.key,()=>L);};
   const box=$('#abx'),dp=$('#abdrop');if(!ed||!box)return;
   const ros=B.querySelector('.ros');if(ros)ros.classList.add('dg');
   const Z=()=>+document.body.style.zoom||1;let g=null,src=null,sid='',sx=0,sy=0,lx=0,ly=0,tm=0;
@@ -550,7 +586,7 @@ function vCls(){
       ${c.bad&&c.bad.length?`<div class="bad">규칙에 어긋난 학생 ${c.bad.length}명: ${c.bad.map(x=>esc(nm[x]||x)).join(', ')}</div>`:''}
       ${evSaved(c,ev.key,S.fresh==='p'+c.key)||savedTxt(c.saved.t,c.saved.by,S.fresh==='p'+c.key)}${histBox(c,evs)}</div></div></section>${ed?'<div class="abdrop" id="abdrop">여기에 놓으면 열외자로</div>':''}`;
   const B=$('#body');
-  B.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{if(dirty&&!await uiConfirm('저장하지 않은 선수 고침이 있어요. 다른 반으로 갈까요?'))return;S.sel=b.dataset.c;S.pick=null;S.fresh='';vCls();});
+  B.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{if(dirty&&!await uiConfirm('저장하지 않은 선수 고침이 있어요. 다른 반으로 갈까요?'))return;if(absDirty(c)&&!await uiConfirm('저장하지 않은 열외자 고침이 있어요. 저장하지 않고 다른 반으로 갈까요?'))return;S.absD=null;S.sel=b.dataset.c;S.pick=null;S.fresh='';vCls();});
   B.querySelectorAll('[data-e]').forEach(b=>b.onclick=async()=>{if(dirty&&!await uiConfirm('저장하지 않은 선수 고침이 있어요. 다른 종목으로 갈까요?'))return;S.ev=b.dataset.e;S.pick=null;S.fresh='';vCls();});
   B.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{S.pick.v=P.filter(x=>x!==b.dataset.x);vCls();});
   let lpT=0,lpOn=false;
