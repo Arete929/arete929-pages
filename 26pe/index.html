@@ -1,17 +1,18 @@
-<!-- 파일명: index.html | @version 1.7.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌) | 1.7.0 디자인 점검 반영: PC(900px 이상) 큰 머리·바로가기 3칸 카드, 머리글 버전 알약, 글자 12px 이상, 키보드 초점, 움직임 줄이기 -->
+<!-- 파일명: index.html | @version 1.8.0 — 처음 화면에 «일정»(주간·줄다리기 예선·당일 순서)·«대진표»(학년별)·«반티 입는 날» | 1.7.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌) | 1.7.0 디자인 점검 반영: PC(900px 이상) 큰 머리·바로가기 3칸 카드, 머리글 버전 알약, 글자 12px 이상, 키보드 초점, 움직임 줄이기 -->
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="2026 혜원 체육의 날 — 종목 설명, 반티 갤러리, 응원 음원 추천">
+<meta name="description" content="2026 혜원 체육의 날 — 일정, 대진표, 반티 입는 날, 종목 설명, 반티 갤러리, 응원 음원 추천">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="img/logo64.png">
 <title>2026 혜원 체육의 날</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 학생 배부용 링크 모음 (GitHub Pages, 코드 없이 누구나)
-  @version 1.7.1
+  @version 1.8.0
+  [1.8.0] 처음 화면에 «체육의 날 주간 일정»(12/22 줄다리기 예선 → 12/24 당일 순서), «대진표»(학년 고르기 · 이어달리기 조 · 판 뒤집기 · 줄다리기 — 예선 경기 표시), «반티 입는 날» 규정.
   [1.7.1] 하단 메뉴(홈·선수·종목 설명·대진표·반티·음원 추천) 다시 엶(12/10).
   [1.6.2] «응원 음원 추천» 단추 → 노래 추천하기 화면부터 바로 열림(app.html?tab=song&add=1).
   [1.6.1] 반티 갤러리 사진이 잘리지 않게(contain).
@@ -84,6 +85,85 @@ button{font-family:inherit}
 @media (min-width:600px){.app{max-width:760px}.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.links{max-width:520px;margin-left:auto;margin-right:auto}}
 @media (min-width:900px){.app{max-width:1100px}.gal{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
+/* ── 1.8.0 일정·대진표·반티 입는 날 ── */
+.home{display:flex;flex-direction:column;gap:12px;margin:4px 0 14px}
+.sec{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 16px 14px;box-shadow:0 2px 10px rgba(20,40,30,.06)}
+.sec h2{margin:0 0 10px;font-size:17px;display:flex;align-items:baseline;gap:8px}.sec h2 small{font-size:12.5px;color:var(--muted);font-weight:700}
+.wk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.wk li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.wk .d{border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:center;padding:6px 0;line-height:1.15}
+.wk .d b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.wk .d span{font-size:12px;color:var(--muted);font-weight:700}
+.wk li.main .d{background:var(--blue);border-color:var(--blue);color:#fff}.wk li.main .d span{color:#dbe5ff}
+.wk .w b{display:block;font-size:15.5px}.wk .w span{display:block;font-size:13.5px;color:var(--muted)}
+.wk .w .tg{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;color:var(--blue-d);background:var(--blue-t);border-radius:99px;padding:1px 9px}
+.prg{margin:8px 0 0;border-top:1px dashed var(--line2);padding-top:8px}
+.prg summary{cursor:pointer;font-weight:800;font-size:13.5px;color:var(--blue-d);list-style:none;padding:4px 0}.prg summary::-webkit-details-marker{display:none}
+.prg summary::after{content:' 펼치기 ›'}.prg[open] summary::after{content:' 접기'}
+.prg ol{list-style:none;margin:6px 0 0;padding:0}
+.prg li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid #eef1ee;font-size:14px}
+.prg li:last-child{border-bottom:0}.prg li em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
+.rule{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rule li{border-left:4px solid var(--line2);padding:2px 0 2px 12px}
+.rule li.day{border-color:var(--blue)}
+.rule b{display:block;font-size:15px}.rule span{display:block;font-size:13.5px;color:var(--muted)}
+.rule .ok{color:var(--ok);font-weight:800}
+/* 대진표 — index.html 대진표 화면과 같은 구성(스타일 그대로 옮김) */
+@font-face{font-family:Jalnan;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff) format('woff');font-display:swap}
+.app.wide{max-width:1000px;background:#fff}
+.bkw{background:#fff;padding-bottom:6px;--tl:#13959a;--rd:#e04a4a;--ln:#e1e5e2}
+.bgt{position:static;display:flex;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--ln)}
+.bgt button{flex:1;height:44px;border-radius:99px;border:2px solid var(--ln);background:#fff;font-family:Jalnan,Pretendard,sans-serif;font-size:17px;color:#6b726e;cursor:pointer}
+.bgt button.on{background:#121614;border-color:#121614;color:#fff}
+.bgt button i{font-style:normal;font-family:Pretendard,sans-serif;font-size:11px;font-weight:800;margin-left:4px;color:#f5c542}
+.bgt button:not(.on) i{color:var(--tl)}
+.bhd{display:flex;gap:16px;align-items:center;padding:20px 2px 16px;margin:0 16px;border-bottom:3px solid #121614}
+.bhd .badge{flex:none;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#fff6dc 58%,#ffe3a8 60%,#ffe3a8 66%,#e8463e 68%);display:grid;place-items:center;font-family:Jalnan,Pretendard,sans-serif;font-size:19px;color:#c3262e}
+.bhd .s{font-size:12px;font-weight:800;color:#4a504c}.bhd .t1{font-family:Jalnan,Pretendard,sans-serif;color:var(--tl);font-size:17px;margin-top:2px}
+.bhd h1{font-family:Jalnan,Pretendard,sans-serif;font-size:34px;line-height:1.05;margin:2px 0 6px;font-weight:400}
+.bhd .m{font-size:12px;color:#4a504c;line-height:1.45}.bhd .m b{color:#121614}
+.bmine{margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:#f4f8f8;border:1.5px solid #cfe6e7}
+.bmine b{font-size:14px}.bmine ul{margin:6px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.75;color:#2f3532}.bmine li span{font-weight:800;color:var(--tl);display:inline-block;width:76px}
+.bkw .cards{padding:14px 16px 4px;display:grid;gap:14px}
+.bkw .bev{position:relative;border:1.5px solid var(--ln);border-radius:18px;padding:16px}
+.bkw .eh{display:flex;gap:12px;align-items:center;margin-bottom:12px;padding-right:70px}
+.bkw .eh img{width:72px;height:56px;object-fit:contain;flex:none}
+.bkw .bev h2{margin:0;font-family:Jalnan,Pretendard,sans-serif;font-size:22px;font-weight:400}
+.bkw .mt{font-size:12.5px;color:#4a504c;margin-top:3px}.bkw .mt b{color:#121614}
+.bkw .tag{position:absolute;top:14px;right:14px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:#e9f5f5;color:var(--tl)}
+.bkw .tag.sim{background:#fff1dc;color:#c27400}
+.g4{display:grid;grid-template-columns:1fr;gap:6px}
+.bbx{border:1.5px solid var(--ln);border-radius:12px;padding:7px 10px;display:flex;align-items:center;gap:10px}
+.bbx .n{width:92px;flex:none;font-size:11.5px;font-weight:800;color:#3b413e;line-height:1.3}
+.bbx.fin{border-color:var(--rd);background:#fff6f5}.bbx.fin .n{color:var(--rd)}
+.bbx .vs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.bbx .vs em{font-style:normal;font-family:Jalnan,Pretendard,sans-serif;color:var(--rd);font-size:12px}
+.bc{display:inline-grid;place-items:center;min-width:54px;height:32px;padding:0 10px;border-radius:99px;color:#fff;font-family:Jalnan,Pretendard,sans-serif;font-size:16px;letter-spacing:.5px;background:#8a918d}
+.bc.k1{background:#e0393e}.bc.k2{background:#e8a800}.bc.k3{background:#2c6be0}.bc.k4{background:#23974f}.bc.k5{background:#8646d4}
+.bc.me{box-shadow:0 0 0 2.5px #fff,0 0 0 5px #121614}
+.bw{display:inline-grid;place-items:center;height:32px;padding:0 10px;border-radius:99px;border:1.5px dashed #c6ccc8;color:#4a504c;font-size:12.5px;font-weight:700;background:#fff}
+.heat{display:grid;gap:6px}.heat .bbx.fin{display:block}.heat .bbx.fin .n{width:auto;margin-bottom:6px}
+.arw{height:14px;position:relative}.arw:after{content:'';position:absolute;left:50%;top:1px;width:8px;height:8px;border-right:2px solid #9aa19d;border-bottom:2px solid #9aa19d;transform:translateX(-50%) rotate(45deg)}
+.bkw .all{display:flex;gap:6px;flex-wrap:wrap}.bnt{font-size:12px;color:#4a504c;margin-top:8px}
+.bft{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 16px 0;padding:12px 0 4px;border-top:1px solid var(--ln);font-size:11.5px;color:#6b726e}.bft b{color:#3b413e}
+@media (min-width:760px){
+ .bkw .cards{grid-template-columns:1fr 1fr;padding:18px 28px}.bkw .bev.wide{grid-column:1/-1}
+ .bkw .bev.wide .g4{grid-template-columns:repeat(4,1fr);gap:8px}.bkw .bev.wide .bbx{display:block;padding:8px 10px}.bkw .bev.wide .bbx .n{width:auto;margin-bottom:6px}
+ .heat{grid-template-columns:1fr 1fr 24px 1.4fr;align-items:stretch;gap:8px}.heat .bbx{display:block}.heat .bbx .n{width:auto;margin-bottom:6px}
+ .arw{height:auto}.arw:after{top:50%;transform:translate(-50%,-50%) rotate(-45deg)}
+ .bhd{margin:0 28px;padding:24px 4px 18px}.bhd h1{font-size:44px}.bhd .badge{width:96px;height:96px;font-size:24px}
+ .bgt{padding:12px 28px}.bgt button{flex:none;width:150px}.bmine,.bft{margin-left:28px;margin-right:28px}
+}
+#bk .bkw{background:none;padding:0;--ln:#e1e5e2}#bk .bkw .cards{padding:12px 0 2px}#bk .bgt{padding:0 0 4px;border-bottom:0;background:none}#bk .bft{margin:10px 0 0}
+.bmore{display:block;margin-top:12px;text-align:center;font-weight:800;font-size:14px;color:var(--blue-d);text-decoration:none;padding:10px;border-radius:12px;background:var(--blue-t)}
+@media (max-width:759px){#bk .bkw .bev{padding:14px 12px}#bk .bkw .bev h2{font-size:19px}#bk .bkw .eh img{width:58px;height:46px}}
+.bbx .pre{display:inline-block;margin-top:3px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#16884f;border-radius:99px;padding:1px 8px}
+.bc.k1{background:#e5484d}.bc.k2{background:#f5862b}.bc.k3{background:#f6c90e;color:#1d2a4d}.bc.k4{background:#2f7cf6}.bc.k5{background:#8b5cf6}
+@media (min-width:760px){#bk .bkw .cards{padding:14px 0 2px}#bk .bgt{padding:0 0 4px}#bk .bft{margin-left:0;margin-right:0}}
+@media (min-width:900px){
+  .home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}
+  .home .sec.wide{grid-column:1/-1}.sec{padding:22px}
+  .sec h2{font-size:20px}
+}
+
 /* ── 디자인 점검 반영(2026-12-10) ── */
 :focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -114,7 +194,7 @@ button{font-family:inherit}
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.7.1',PAGE_DEPLOYED='2026-12-10 23:08';
+const PAGE_VERSION='1.8.0',PAGE_DEPLOYED='2026-12-17 20:57';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -138,8 +218,58 @@ function vHome(){
     <button class="lk" data-go="banti"><span class="ic"><svg viewBox="0 0 24 24">${IC.banti}</svg></span><span><b>반티 갤러리</b><span>${bantiSub()}</span></span><span class="go">›</span></button>
     <a class="lk" href="app.html?tab=song&add=1"><span class="ic"><svg viewBox="0 0 24 24">${IC.song}</svg></span><span><b>응원 음원 추천</b><span>체육의 날에 틀고 싶은 노래 추천 · 하트 누르기</span></span><span class="go">›</span></a>
   </div>${foot()}`;
+  $('#app').querySelector('.links').insertAdjacentHTML('beforebegin',homeInfo());bindBg();
   $('#app').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go;});
 }
+/* ───── 1.8.0 처음 화면 «일정 · 반티 입는 날 · 대진표» ───── */
+const WD='일월화수목금토';
+const dOf=s=>{const x=new Date(String(s).slice(0,10)+'T00:00:00');return isNaN(x)?null:x;};
+const addD=(s,n)=>{const x=dOf(s);x.setDate(x.getDate()+n);return x;};
+const dBox=x=>`<div class="d"><b>${x.getMonth()+1}.${x.getDate()}</b><span>${WD[x.getDay()]}요일</span></div>`;
+const mdw=x=>`${x.getMonth()+1}월 ${x.getDate()}일(${WD[x.getDay()]})`;
+/* 반티 입는 날 — 체육부 규정(바뀌면 여기만 고친다) */
+const BANTI_RULE=[
+  {when:'주간',t:'체육의 날 주간 · {w0} ~ {w1}',s:'반티를 입고 등교할 수 있어요. 교복 대신 반티 + 체육복 바지로 와도 돼요. 추우니 겉옷은 꼭 챙겨요.'},
+  {when:'예선',t:'줄다리기 예선 날 · {pre}',s:'반티를 입고 체육관으로 와요. 반 친구들이 모두 같은 옷을 입으면 응원도 하나가 돼요.'},
+  {when:'당일',day:1,t:'체육의 날 당일 · {ev}',s:'반 전체가 학급 반티를 입고 등교해요(아래는 체육복 바지). 체육관 안에서는 깨끗한 실내용 운동화를 신어요.'},
+  {when:'지켜요',t:'꼭 지켜 주세요',s:'반티는 학급에서 정한 것만 · 지나치게 짧거나 몸에 붙는 옷은 안 돼요 · 장신구·모자는 경기 때 빼요.'}
+];
+function homeInfo(){
+  if(!B||!B.cfg.eventDate)return '';
+  const ev=dOf(B.cfg.eventDate),pre=B.pre&&B.pre.day?dOf(B.pre.day):addD(B.cfg.eventDate,-2),pt=(B.pre&&B.pre.time)||'1교시 스포츠클럽 시간';
+  const w0=new Date(ev);w0.setDate(ev.getDate()-((ev.getDay()+6)%7));   // 그 주 월요일
+  const prog=(B.program||[]).filter(r=>r.name&&!/^\s*$/.test(r.name));
+  const sch=`<section class="sec"><h2>체육의 날 주간 일정<small>${esc(B.cfg.place||'체육관')}</small></h2><ul class="wk">
+    <li>${dBox(pre)}<div class="w"><b>줄다리기 예선</b><span>${esc(pt)} · 학년별 1회전(1경기·2경기)</span><span class="tg">예선을 하는 학년은 모두 체육관으로</span></div></li>
+    <li class="main">${dBox(ev)}<div class="w"><b>혜원 체육의 날</b><span>${esc(B.cfg.startTime||'08:50')} 개회식 · 종목마다 2학년 → 1학년 → 3학년 순</span><span class="tg">${dday()||'당일'}</span></div></li></ul>
+    ${prog.length?`<details class="prg"${matchMedia('(min-width:900px)').matches?' open':''}><summary>당일 순서</summary><ol>${prog.map(r=>`<li><em>${esc(String(r.time).replace('-','~'))}</em><span>${esc(r.name)}</span></li>`).join('')}</ol></details>`:''}</section>`;
+  const fill=s=>s.replace('{w0}',mdw(w0)).replace('{w1}',mdw(addD(B.cfg.eventDate,-1))).replace('{pre}',mdw(pre)).replace('{ev}',mdw(ev));
+  const ban=`<section class="sec"><h2>반티 입는 날</h2><ul class="rule">${BANTI_RULE.map(r=>`<li class="${r.day?'day':''}"><b>${esc(fill(r.t))}</b><span>${esc(r.s)}</span></li>`).join('')}</ul></section>`;
+  return `<div class="home">${sch}${ban}<section class="sec wide" id="bk">${bkHtml()}</section></div>`;
+}
+function bkHtml(){   /* 구성은 index.html «대진표» 화면 그대로 — 줄다리기 1회전엔 «예선» 날짜 */
+  const g=String(G),ev=k=>(B.evAll||[]).find(e=>e.key===k)||{},pt=n=>{const r=(B.program||[]).find(x=>String(x.name).replace(/\s/g,'')===n.replace(/\s/g,''));return r?String(r.time).slice(0,5):'';};
+  const c=n=>n?`<span class="bc k${esc(n)}">${g}-${esc(n)}</span>`:'<span class="bw">?</span>',w=t=>`<span class="bw">${t}</span>`,V='<em>vs</em>';
+  const bx=(n,body,f)=>`<div class="bbx${f?' fin':''}"><div class="n">${n}</div><div class="vs">${body}</div></div>`;
+  const qt=k=>{const q=+ev(k).quota;return q?`반마다 <b>${q}명</b>`:'학급 전체';};
+  const head=(k,name,mt,tag,sim)=>`<div class="eh"><img src="ev/${k}.webp" alt="" loading="lazy"><div><h2>${name}</h2><div class="mt">${mt}</div></div></div><span class="tag${sim?' sim':''}">${tag}</span>`;
+  const ord=k=>{const b=B.bracket&&B.bracket[k];return b&&b.grades&&b.grades[g]?(b.grades[g].order||[]).map(String):[];};
+  const pre=B.pre&&B.pre.day?dOf(B.pre.day):null,pd=pre?mdw(pre):'',P=pre?`<br><i class="pre">예선 ${pre.getMonth()+1}/${pre.getDate()}(${WD[pre.getDay()]})</i>`:'';
+  const yet='<div class="bnt">아직 추첨 전이에요</div>';
+  const tour=(o,pr)=>o.some(Boolean)?`<div class="g4">${bx('1회전 · 1경기'+(pr?P:''),c(o[0])+V+c(o[1]))}${bx('1회전 · 2경기'+(pr?P:''),c(o[2])+V+c(o[3]))}${bx(`2회전 · 3경기<br>${o[4]?g+'-'+esc(o[4])+' 부전승 진출':'부전승 진출'}`,w('1경기 승')+V+c(o[4]))}${bx('4경기 결승',w('2경기 승')+V+w('3경기 승'),1)}</div>`:yet;
+  const r=ord('relay'),f=ord('flip'),t=ord('tug'),n5=Array.from({length:Math.min(5,Math.max(1,+((B.cfg.classN||{})[g])||5))},(_,i)=>i+1),five=n5.map(n=>c(String(n))).join('');
+  const T=(n,d)=>pt(n)||d;
+  const relay=`<div class="bev wide">${head('relay','이어달리기',`예선 <b>${T('이어달리기 예선','09:10')}</b> · 결승 <b>${T('이어달리기 결승','11:45')}</b> · ${qt('relay')}`,'조 추첨')}
+    ${r.some(Boolean)?`<div class="heat">${bx('예선 1조 · 3반',c(r[0])+c(r[1])+c(r[2]))}${bx('예선 2조 · 2반',c(r[3])+c(r[4]))}<div class="arw"></div>${bx('결승 · 3반',w('1조 1위')+w('2조 1위')+w('2위 중 기록 좋은 1반'),1)}</div>`:yet}</div>`;
+  const flip=`<div class="bev wide">${head('flip','판 뒤집기',`<b>${T('판 뒤집기','09:40')}</b> · ${qt('flip')}`,'토너먼트')}${tour(f)}</div>`;
+  const all=(k,name,n,d)=>`<div class="bev">${head(k,name,`<b>${T(n,d)}</b> · ${qt(k)}`,'동시 진행',1)}<div class="all">${five}</div><div class="bnt">다섯 반이 한꺼번에 · 추첨 없음</div></div>`;
+  const tug=`<div class="bev wide">${head('tug','줄다리기',`${pd?'예선 <b>'+pd+'</b> · ':''}당일 <b>${T('줄다리기','11:15')}</b> · ${qt('tug')}`,'토너먼트')}${tour(t,1)}</div>`;
+  return `<h2>대진표<small>종목마다 2학년 → 1학년 → 3학년 순</small></h2><div class="bkw"><div class="bgt">${['1','2','3'].map(x=>`<button data-bg="${x}" class="${x===g?'on':''}">${x}학년</button>`).join('')}</div>
+   <div class="cards">${relay}${flip}${all('rope','단체줄넘기','단체줄넘기','10:15')}${all('leg','2인3각 달리기','2인3각 달리기','10:35')}${tug}</div>
+   <div class="bft"><span><b>혜원여자중학교 체육과</b> · 대진 추첨 2026. 12. 2.(수)</span><span>시각은 종목 시작 시각</span></div></div>
+   <a class="bmore" href="app.html?tab=bracket">큰 대진표로 보기 ›</a>`;
+}
+function bindBg(){document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{G=b.dataset.bg;try{localStorage.setItem('sdg_g',G)}catch(e){}const k=$('#bk');if(k){k.innerHTML=bkHtml();bindBg();}});}
 /* 학년별 공개 — 그 학년 반티 올리기 시작 시각부터 보인다(관리자 «학생 사이트에 공개»를 켜면 모든 학년) */
 const nowK=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,16);
 function gOpen(g){if(B.cfg.bantiShow)return true;const w=(B.cfg.bantiG||{})[g]||{};return !!w.from&&nowK()>=w.from;}
