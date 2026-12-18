@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 파일명: guide.html | @version 1.1.0 — 전체화면 단추, 이름 옆 교장·교감·담임 학급 꼬리표 | 1.0.0 — 교사용 안내: 일정 · 업무분장 · 한마음 줄다리기 팀 · 종목 설명 + 이름을 고르면 내 할 일 -->
+<!-- 파일명: guide.html | @version 1.2.0 — 열쇠 없이 주소만으로 열림 | 1.1.0 — 전체화면 단추, 이름 옆 교장·교감·담임 학급 꼬리표 | 1.0.0 — 교사용 안내: 일정 · 업무분장 · 한마음 줄다리기 팀 · 종목 설명 + 이름을 고르면 내 할 일 -->
 <!-- 교사 이름은 이 파일에 없다. 링크 끝의 열쇠(#…)를 서버에 보내 받아 온다(API guide). 예산은 넣지 않는다.
      만드는 법: _tools/체육의날/build_guide.py 가 rules.html 의 종목 설명을 넣어 만든다. guide.html 을 바로 고치지 말 것 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -51,7 +51,7 @@ table{width:100%;border-collapse:collapse}.dt th{font-size:13.5px;color:var(--mu
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const VER='1.1.0',AT='2026-12-18 10:08';
+const VER='1.2.0',AT='2026-12-18 14:02';
 const RULES=[
  {k:'relay',n:'이어달리기',who:'반마다 5명',fmt:'예선 2개조 → 결승 3개 반',g:'a',pts:[300,200,100,100,100],plan:[
   '학년별 2개조(A조 2학급, B조 3학급)로 편성하여 예선을 치르며 단판 승제로 진행한다.',
@@ -181,9 +181,8 @@ document.addEventListener('fullscreenchange',fsL);
 const key=decodeURIComponent((location.hash||'').slice(1))||ls.get('sdg_k')||'';
 const fail=m=>{$('#app').innerHTML=`<div class="box load"><h2>교사 안내를 열지 못했어요</h2><p>${esc(m)}</p></div>`;};
 (async()=>{
-  if(!key)return fail('체육부에서 보낸 링크를 그대로 눌러 주세요.');
   try{const r=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'guide',k:key})})).json();
-    if(!r.ok)return fail(r.msg||'링크를 다시 확인해 주세요.');ls.set('sdg_k',key);S.d=r;draw();}
+    if(!r.ok)return fail(r.msg||'잠시 뒤 다시 열어 주세요.');S.d=r;draw();}
   catch(e){fail('인터넷 연결을 확인하고 새로 고쳐 주세요.');}
 })();
 }
