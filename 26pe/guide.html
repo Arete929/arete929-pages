@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 파일명: guide.html | @version 1.3.0 — 폰에서 화면 아래 버튼 바(일정·업무분장·한마음·종목 설명), 폰 머리글 두 줄·이름 목록 안 잘리게·글자 크기 폭에 맞춤, «미리 알아 두기»를 일정표 위로, 교사 명단 접기·펼치기(폰은 처음에 접힘, 찾기 글자를 넣으면 맞는 이름만 보임), 폰 머리글 두 줄 격자·명단 제목 짧게, 가로로 눕힌 폰도 명단 처음에 접힘, 명단 안쪽 스크롤 없앰(모든 이름이 다 보임) | 1.2.0 — 열쇠 없이 주소만으로 열림 | 1.1.0 — 전체화면 단추, 이름 옆 교장·교감·담임 학급 꼬리표 | 1.0.0 — 교사용 안내: 일정 · 업무분장 · 한마음 줄다리기 팀 · 종목 설명 + 이름을 고르면 내 할 일 -->
+<!-- 파일명: guide.html | @version 1.4.0 — 한마음 줄다리기 팀 칸에 학생회 역할 표시(계획서대로 청 10명·백 9명, 부서별 부장·차장) | 1.3.0 — 폰에서 화면 아래 버튼 바(일정·업무분장·한마음·종목 설명), 폰 머리글 두 줄·이름 목록 안 잘리게·글자 크기 폭에 맞춤, «미리 알아 두기»를 일정표 위로, 교사 명단 접기·펼치기(폰은 처음에 접힘, 찾기 글자를 넣으면 맞는 이름만 보임), 폰 머리글 두 줄 격자·명단 제목 짧게, 가로로 눕힌 폰도 명단 처음에 접힘, 명단 안쪽 스크롤 없앰(모든 이름이 다 보임) | 1.2.0 — 열쇠 없이 주소만으로 열림 | 1.1.0 — 전체화면 단추, 이름 옆 교장·교감·담임 학급 꼬리표 | 1.0.0 — 교사용 안내: 일정 · 업무분장 · 한마음 줄다리기 팀 · 종목 설명 + 이름을 고르면 내 할 일 -->
 <!-- 교사 이름은 이 파일에 없다. 링크 끝의 열쇠(#…)를 서버에 보내 받아 온다(API guide). 예산은 넣지 않는다.
      만드는 법: _tools/체육의날/build_guide.py 가 rules.html 의 종목 설명을 넣어 만든다. guide.html 을 바로 고치지 말 것 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -28,7 +28,7 @@ table{width:100%;border-collapse:collapse}.dt th{font-size:13.5px;color:var(--mu
 .p{display:inline-block;white-space:nowrap}.p+.p{margin-left:9px}.p.hit{background:var(--sun);border-radius:6px;padding:0 6px}.p i{font-style:normal;font-size:12px;font-weight:800;color:var(--blue);margin-left:3px}
 .dc{display:none}.dc>div{border-top:1px solid var(--line);padding:12px 0}.dc>div:first-child{border:0;padding-top:2px}.dc h3{font-size:16.5px;display:flex;gap:8px;align-items:baseline}.dc h3 span{font-size:13.5px;color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums}.dc dl{display:grid;grid-template-columns:82px 1fr;gap:4px 8px;margin:6px 0 0}.dc dt{font-size:14px;color:var(--mut);font-weight:700}.dc dd{margin:0;font-weight:700}
 .sup{display:flex;flex-wrap:wrap;gap:8px 26px}.sup div{font-weight:700}.sup span{color:var(--mut);margin-right:8px}
-.tm{display:grid;grid-template-columns:1fr 1fr;gap:14px}.team{border-radius:14px;padding:16px;background:#1d4ed8;color:#fff}.team.w{background:#fff;color:var(--navy);border:2px solid var(--navy)}.team h3{font:400 27px/1.2 Jua;display:flex;align-items:baseline;gap:10px}.team h3 small{font:700 14.5px Pretendard}.team h4{margin:12px 0 5px;font-size:13.5px;opacity:.9}.ns{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.ns span{text-align:center;font-weight:800;border-radius:9px;padding:7px 0;background:rgba(255,255,255,.16)}.w .ns span{background:#eef2fb}.ns .hit,.w .ns .hit{background:var(--sun);color:#0d1d47}
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:14px}.team{border-radius:14px;padding:16px;background:#1d4ed8;color:#fff}.team.w{background:#fff;color:var(--navy);border:2px solid var(--navy)}.team h3{font:400 27px/1.2 Jua;display:flex;align-items:baseline;gap:10px}.team h3 small{font:700 14.5px Pretendard}.team h4{margin:12px 0 5px;font-size:13.5px;opacity:.9}.ns{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.ns span{text-align:center;font-weight:800;border-radius:9px;padding:7px 0;background:rgba(255,255,255,.16)}.w .ns span{background:#eef2fb}.ns .hit,.w .ns .hit{background:var(--sun);color:#0d1d47}.ns.st{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.ns.st span{background:transparent;border:1.5px dashed rgba(255,255,255,.55);font-weight:800;padding:7px 4px;word-break:keep-all}.ns.st i{display:block;font:600 12.5px/1.3 Pretendard;font-style:normal;opacity:.85;margin-top:2px}.w .ns.st span{background:transparent;border-color:#9fb2d9;color:#1d4ed8}
 .ev{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}.ev button{border:2px solid var(--line);border-radius:13px;background:#fff;padding:6px 2px 8px;font-weight:800;font-size:15px;white-space:nowrap;letter-spacing:-.03em}.ev img{display:block;width:100%;height:78px;object-fit:contain;margin-bottom:3px}.ev .on{border-color:var(--ink);background:var(--ink);color:#fff}
 .eh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:12px}.eh h2{font:400 31px/1.2 Jua;color:var(--navy)}.eh p{font-weight:700;color:var(--mut)}
 .e2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}.e2 h3{font-size:15.5px;margin:0 0 7px}.e2 section+section{margin-top:18px}.how{margin:0;padding-left:20px}.how li{margin:0 0 7px}.how li::marker{font-weight:800;color:var(--navy)}
@@ -39,7 +39,7 @@ table{width:100%;border-collapse:collapse}.dt th{font-size:13.5px;color:var(--mu
 @media(max-width:999px){.grid{grid-template-columns:minmax(0,1fr);gap:14px}.side{position:static}.nms{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));max-height:none}.me ol{columns:2;column-gap:26px}.me li{break-inside:avoid}}
 @media(max-width:759px){.dt{display:none}.dc{display:block}.e2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:599px){.app{padding:12px 13px calc(16px + env(safe-area-inset-bottom))}.hd{gap:9px}.hd img{width:42px;height:42px}.hd h1{font-size:18px}.hd p{font-size:13.5px}.zm button{min-width:32px;padding:0 2px;font-size:12.5px}.box{padding:14px 13px}.me{padding:15px}.me ol{columns:1}.tabs{gap:5px}.tabs button{height:44px;font-size:14.5px;letter-spacing:-.03em}
-.tl li{grid-template-columns:50px minmax(0,1fr);padding:10px 7px;gap:4px 10px}.tl em i{display:none}.tm{gap:8px}.team{padding:13px 10px}.team h3{font-size:23px;gap:6px}.team h3 small{font-size:13px}.ns{grid-template-columns:repeat(2,1fr);gap:5px}.ev{gap:5px}.ev button{font-size:12.5px;padding:4px 0 6px}.ev img{height:48px}.nms{grid-template-columns:repeat(4,1fr)}}
+.tl li{grid-template-columns:50px minmax(0,1fr);padding:10px 7px;gap:4px 10px}.tl em i{display:none}.tm{gap:8px}.team{padding:13px 10px}.team h3{font-size:23px;gap:6px}.team h3 small{font-size:13px}.ns{grid-template-columns:repeat(2,1fr);gap:5px}.ns.st{grid-template-columns:1fr}.ns.st span{padding:5px 2px;font-size:14.5px}.ns.st i{font-size:11.5px;margin-top:0}.ev{gap:5px}.ev button{font-size:12.5px;padding:4px 0 6px}.ev img{height:48px}.nms{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:359px){.nms{grid-template-columns:repeat(3,1fr)}.ver{display:none}}
 .tabs svg{display:none}
 @media(max-width:599px){.app{padding-bottom:calc(84px + env(safe-area-inset-bottom))}.tabs{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:20;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(20,41,94,.08)}.tabs button{flex:1;height:58px;border:0;border-radius:12px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;letter-spacing:-.02em;color:var(--mut)}.tabs svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tabs .on{background:#e7eefc;color:var(--blue);border:0}.tabs .on svg{stroke-width:2.2}}
@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse}.dt th{font-size:13.5px;color:var(--mu
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const VER='1.3.0',AT='2026-12-18 14:47';
+const VER='1.4.0',AT='2026-12-18 18:06';
 const RULES=[
  {k:'relay',n:'이어달리기',who:'반마다 5명',fmt:'예선 2개조 → 결승 3개 반',g:'a',pts:[300,200,100,100,100],plan:[
   '학년별 2개조(A조 2학급, B조 3학급)로 편성하여 예선을 치르며 단판 승제로 진행한다.',
@@ -145,12 +145,13 @@ function vDuty(){
    <div class="dc">${E.map(e=>`<div><h3>${esc(nice(e.name))}<span>${esc(e.time)}</span></h3><dl>${ROLES.filter(r=>asg(e.name,r).length).map(r=>`<dt>${r}</dt><dd>${nm(asg(e.name,r),r==='심판·기록'?e.name:'')}</dd>`).join('')}</dl></div>`).join('')}</div></div>
    <div class="box"><h2>하루 종일 맡는 일</h2><div class="sup">${S.d.duty.gen.map(g=>`<div><span>${esc(g.name)}</span>${nm(g.who)}</div>`).join('')}</div></div>`;
 }
+const SC={청:{n:10,r:[['회장단','회장·부회장'],['총무부','부장·차장'],['바른생활부','부장·차장'],['미화부','부장·차장'],['학예부','부장·차장']]},백:{n:9,r:[['회장단','부회장'],['서기부','부장·차장'],['창의인성부','부장·차장'],['체육부','부장·차장'],['과학정보부','부장·차장']]}};
 function vTeam(){
   const e='한마음 줄다리기',p=items().find(x=>x.name===e);
   const T=(t,c)=>{const L=S.d.staff.filter(x=>x.team===t),m=L.filter(x=>x.sex==='남'),w=L.filter(x=>x.sex!=='남'),H=(h,a)=>a.length?`<h4>${h}</h4><div class="ns">${a.map(x=>`<span class="${x.name===S.me?'hit':''}">${esc(x.name)}${tg(x.name)}</span>`).join('')}</div>`:'';
-    return `<div class="team ${c}"><h3>${t}팀<small>${L.length}명</small></h3>${H('남',m)}${H('여',w)}</div>`;};
+    return `<div class="team ${c}"><h3>${t}팀<small>${L.length+SC[t].n}명</small></h3>${H('남',m)}${H('여',w)}<h4>학생회 ${SC[t].n}명</h4><div class="ns st">${SC[t].r.map(([a,b])=>`<span>${a}<i>${b}</i></span>`).join('')}</div></div>`;};
   return `<div class="box"><div class="eh"><h2>한마음 줄다리기</h2><p>${p?esc(p.time)+' · ':''}번외 경기 · 점수에 들어가지 않아요</p></div><div class="tm">${T('청','b')}${T('백','w')}</div></div>
-   <div class="box"><h2>경기 안내</h2><ul class="kn"><li>교사와 학생회 학생이 청팀·백팀으로 나뉘어 겨뤄요.</li><li>학생은 학생회 회장단과 부장·차장이 나와요.</li></ul><div class="sup" style="margin-top:12px">${ROLES.filter(r=>asg(e,r).length).map(r=>`<div><span>${r}</span>${nm(asg(e,r))}</div>`).join('')}</div></div>`;
+   <div class="box"><h2>경기 안내</h2><ul class="kn"><li>교사와 학생회 학생이 청팀·백팀으로 나뉘어 겨뤄요.</li><li>학생은 학생회 회장단과 각 부 부장·차장 19명이 청팀 10명·백팀 9명으로 나뉘어 나와요.</li></ul><div class="sup" style="margin-top:12px">${ROLES.filter(r=>asg(e,r).length).map(r=>`<div><span>${r}</span>${nm(asg(e,r))}</div>`).join('')}</div></div>`;
 }
 function vEv(){
   const e=RULES.find(x=>x.k===S.ev)||RULES[0],a=S.d.evAll.find(x=>x.key===e.k)||{},p=a.pts||e.pts,ev=EVP[e.k],it=items().find(x=>x.name===ev);
