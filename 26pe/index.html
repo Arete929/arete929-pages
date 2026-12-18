@@ -1,4 +1,4 @@
-<!-- 파일명: index.html | @version 1.8.0 — 처음 화면에 «일정»(주간·줄다리기 예선·당일 순서)·«대진표»(학년별)·«반티 입는 날» | 1.7.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌) | 1.7.0 디자인 점검 반영: PC(900px 이상) 큰 머리·바로가기 3칸 카드, 머리글 버전 알약, 글자 12px 이상, 키보드 초점, 움직임 줄이기 -->
+<!-- 파일명: index.html | @version 1.9.0 — 처음 화면에 «당일 일정표»(시간·순서·참가 인원, 당일엔 지금 하는 순서 표시)·«휴대폰 사용» 규칙 | 1.8.0 — 처음 화면에 «일정»(주간·줄다리기 예선·당일 순서)·«대진표»(학년별)·«반티 입는 날» | 1.7.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌) | 1.7.0 디자인 점검 반영: PC(900px 이상) 큰 머리·바로가기 3칸 카드, 머리글 버전 알약, 글자 12px 이상, 키보드 초점, 움직임 줄이기 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -12,6 +12,7 @@
 <!--
   혜원 체육의 날 — 학생 배부용 링크 모음 (GitHub Pages, 코드 없이 누구나)
   @version 1.8.0
+  [1.9.0] 처음 화면에 «당일 일정표» — 접혀 있던 «당일 순서»를 펼친 표로(시간 · 순서 · 누가 나가나). 경기는 파란 줄, 점심·귀가는 흐리게, 체육의 날 당일엔 지금 하는 순서에 «지금». «휴대폰 사용» 규칙(아침 교실에서 반납 → 조회 → 방송 듣고 체육관, 학급 사진 대표 3명 내외만 사용).
   [1.8.0] 처음 화면에 «체육의 날 주간 일정»(12/22 줄다리기 예선 → 12/24 당일 순서), «대진표»(학년 고르기 · 이어달리기 조 · 판 뒤집기 · 줄다리기 — 예선 경기 표시), «반티 입는 날» 규정.
   [1.7.1] 하단 메뉴(홈·선수·종목 설명·대진표·반티·음원 추천) 다시 엶(12/10).
   [1.6.2] «응원 음원 추천» 단추 → 노래 추천하기 화면부터 바로 열림(app.html?tab=song&add=1).
@@ -107,6 +108,20 @@ button{font-family:inherit}
 .rule li.day{border-color:var(--blue)}
 .rule b{display:block;font-size:15px}.rule span{display:block;font-size:13.5px;color:var(--muted)}
 .rule .ok{color:var(--ok);font-weight:800}
+/* 1.9.0 당일 일정표 */
+.tt{list-style:none;margin:0;padding:0}
+.tt li{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:9px 10px 9px 12px;border-bottom:1px solid #eef1ee;border-left:4px solid transparent}
+.tt li:last-child{border-bottom:0}
+.tt li em{font-style:normal;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
+.tt li b{font-size:15px;font-weight:800}
+.tt li .who{font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+.tt li.game{border-left-color:var(--blue)}.tt li.game .who{color:var(--blue-d)}
+.tt li.rest b,.tt li.rest em{color:var(--muted);font-weight:700}
+.tt li.past{opacity:.45}
+.tt li.now{background:var(--blue-t);border-radius:10px}.tt li.now b::after{content:'지금';margin-left:8px;font-size:11.5px;font-weight:900;color:#fff;background:var(--blue);border-radius:99px;padding:2px 8px;vertical-align:2px}
+.ttn{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+@media (max-width:480px){.tt li{grid-template-columns:104px 1fr;row-gap:2px;padding-left:10px}.tt li em{font-size:13px}.tt li .who{grid-column:2}}
+@media (min-width:900px){.home{grid-auto-flow:row dense}}
 /* 대진표 — index.html 대진표 화면과 같은 구성(스타일 그대로 옮김) */
 @font-face{font-family:Jalnan;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff) format('woff');font-display:swap}
 .app.wide{max-width:1000px;background:#fff}
@@ -194,7 +209,7 @@ button{font-family:inherit}
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.8.0',PAGE_DEPLOYED='2026-12-17 20:57';
+const PAGE_VERSION='1.9.0',PAGE_DEPLOYED='__DEPLOYED__';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -234,6 +249,12 @@ const BANTI_RULE=[
   {when:'당일',day:1,t:'체육의 날 당일 · {ev}',s:'반 전체가 학급 반티를 입고 등교해요(아래는 체육복 바지). 체육관 안에서는 깨끗한 실내용 운동화를 신어요.'},
   {when:'지켜요',t:'꼭 지켜 주세요',s:'반티는 학급에서 정한 것만 · 지나치게 짧거나 몸에 붙는 옷은 안 돼요 · 장신구·모자는 경기 때 빼요.'}
 ];
+/* 휴대폰 사용 — 체육부 규정(바뀌면 여기만 고친다) */
+const PHONE_RULE=[
+  {t:'아침 · 교실에서 반납',s:'등교하면 교실에서 휴대폰을 반납하고 아침 조회를 해요. 방송이 나오면 체육관으로 이동해요.'},
+  {t:'체육의 날 동안은 사용하지 않아요',s:'경기·응원 시간에도 휴대폰은 쓰지 않아요.'},
+  {day:1,t:'학급 사진은 대표 학생만',s:'담임 선생님께 허락받은 반 대표 3명 내외만 휴대폰을 써서 우리 반 사진을 찍어 줘요.'}
+];
 function homeInfo(){
   if(!B||!B.cfg.eventDate)return '';
   const ev=dOf(B.cfg.eventDate),pre=B.pre&&B.pre.day?dOf(B.pre.day):addD(B.cfg.eventDate,-2),pt=(B.pre&&B.pre.time)||'1교시 스포츠클럽 시간';
@@ -242,10 +263,23 @@ function homeInfo(){
   const sch=`<section class="sec"><h2>체육의 날 주간 일정<small>${esc(B.cfg.place||'체육관')}</small></h2><ul class="wk">
     <li>${dBox(pre)}<div class="w"><b>줄다리기 예선</b><span>${esc(pt)} · 학년별 1회전(1경기·2경기)</span><span class="tg">예선을 하는 학년은 모두 체육관으로</span></div></li>
     <li class="main">${dBox(ev)}<div class="w"><b>혜원 체육의 날</b><span>${esc(B.cfg.startTime||'08:50')} 개회식 · 종목마다 2학년 → 1학년 → 3학년 순</span><span class="tg">${dday()||'당일'}</span></div></li></ul>
-    ${prog.length?`<details class="prg"${matchMedia('(min-width:900px)').matches?' open':''}><summary>당일 순서</summary><ol>${prog.map(r=>`<li><em>${esc(String(r.time).replace('-','~'))}</em><span>${esc(r.name)}</span></li>`).join('')}</ol></details>`:''}</section>`;
+    </section>${ttHtml(prog,ev)}`;
   const fill=s=>s.replace('{w0}',mdw(w0)).replace('{w1}',mdw(addD(B.cfg.eventDate,-1))).replace('{pre}',mdw(pre)).replace('{ev}',mdw(ev));
   const ban=`<section class="sec"><h2>반티 입는 날</h2><ul class="rule">${BANTI_RULE.map(r=>`<li class="${r.day?'day':''}"><b>${esc(fill(r.t))}</b><span>${esc(r.s)}</span></li>`).join('')}</ul></section>`;
-  return `<div class="home">${sch}${ban}<section class="sec wide" id="bk">${bkHtml()}</section></div>`;
+  const ph=`<section class="sec"><h2>휴대폰 사용</h2><ul class="rule">${PHONE_RULE.map(r=>`<li class="${r.day?'day':''}"><b>${esc(r.t)}</b><span>${esc(r.s)}</span></li>`).join('')}</ul></section>`;
+  return `<div class="home">${sch}${ban}${ph}<section class="sec wide" id="bk">${bkHtml()}</section></div>`;
+}
+function ttHtml(prog,ev){   /* 1.9.0 당일 일정표 — 운영계획서 진행 순서(boot 의 program) 그대로 */
+  if(!prog.length)return '';
+  const k=new Date(Date.now()+9*3600e3).toISOString(),today=k.slice(0,10)===String(B.cfg.eventDate).slice(0,10),hm=k.slice(11,16);
+  const t2=s=>{const m=String(s).match(/(\d{1,2}:\d{2})\s*[-~]\s*(\d{1,2}:\d{2})?/);return m?[m[1].padStart(5,'0'),(m[2]||'').padStart(5,'0')]:['',''];};
+  const who=r=>{const w=(r.who||[]).map(x=>String(x||'').trim()).filter(Boolean);if(!w.length)return '';
+    if(w.every(x=>/^\d+$/.test(x)))return new Set(w).size===1?`반마다 ${w[0]}명`:`반마다 ${w.join('·')}명(1·2·3학년)`;return w[0];};
+  const rows=prog.map((r,i)=>{const [a,b]=t2(r.time),nx=prog[i+1]?t2(prog[i+1].time)[0]:'',end=b||nx||'99:99',w=who(r);
+    const game=/^\d+$/.test(String((r.who||[])[0]||'').trim())||/학년별|번외/.test(w),rest=/점심|귀가|종례|이동/.test(r.name);
+    const st=today&&a?(hm>=end?'past':hm>=a?'now':''):'';
+    return `<li class="${[game?'game':'',rest&&!game?'rest':'',st].join(' ').trim()}"><em>${esc(String(r.time).replace('-','~'))}</em><b>${esc(r.name)}</b><span class="who">${esc(w)}</span></li>`;}).join('');
+  return `<section class="sec wide"><h2>당일 일정표<small>${mdw(ev)} · ${esc(B.cfg.place||'체육관')}</small></h2><ol class="tt">${rows}</ol><p class="ttn">파란 줄은 경기예요. 종목마다 2학년 → 1학년 → 3학년 순으로 해요.</p></section>`;
 }
 function bkHtml(){   /* 구성은 index.html «대진표» 화면 그대로 — 줄다리기 1회전엔 «예선» 날짜 */
   const g=String(G),ev=k=>(B.evAll||[]).find(e=>e.key===k)||{},pt=n=>{const r=(B.program||[]).find(x=>String(x.name).replace(/\s/g,'')===n.replace(/\s/g,''));return r?String(r.time).slice(0,5):'';};
