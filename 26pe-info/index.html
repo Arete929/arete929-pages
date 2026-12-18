@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 파일명: guide.html | @version 1.0.0 — 교사용 안내: 일정 · 업무분장 · 한마음 줄다리기 팀 · 종목 설명 + 이름을 고르면 내 할 일 -->
+<!-- 파일명: guide.html | @version 1.1.0 — 전체화면 단추, 이름 옆 교장·교감·담임 학급 꼬리표 | 1.0.0 — 교사용 안내: 일정 · 업무분장 · 한마음 줄다리기 팀 · 종목 설명 + 이름을 고르면 내 할 일 -->
 <!-- 교사 이름은 이 파일에 없다. 링크 끝의 열쇠(#…)를 서버에 보내 받아 온다(API guide). 예산은 넣지 않는다.
      만드는 법: _tools/체육의날/build_guide.py 가 rules.html 의 종목 설명을 넣어 만든다. guide.html 을 바로 고치지 말 것 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -42,12 +42,16 @@ table{width:100%;border-collapse:collapse}.dt th{font-size:13.5px;color:var(--mu
 .tl li{grid-template-columns:50px minmax(0,1fr);padding:10px 7px;gap:4px 10px}.tl em i{display:none}.tm{gap:8px}.team{padding:13px 10px}.team h3{font-size:23px;gap:6px}.team h3 small{font-size:13px}.ns{grid-template-columns:repeat(2,1fr);gap:5px}.ev{gap:5px}.ev button{font-size:12.5px;padding:4px 0 6px}.ev img{height:48px}.nms{grid-template-columns:repeat(4,1fr);max-height:236px}}
 @media(max-width:359px){.nms{grid-template-columns:repeat(3,1fr)}.ver{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.nt{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;line-height:1.5;padding:0 6px;border-radius:99px;margin-left:4px;vertical-align:1px;background:#e7eefc;color:#1d4ed8;font-variant-numeric:tabular-nums;letter-spacing:0}.nt.hd2{background:#fde9c8;color:#8a4b00}
+.me .nm .nt{font-size:14px;padding:2px 10px;background:rgba(255,255,255,.18);color:#fff}.team .nt{background:rgba(255,255,255,.22);color:#fff}.team.w .nt{background:#e7eefc;color:#1d4ed8}.team .nt.hd2,.team.w .nt.hd2{background:#fde9c8;color:#8a4b00}.nms{grid-template-columns:repeat(3,1fr)}.nms button .nt{margin-left:4px}
+.fsb{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1.5px solid var(--ln2);border-radius:99px;background:#fff;font-weight:800;font-size:13.5px;color:var(--ink);flex:none;cursor:pointer;font-family:inherit}.fsb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.fsb.on{background:var(--navy);border-color:var(--navy);color:#fff}
+@media(max-width:599px){.fsb{height:34px;padding:0 9px}.fsb span{display:none}}
 </style></head><body>
 <div class="app" id="app"><div class="load">불러오는 중…</div></div>
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const VER='1.0.0',AT='2026-12-17 20:57';
+const VER='1.1.0',AT='2026-12-18 10:08';
 const RULES=[
  {k:'relay',n:'이어달리기',who:'반마다 5명',fmt:'예선 2개조 → 결승 3개 반',g:'a',pts:[300,200,100,100,100],plan:[
   '학년별 2개조(A조 2학급, B조 3학급)로 편성하여 예선을 치르며 단판 승제로 진행한다.',
@@ -99,7 +103,10 @@ const t0=t=>String(t||'').split(/[-~]/)[0];
 const day=s=>{const d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'월 '+d.getDate()+'일('+'일월화수목금토'[d.getDay()]+')';};
 const nice=n=>String(n).replace('개회식/학생선서 준비체조','개회식 · 학생 선서 · 준비 체조').replace('수상 발표 시상 및 폐회식','시상 및 폐회식');
 const roleOn=(ev,n)=>ROLES.filter(r=>asg(ev,r).includes(n)).map(r=>r==='심판·기록'&&asg(ev,'순위 확인').includes(n)?'심판·기록(순위 확인)':r);
-const nm=(a,ev)=>a.length?a.map(n=>`<span class="p${n===S.me?' hit':''}">${esc(n)}${ev&&asg(ev,'순위 확인').includes(n)?'<i>순위</i>':''}</span>`).join(''):'<span class="x">–</span>';
+/* 1.1.0 이름 옆 꼬리표 — 교장·교감, 담임은 학급(3-2) */
+const tagOf=n=>{const x=(S.d.staff||[]).find(s=>s.name===n);if(!x)return '';if(/교장|교감/.test(x.pos||''))return (x.pos.match(/교장|교감/)||[''])[0];const m=String(x.role||'').match(/([1-3])\s*-\s*([1-9])\s*담임/);return m?m[1]+'-'+m[2]:'';};
+const tg=n=>{const g=tagOf(n);return g?`<em class="nt${/교/.test(g)?' hd2':''}">${g}</em>`:'';};
+const nm=(a,ev)=>a.length?a.map(n=>`<span class="p${n===S.me?' hit':''}">${esc(n)}${tg(n)}${ev&&asg(ev,'순위 확인').includes(n)?'<i>순위</i>':''}</span>`).join(''):'<span class="x">–</span>';
 function people(){return S.d.staff.map(x=>x.name).sort((a,b)=>a.localeCompare(b,'ko'));}
 
 function vSide(){
@@ -108,10 +115,10 @@ function vSide(){
     return `<div class="box pick"><h2>내 이름을 누르면 할 일이 나와요</h2><input class="in" id="q" value="${esc(S.q)}" placeholder="이름 찾기" aria-label="이름 찾기" autocomplete="off"><div class="nms" id="nms">${nmsH(L)}</div></div>`;}
   const L=items().map(e=>({e,r:roleOn(e.name,S.me)})).filter(x=>x.r.length),G=S.d.duty.gen.filter(g=>g.who.includes(S.me));
   return `<div class="me"><div class="nm"><b>${esc(p.name)}</b><button id="chg">다른 이름</button></div>
-    <div class="tg">${p.role?`<span>${esc(p.role)}</span>`:''}${p.team?`<span class="c${p.team}">한마음 ${p.team}팀</span>`:''}</div>
+    <div class="tg">${/교장|교감/.test(p.pos||'')?`<span>${esc((p.pos.match(/교장|교감/)||[''])[0])}</span>`:''}${p.role?`<span>${esc(p.role)}</span>`:''}${p.team?`<span class="c${p.team}">한마음 ${p.team}팀</span>`:''}</div>
     ${L.length||G.length?`<ol>${G.map(g=>`<li><em>종일</em><div><b>${esc(g.name)}</b></div></li>`).join('')}${L.map(x=>`<li><em>${esc(t0(x.e.time))}</em><div><b>${esc(nice(x.e.name))}</b><span>${esc(x.r.join(' · '))}</span></div></li>`).join('')}</ol>`:'<p class="no">따로 맡은 종목은 없어요.</p>'}</div>`;
 }
-const nmsH=L=>L.length?L.map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join(''):'<p>그 이름이 명단에 없어요.</p>';
+const nmsH=L=>L.length?L.map(n=>`<button data-n="${esc(n)}">${esc(n)}${tg(n)}</button>`).join(''):'<p>그 이름이 명단에 없어요.</p>';
 
 function vTime(){
   const P=S.d.pre||{};
@@ -131,7 +138,7 @@ function vDuty(){
 }
 function vTeam(){
   const e='한마음 줄다리기',p=items().find(x=>x.name===e);
-  const T=(t,c)=>{const L=S.d.staff.filter(x=>x.team===t),m=L.filter(x=>x.sex==='남'),w=L.filter(x=>x.sex!=='남'),H=(h,a)=>a.length?`<h4>${h}</h4><div class="ns">${a.map(x=>`<span class="${x.name===S.me?'hit':''}">${esc(x.name)}</span>`).join('')}</div>`:'';
+  const T=(t,c)=>{const L=S.d.staff.filter(x=>x.team===t),m=L.filter(x=>x.sex==='남'),w=L.filter(x=>x.sex!=='남'),H=(h,a)=>a.length?`<h4>${h}</h4><div class="ns">${a.map(x=>`<span class="${x.name===S.me?'hit':''}">${esc(x.name)}${tg(x.name)}</span>`).join('')}</div>`:'';
     return `<div class="team ${c}"><h3>${t}팀<small>${L.length}명</small></h3>${H('남',m)}${H('여',w)}</div>`;};
   return `<div class="box"><div class="eh"><h2>한마음 줄다리기</h2><p>${p?esc(p.time)+' · ':''}번외 경기 · 점수에 들어가지 않아요</p></div><div class="tm">${T('청','b')}${T('백','w')}</div></div>
    <div class="box"><h2>경기 안내</h2><ul class="kn"><li>교사와 학생회 학생이 청팀·백팀으로 나뉘어 겨뤄요.</li><li>학생은 학생회 회장단과 부장·차장이 나와요.</li></ul><div class="sup" style="margin-top:12px">${ROLES.filter(r=>asg(e,r).length).map(r=>`<div><span>${r}</span>${nm(asg(e,r))}</div>`).join('')}</div></div>`;
@@ -158,13 +165,18 @@ function side(){$('#side').innerHTML=vSide();const c=$('#chg');if(c)c.onclick=()
 function draw(){
   const d=S.d;
   $('#app').innerHTML=`<header class="hd"><img src="img/logo.webp" alt="혜원여자중학교 교표"><div><h1>${d.year} 혜원 체육의 날 교사 안내<span class="ver">v${VER}</span></h1><p>${day(d.cfg.eventDate)} ${esc(d.cfg.startTime)} · ${esc(d.cfg.place)}</p></div>
-   <span class="zm" role="group" aria-label="화면 크기"><button id="zo" aria-label="작게">−</button><button id="zv" aria-label="100%로">${Z}%</button><button id="zi" aria-label="크게">+</button></span></header>
+   <span class="zm" role="group" aria-label="화면 크기"><button id="zo" aria-label="작게">−</button><button id="zv" aria-label="100%로">${Z}%</button><button id="zi" aria-label="크게">+</button></span><button class="fsb" id="fs" type="button"></button></header>
    <div class="grid"><aside class="side" id="side"></aside><main><nav class="tabs">${TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('')}</nav><div id="main"></div></main></div>
    <footer class="vf">${d.year} 혜원 체육의 날 교사 안내 · v${VER} · 배포 ${AT} (KST)<br>ⓒKIMJINHO</footer>`;
   const st=n=>{Z=ZS[Math.max(0,Math.min(ZS.length-1,ZS.indexOf(Z)+n))];zap();};$('#zo').onclick=()=>st(-1);$('#zi').onclick=()=>st(1);$('#zv').onclick=()=>{Z=100;zap();};
+  fsL();$('#fs').onclick=()=>{const de=document.documentElement;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(de.requestFullscreen)de.requestFullscreen().catch(()=>{});else if(de.webkitRequestFullscreen)de.webkitRequestFullscreen();};
   $$('.tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;ls.set('sdg_tab',S.tab);main();});
   side();main();zap();
 }
+/* 1.1.0 전체화면 — 전자칠판·TV 로 띄울 때. Esc 로 끝 */
+const IC_FS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',IC_FSX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+function fsL(){const b=$('#fs');if(!b)return;const on=!!document.fullscreenElement;b.innerHTML=(on?IC_FSX:IC_FS)+`<span>${on?'전체화면 끝내기':'전체화면'}</span>`;b.title=on?'전체화면 끝내기 (Esc)':'화면 가득 보기';b.classList.toggle('on',on);}
+document.addEventListener('fullscreenchange',fsL);
 /* 열쇠 — 링크 끝(#…)에 있다. 서버로만 보내고 주소 뒤(?…)에는 넣지 않는다 */
 const key=decodeURIComponent((location.hash||'').slice(1))||ls.get('sdg_k')||'';
 const fail=m=>{$('#app').innerHTML=`<div class="box load"><h2>교사 안내를 열지 못했어요</h2><p>${esc(m)}</p></div>`;};
