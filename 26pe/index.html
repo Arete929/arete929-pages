@@ -1,4 +1,4 @@
-<!-- 파일명: index.html | @version 1.9.0 — 처음 화면에 «당일 일정표»(시간·순서·참가 인원, 당일엔 지금 하는 순서 표시)·«휴대폰 사용» 규칙 | 1.8.0 — 처음 화면에 «일정»(주간·줄다리기 예선·당일 순서)·«대진표»(학년별)·«반티 입는 날» | 1.7.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌) | 1.7.0 디자인 점검 반영: PC(900px 이상) 큰 머리·바로가기 3칸 카드, 머리글 버전 알약, 글자 12px 이상, 키보드 초점, 움직임 줄이기 -->
+<!-- 파일명: index.html | @version 1.10.0 — 바로가기에 «우리반 자리표»(seat.html: 반별 개회식·폐회식·2층 스탠드·종목별 경기 위치) | 1.9.0 — 처음 화면에 «당일 일정표»(시간·순서·참가 인원, 당일엔 지금 하는 순서 표시)·«휴대폰 사용» 규칙 | 1.8.0 — 처음 화면에 «일정»(주간·줄다리기 예선·당일 순서)·«대진표»(학년별)·«반티 입는 날» | 1.7.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌) | 1.7.0 디자인 점검 반영: PC(900px 이상) 큰 머리·바로가기 3칸 카드, 머리글 버전 알약, 글자 12px 이상, 키보드 초점, 움직임 줄이기 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <!--
   혜원 체육의 날 — 학생 배부용 링크 모음 (GitHub Pages, 코드 없이 누구나)
-  @version 1.8.0
+  @version 1.10.0
+  [1.10.0] 바로가기 맨 앞에 «우리반 자리표»(seat.html) — 학년·반 고르면 개회식·폐회식 자리, 2층 스탠드, 종목별 경기 위치·상대·시각. PC 바로가기 4칸.
   [1.9.0] 처음 화면에 «당일 일정표» — 접혀 있던 «당일 순서»를 펼친 표로(시간 · 순서 · 누가 나가나). 경기는 파란 줄, 점심·귀가는 흐리게, 체육의 날 당일엔 지금 하는 순서에 «지금». «휴대폰 사용» 규칙(아침 교실에서 반납 → 조회 → 방송 듣고 체육관, 학급 사진 대표 3명 내외만 사용).
   [1.8.0] 처음 화면에 «체육의 날 주간 일정»(12/22 줄다리기 예선 → 12/24 당일 순서), «대진표»(학년 고르기 · 이어달리기 조 · 판 뒤집기 · 줄다리기 — 예선 경기 표시), «반티 입는 날» 규정.
   [1.7.1] 하단 메뉴(홈·선수·종목 설명·대진표·반티·음원 추천) 다시 엶(12/10).
@@ -187,7 +188,7 @@ button{font-family:inherit}
 @media (min-width:900px){
   .app{max-width:1000px}
   .hero{padding-top:56px}.hero .mk{width:124px;height:124px}.hero h1{font-size:48px}.hero p{font-size:18px}.hero small.sch{font-size:15px}
-  .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px;gap:18px}
+  .links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px;gap:18px}
   .lk{flex-direction:column;align-items:flex-start;min-height:180px;padding:24px}
   .lk .ic{width:56px;height:56px}.lk .go{margin-left:0;margin-top:auto}
   .lk b{font-size:21px}.lk span{font-size:15px}
@@ -209,7 +210,7 @@ button{font-family:inherit}
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.9.0',PAGE_DEPLOYED='__DEPLOYED__';
+const PAGE_VERSION='1.10.0',PAGE_DEPLOYED='2026-12-21 09:19';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -217,7 +218,7 @@ const PH={};
 async function photo(fid,size){if(!fid)return null;const k=fid+size;if(PH[k])return PH[k];
   try{const r=await get('photo',{fid,size});if(r.ok){PH[k]=`data:${r.mime};base64,${r.base64}`;return PH[k];}}catch(e){}return null;}
 const foot=()=>`<div class="vf">${esc(B?B.year+' ':'')}혜원 체육의 날 · v${PAGE_VERSION} · 배포 ${PAGE_DEPLOYED} (KST)<br>ⓒKIMJINHO</div>`;
-const IC={song:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',rules:'<path d="M5 6h14M5 12h14M5 18h9"/>',banti:'<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 01-8 0z"/>'};
+const IC={song:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',rules:'<path d="M5 6h14M5 12h14M5 18h9"/>',seat:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/><circle cx="15" cy="14.5" r="2"/>',banti:'<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 01-8 0z"/>'};
 let B=null,G=localStorage.getItem('sdg_g')||'1';
 function dday(){const d=B&&B.cfg.eventDate;if(!d)return '';const t=new Date(),k=new Date(t.getTime()+9*3600e3).toISOString().slice(0,10);const n=Math.round((new Date(d)-new Date(k))/864e5);return n>0?'D-'+n:n===0?'오늘이에요!':'';}
 function whenTxt(){const d=B&&B.cfg.eventDate;if(!d)return '';const x=new Date(d+'T00:00:00');return `${x.getMonth()+1}월 ${x.getDate()}일 (${'일월화수목금토'[x.getDay()]}) ${esc(B.cfg.startTime||'')} · ${esc(B.cfg.place||'')}`;}
@@ -229,6 +230,7 @@ function vHome(){
   $('#app').innerHTML=`<div class="hero"><img class="mk" src="img/logo.webp" alt="혜원여자중학교 교표" width="84" height="84">
     <h1>${esc(B?B.year:'')} 혜원 체육의 날</h1><small class="sch">혜원여자중학교</small><span class="verp">v${PAGE_VERSION}</span><p>${whenTxt()}</p>${dd?`<span class="dd">${dd}</span>`:''}</div>
   <div class="links">
+    <a class="lk" href="seat.html"><span class="ic"><svg viewBox="0 0 24 24">${IC.seat}</svg></span><span><b>우리반 자리표</b><span>개회식·폐회식 자리 · 2층 스탠드 · 종목별 경기 위치</span></span><span class="go">›</span></a>
     <a class="lk" href="rules.html"><span class="ic"><svg viewBox="0 0 24 24">${IC.rules}</svg></span><span><b>종목 설명</b><span>5종목 경기 방법 · 배점 · 3D로 미리 보기</span></span><span class="go">›</span></a>
     <button class="lk" data-go="banti"><span class="ic"><svg viewBox="0 0 24 24">${IC.banti}</svg></span><span><b>반티 갤러리</b><span>${bantiSub()}</span></span><span class="go">›</span></button>
     <a class="lk" href="app.html?tab=song&add=1"><span class="ic"><svg viewBox="0 0 24 24">${IC.song}</svg></span><span><b>응원 음원 추천</b><span>체육의 날에 틀고 싶은 노래 추천 · 하트 누르기</span></span><span class="go">›</span></a>
@@ -272,7 +274,7 @@ function homeInfo(){
 function ttHtml(prog,ev){   /* 1.9.0 당일 일정표 — 운영계획서 진행 순서(boot 의 program) 그대로 */
   if(!prog.length)return '';
   const k=new Date(Date.now()+9*3600e3).toISOString(),today=k.slice(0,10)===String(B.cfg.eventDate).slice(0,10),hm=k.slice(11,16);
-  const t2=s=>{const m=String(s).match(/(\d{1,2}:\d{2})\s*[-~]\s*(\d{1,2}:\d{2})?/);return m?[m[1].padStart(5,'0'),(m[2]||'').padStart(5,'0')]:['',''];};
+  const t2=s=>{const m=String(s).match(/(\d{1,2}:\d{2})\s*[-~]\s*(\d{1,2}:\d{2})?/);return m?[m[1].padStart(5,'0'),m[2]?m[2].padStart(5,'0'):'']:['',''];};
   const who=r=>{const w=(r.who||[]).map(x=>String(x||'').trim()).filter(Boolean);if(!w.length)return '';
     if(w.every(x=>/^\d+$/.test(x)))return new Set(w).size===1?`반마다 ${w[0]}명`:`반마다 ${w.join('·')}명(1·2·3학년)`;return w[0];};
   const rows=prog.map((r,i)=>{const [a,b]=t2(r.time),nx=prog[i+1]?t2(prog[i+1].time)[0]:'',end=b||nx||'99:99',w=who(r);
