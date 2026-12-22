@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 파일명: support.html | @version 1.8.0 — 순서 슬라이드 비율 스위치(4:3 · 16:9, 미리보기·전체 화면 같이), 국민의례는 화면 전체 태극기, 줄다리기 슬라이드는 결승만, 번호 없이 주소만으로 열림 | 1.7.0 — «오늘 일정» 탭: 종목마다 할 일·준비물 체크·메모(폰에서도 봄, 관리자 «리허설 › 서포터즈용 일정표»에서 적음) | 1.6.1 — 예선 기록 칸에 인코스·아웃코스 | 1.6.0 — 이어달리기 예선 기록(분·초·1/100초) 입력 → 조 1위·2위 중 기록 1위 자동, 점수판 대진표: 판 뒤집기·줄다리기·이어달리기는 이긴 반만 누르면 슬라이드 칸·순위·점수 자동(노란 상자는 뺌) | 1.5.0 — 경기 슬라이드에 «이긴 반» 버튼(다음 경기·결승 칸에 바로 저장) | 1.4.0 — 진행 화면 1.5.0 모양 · 전체 화면 버튼 화면 아래 가운데로 | 1.3.1 — 페이퍼로지 글꼴 내장 | 1.3.0 — 진행 화면 1.4.0 모양(종목 이모지·빗썸고딕·파스텔 반 타일) | 1.2.1 — 전체 화면이 모니터를 꽉 채움(16:9·4:3 모두, 검은 여백 없음), 화면 왼쪽 누르면 이전·나머지 누르면 다음 | 1.2.0 — 순서 슬라이드 미리보기에 학년별 순위 사이드바, «전체 화면»(4:3 스크린 모양 · 화살표로 넘김) | 1.1.1 — PC 전용 배치(좁은 창에서도 폰 모양으로 바뀌지 않음) | 1.1.0 — 일회용 번호(관리자 «서포터즈 › 페이지 열쇠»)로 들어오기, 탭은 «순서 슬라이드»·«점수판» 두 개(PC 화면), 학생 사이트(26pe)와 따로 | 1.0.0 — 혜원 서포터즈: 오늘 할 일 · 진행 화면 슬라이드 고치기 · 점수 입력(GitHub Pages).
+<!-- 파일명: support.html | @version 1.9.0 — 관리자가 마감하면 보기만(저장 막힘) | 1.8.0 — 순서 슬라이드 비율 스위치(4:3 · 16:9, 미리보기·전체 화면 같이), 국민의례는 화면 전체 태극기, 줄다리기 슬라이드는 결승만, 번호 없이 주소만으로 열림 | 1.7.0 — «오늘 일정» 탭: 종목마다 할 일·준비물 체크·메모(폰에서도 봄, 관리자 «리허설 › 서포터즈용 일정표»에서 적음) | 1.6.1 — 예선 기록 칸에 인코스·아웃코스 | 1.6.0 — 이어달리기 예선 기록(분·초·1/100초) 입력 → 조 1위·2위 중 기록 1위 자동, 점수판 대진표: 판 뒤집기·줄다리기·이어달리기는 이긴 반만 누르면 슬라이드 칸·순위·점수 자동(노란 상자는 뺌) | 1.5.0 — 경기 슬라이드에 «이긴 반» 버튼(다음 경기·결승 칸에 바로 저장) | 1.4.0 — 진행 화면 1.5.0 모양 · 전체 화면 버튼 화면 아래 가운데로 | 1.3.1 — 페이퍼로지 글꼴 내장 | 1.3.0 — 진행 화면 1.4.0 모양(종목 이모지·빗썸고딕·파스텔 반 타일) | 1.2.1 — 전체 화면이 모니터를 꽉 채움(16:9·4:3 모두, 검은 여백 없음), 화면 왼쪽 누르면 이전·나머지 누르면 다음 | 1.2.0 — 순서 슬라이드 미리보기에 학년별 순위 사이드바, «전체 화면»(4:3 스크린 모양 · 화살표로 넘김) | 1.1.1 — PC 전용 배치(좁은 창에서도 폰 모양으로 바뀌지 않음) | 1.1.0 — 일회용 번호(관리자 «서포터즈 › 페이지 열쇠»)로 들어오기, 탭은 «순서 슬라이드»·«점수판» 두 개(PC 화면), 학생 사이트(26pe)와 따로 | 1.0.0 — 혜원 서포터즈: 오늘 할 일 · 진행 화면 슬라이드 고치기 · 점수 입력(GitHub Pages).
   만드는 법: _tools/체육의날/build_support.py 가 «support_틀.html» 에 진행 화면(체육의날-진행화면/index.html)의 모양·슬라이드 코드를 넣어 만든다. 이 파일을 바로 고치지 말 것 -->
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>혜원 서포터즈</title><link rel="icon" href="img/logo64.png">
@@ -15,6 +15,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:di
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 13px;border-radius:99px;border:1.5px solid var(--ln2);background:#fff;font-weight:800;font-size:13.5px;white-space:nowrap;text-decoration:none;color:var(--ink)}
 .zm{display:inline-flex;border:1.5px solid var(--ln2);border-radius:99px;background:#fff;overflow:hidden}.zm button{border:0;background:none;min-width:34px;height:35px;font-weight:800;font-size:13.5px}
 .tabs{display:flex;gap:4px;margin:12px 0;border-bottom:2px solid var(--line)}.tabs button{border:0;background:none;padding:10px 18px;font-weight:800;font-size:16px;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}.tabs .on{color:var(--ink);border-color:var(--ink)}
+.lkb{display:flex;align-items:center;gap:11px;margin:0 0 12px;padding:11px 14px;border-radius:12px;background:#fff4d6;border:1.5px solid #f0d9a8;color:#7a4f00;font-size:13.5px;font-weight:700}.lkb b{display:block;font-size:16px;font-weight:900}
+.lkb svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lkd .save,.lkd .ac,.lkd .two,.lkd .add,.lkd [data-un],.lkd [data-md],.lkd [data-am],.lkd [data-fx],.lkd #bko{display:none!important}.lkd :disabled{opacity:1;cursor:default}
 .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
 .box h3{margin:0 0 8px;font-size:16px}
 .sl3{display:grid;grid-template-columns:250px minmax(0,1fr) 340px;gap:14px;align-items:start}
@@ -79,7 +82,7 @@ body{min-width:920px}body.mo{min-width:0}.lsT{display:none!important}
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PV_VER='1.8.0',PV_AT='2026-12-22 22:24',TITLE='혜원 서포터즈';
+const PV_VER='1.9.0',PV_AT='2026-12-22 22:31',TITLE='혜원 서포터즈';
 /*공용-시작*/
 const EV={relay:{n:'이어 달리기',s:'이어',pts:[300,200,100,100,100]},flip:{n:'판 뒤집기',s:'판',pts:[200,150,100,100,100]},
   rope:{n:'단체 줄넘기',s:'줄넘기',pts:[220,150,100,100,100]},leg:{n:'2인3각 달리기',s:'2인3각',pts:[200,150,100,100,100]},tug:{n:'줄다리기',s:'줄다리기',pts:[300,200,100,100,100]}};
@@ -223,10 +226,12 @@ function got(r){
 }
 /* 저장 공통 — 다른 사람이 먼저 고쳤으면 새 내용을 보여 준다 */
 async function send(o,ok){
+  if(S.d.lock){toast(LKM);return false;}
   if(S.busy)return false;S.busy=true;$$('.save,.ac button,.lg button').forEach(b=>b.disabled=true);
   let r;try{r=await post({...o,who:S.who});}catch(e){r={ok:false,msg:'연결이 안 돼요. 다시 눌러 주세요.'};}
   S.busy=false;
   if(r.ranks)got(r);
+  if(S.d.lock){S.dr=null;S.rf='';S.man=false;loadR();loadT();draw();toast(LKM);return false;}
   if(r.ok){toast(ok);return true;}
   toast(r.msg||'저장하지 못했어요');return r.conflict?'conflict':false;
 }
@@ -235,11 +240,13 @@ const dirty=()=>S.tab==='s'?dirtyS():S.tab==='p'?(dirtyR()||dirtyT()):false;
 async function leave(){if(dirty()){if(!await dlg('저장하지 않은 내용이 있어요. 버리고 넘어갈까요?','버리기'))return false;S.dr=null;loadR();loadT();}return true;}
 
 /* ── 화면 ── */
+/* 1.9.0 마감 — 서버가 준 S.d.lock(마감 시각)이 있으면 고치는 단추를 감추고 입력을 잠근다 */
+const LKS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',LKM='마감됐어요. 보기만 할 수 있어요.';
 function draw(){
   document.body.classList.toggle('mo',S.tab==='d');const y=scrollY,l0=$('.ls')?$('.ls').scrollTop:-1;
-  $('#app').innerHTML=head(true)+`<nav class="tabs">${[['d','오늘 일정'],['s','순서 슬라이드'],['p','점수판']].map(x=>`<button data-tab="${x[0]}" class="${S.tab===x[0]?'on':''}" ${S.tab===x[0]?'aria-current="page"':''}>${x[1]}</button>`).join('')}</nav><main>${S.tab==='d'?vDay():S.tab==='s'?vSlide():vRank()}</main>`+foot();
+  $('#app').innerHTML=head(true)+`<nav class="tabs">${[['d','오늘 일정'],['s','순서 슬라이드'],['p','점수판']].map(x=>`<button data-tab="${x[0]}" class="${S.tab===x[0]?'on':''}" ${S.tab===x[0]?'aria-current="page"':''}>${x[1]}</button>`).join('')}</nav><main class="${S.d.lock?'lkd':''}">${S.d.lock?`<p class="lkb" role="status">${LKS}<span><b>마감됐어요</b>보기만 할 수 있어요 · ${esc(String(S.d.lock).slice(5,16))} 마감</span></p>`:''}${S.tab==='d'?vDay():S.tab==='s'?vSlide():vRank()}</main>`+foot();
   bindHead();$$('[data-tab]').forEach(b=>b.onclick=async()=>{if(b.dataset.tab===S.tab||!await leave())return;S.tab=b.dataset.tab;S.dr=null;draw();scrollTo(0,0);});
-  ({d:bDay,s:bSlide,p:bRank})[S.tab]();scrollTo(0,y);
+  ({d:bDay,s:bSlide,p:bRank})[S.tab]();if(S.d.lock)$$('main input,main textarea,main [data-ck],main [data-c],main [data-it],main [data-bk],main [data-n]').forEach(e=>e.disabled=true);scrollTo(0,y);
   const L=$('.ls'),on=L&&L.querySelector('.on');if(L){if(l0>=0)L.scrollTop=l0;if(on&&(on.offsetTop<L.scrollTop+L.offsetTop||on.offsetTop+40>L.scrollTop+L.offsetTop+L.clientHeight))L.scrollTop=on.offsetTop-L.offsetTop-200;}
 }
 const logs=k=>{const L=S.d.log.filter(x=>x.k.startsWith(k)).slice(0,8);return `<div class="box"><h3>고친 기록</h3><div class="lg">${L.map(x=>`<div><p>${esc(x.x)}<small>${esc(x.who)} · ${esc(x.t)}</small></p>${x.undone?'<small>되돌렸음</small>':`<button data-un="${esc(x.id)}">되돌리기</button>`}</div>`).join('')||'<p class="hint">아직 없어요</p>'}</div></div>`;};
@@ -259,13 +266,13 @@ function vDay(){const L=S.d.sched||[],nw=curN(),only=S.sf==='need';if(S.op===nul
   return `<div class="sc"><div class="scf"><button class="pill ${only?'':'on'}" data-sf="all">일정 순서</button><button class="pill ${only?'on':''}" data-sf="need">준비물만</button><span id="scs" role="status"></span></div>${h||`<div class="box">${only?'적어 둔 준비물이 없어요':'일정을 불러오지 못했어요'}</div>`}</div>`;}
 const scSay=()=>{const e=$('#scs');if(e)e.textContent=S.sn?'저장 중…':S.d&&S.d.savedSched?'마지막 저장 · '+S.d.savedSched.slice(5):'';};
 let scQ=Promise.resolve();
-function scSend(o,ok){S.sn++;S.sv++;scSay();
+function scSend(o,ok){if(S.d.lock){toast(LKM);return scQ;}S.sn++;S.sv++;scSay();
   return scQ=scQ.then(async()=>{let r;try{r=await post({a:'spSched',...o,who:S.who});}catch(e){r={ok:false,msg:'연결이 안 돼요. 다시 눌러 주세요.'};}
     S.sn--;S.sv++;if(!S.d)return;
     if(!r.ok){toast(r.msg||'저장하지 못했어요');
       if(S.sn)return;try{r=await post({a:'spSched'});}catch(e){return;}if(!r.ok)return;}
     else if(ok)toast(ok);
-    if(S.sn||!S.d)return;S.d.savedSched=r.savedSched;if(J(S.d.sched)!==J(r.sched)){S.d.sched=r.sched;if(S.tab==='d'&&!dR)draw();}scSay();});}
+    if(S.sn||!S.d)return;if(r.lock!==undefined&&r.lock!==S.d.lock){S.d.lock=r.lock;S.d.sched=r.sched;draw();}S.d.savedSched=r.savedSched;if(J(S.d.sched)!==J(r.sched)){S.d.sched=r.sched;if(S.tab==='d'&&!dR)draw();}scSay();});}
 function bDay(){scSay();const row=n=>S.d.sched.find(r=>r.n===n),two=s=>{const i=s.lastIndexOf('|');return [s.slice(0,i),s.slice(i+1)];};
   $$('[data-sf]').forEach(b=>b.onclick=()=>{S.sf=b.dataset.sf;draw();});
   $$('[data-op]').forEach(b=>b.onclick=()=>{S.op=S.op===b.dataset.op?'':b.dataset.op;draw();});
@@ -484,7 +491,7 @@ const held=()=>!S.d||S.busy||S.sn||!!dR||dirty()||/INPUT|TEXTAREA/.test((documen
 async function poll(){if(held()||document.hidden)return;
   const v0=S.sv;let r;try{r=await post({a:'spBoot'});}catch(e){return;}if(v0!==S.sv)return;
   if(!r.ok||held())return;
-  const k=x=>J([x.ranks,x.slides,x.log,x.bracket,x.sched]),ch=k(r)!==k(S.d);got(r);if(ch||S.tab==='t'){S.dr=null;loadR();loadT();draw();}if(ch)fsPaint();}
+  const k=x=>J([x.ranks,x.slides,x.log,x.bracket,x.sched,x.lock||'']),ch=k(r)!==k(S.d);got(r);if(ch||S.tab==='t'){S.dr=null;loadR();loadT();draw();}if(ch)fsPaint();}
 setInterval(poll,45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
 zap();ls.del('sdsp_tok');start();
 }
