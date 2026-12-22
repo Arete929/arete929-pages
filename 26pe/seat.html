@@ -1,4 +1,4 @@
-<!-- 파일명: seat.html | @version 1.0.0 — 우리반 자리표(종목별 경기 위치) 학생용 화면 -->
+<!-- 파일명: seat.html | @version 1.1.0 — 줄다리기: 예선 결과대로 당일 경기만 배치, 앞번호 반이 무대 쪽 | 1.0.0 — 우리반 자리표(종목별 경기 위치) 학생용 화면 -->
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>우리반 자리표 · 2026 혜원 체육의 날</title>
@@ -60,7 +60,7 @@ svg text{font-family:Pretendard,'Malgun Gothic',sans-serif}
 <div class="zm"><button id="zo" aria-label="작게">−</button><button class="v" id="zv">100%</button><button id="zi" aria-label="크게">+</button></div></div>
 <div class="pick"><div class="pal" id="pg"><small>학년</small></div><div class="pal" id="pc"><small>반</small></div></div></div>
 <div class="wrap"><div id="out" class="msg">불러오는 중…</div>
-<div class="ftv"><span id="ftT">우리반 자리표</span> · v1.0.0 · 배포 2026-12-21 09:19 (KST)<br>ⓒKIMJINHO</div></div>
+<div class="ftv"><span id="ftT">우리반 자리표</span> · v1.1.0 · 배포 2026-12-22 19:59 (KST)<br>ⓒKIMJINHO</div></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
 let D=null;
@@ -81,6 +81,28 @@ const base=(inner)=>`<svg viewBox="0 0 100 118"><rect x="12" y="1" width="76" he
 <rect x="20" y="28" width="60" height="63" fill="none" stroke="#c9b6f2" stroke-width=".6"/><line x1="20" y1="59.5" x2="80" y2="59.5" stroke="#c9b6f2" stroke-width=".6"/>
 ${inner}<rect x="33" y="111" width="34" height="6" rx="1.2" fill="#e9ede9"/><text x="50" y="115.4" font-size="3.6" font-weight="800" fill="#55645a" text-anchor="middle">입장 · 퇴장</text></svg>`;
 const T=(x,y,t,s,c,w,a)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="${w||800}" text-anchor="${a||'middle'}">${t}</text>`;
+/* 줄다리기 자리 — 예선 결과(D.won)로 당일 경기만 배치. 앞번호 반이 무대 쪽(1판), 예선에서 진 반은 «내년을 기대해요» */
+function tugPos(g,c,me,kc,ME,pre,preDay,at){
+  const o=ord('tug',g),i=o.indexOf(c),W=(((D.won||{}).tug||{})[g]||['','','']).map(String),no=k=>k*3+GO.indexOf(String(g))+1;
+  if(i<0)return ['',T(50,62,'대진 추첨 전',7,'#9aa69e',900),'대진 추첨 전'];
+  const half=i===4?-1:i<2?0:1,lost=(half>=0&&W[half]&&W[half]!==c)||(half!==1&&W[2]&&W[2]!==c);
+  if(lost){const day=!(half>=0&&W[half]&&W[half]!==c);
+    return [day?at:preDay+' 예선',`<rect x="14" y="36" width="72" height="46" rx="6" fill="#fff"/><rect x="14" y="36" width="72" height="46" rx="6" fill="${kc}" opacity=".16"/>`+T(50,53,me,11,'#14295e',900)+T(50,69,'내년을 기대해요!',7.6,'#14295e',900),
+      `${day?`당일 <b>${no(2)}경기</b>`:`<b>예선 ${no(half)}경기</b>`}까지 힘껏 당겼어요. 올해 결승에는 나가지 못했지만 <b>내년을 기대해요!</b> 남은 경기는 함께 응원해요`];}
+  const win=half<0||W[half]===c;let k,cs,lab;
+  if(!win){k=half;cs=[o[half*2+(1-i%2)]];}
+  else if(half===1){k=3;cs=W[2]?[W[2]]:W[0]?[W[0],o[4]]:[o[0],o[1],o[4]];lab=no(2);}
+  else if(W[2]===c){k=3;cs=W[1]?[W[1]]:[o[2],o[3]];lab=no(1);}
+  else{k=2;cs=half<0?(W[0]?[W[0]]:[o[0],o[1]]):[o[4]];lab=no(0);}
+  cs=cs.filter(Boolean);
+  const front=cs.length&&cs.every(x=>+x>+c),back=cs.length&&cs.every(x=>+x<+c),op=cs.length===1?g+'-'+cs[0]:lab?lab+'경기 승':'상대';
+  const dot=(y,mine,t)=>{const x=y<60?70:30;return `<circle cx="${x}" cy="${y}" r="${mine?10.5:9.5}" fill="${mine===2?kc:mine?kc:'#f1f4f2'}" opacity="${mine===1?.45:mine?.92:1}" stroke="${mine?'#14295e':'#c3cbc5'}" stroke-width="${mine?.7:.4}"/>`+T(x,y+1.9,t,t.length>4?3.7:5.4,mine?'#14295e':'#7d8a80',900);};
+  let s=`<line x1="16" y1="100" x2="84" y2="22" stroke="#c8a27a" stroke-width="4" stroke-linecap="round"/><line x1="44" y1="68" x2="56" y2="54" stroke="#e5484d" stroke-width="1.2"/>`;
+  s+=front?dot(38,2,me)+dot(84,0,op):back?dot(38,0,op)+dot(84,2,me):dot(38,1,'앞번호 반')+dot(84,1,'뒷번호 반');
+  const vs=`${ME} vs <b>${op.replace(/승$/,'이긴 반')}</b>`,side=front?`1판은 <b>무대 쪽</b>`:back?`1판은 <b>입장문 쪽</b>`:'앞번호 반이 <b>무대 쪽</b>';
+  const head=k<2?`<b>예선 ${no(k)}경기</b>(${pre})`:`${half<0&&k===2?'<b>부전승</b> → ':k===3&&W[2]===c?'':half<0?'':'<b>예선 통과!</b> '}당일 <b>${k===3?'결승('+no(3)+'경기)':no(k)+'경기'}</b>`;
+  return [k<2?preDay+' 예선':at,s,`${head} — ${vs} · ${side}, 2판은 자리를 바꿔요`];
+}
 function page(g,c){
   g=String(g);c=String(c);const kc=KC[c],me=g+'-'+c,grey='#c3cbc5';
   /* 1 학급 자리 — 무대 앞 한 줄. 개회식: 1·2·3학년, 반은 5→1 / 폐회식: 1·3·2학년(3학년 가운데), 반은 1→5 (운영계획 p11 + 12/21 사용자) */
@@ -120,12 +142,10 @@ function page(g,c){
     s5+=`<rect x="${x-5.5}" y="18" width="11" height="86" rx="2" fill="${on?kc:'#f6f7f6'}" opacity="${on?.8:1}"/>`;
     [22,59.5,99].forEach(y=>s5+=`<path d="M${x-2} ${y+1.8} L${x} ${y-1.8} L${x+2} ${y+1.8}Z" fill="${on?'#14295e':'#c3cbc5'}"/>`);
     s5+=T(x,92,C+'반',on?5.4:4.4,on?'#14295e':'#9aa69e',900);});
-  /* 6 줄다리기 */
-  const t=ko('tug',g,c);let s6=`<line x1="16" y1="100" x2="84" y2="22" stroke="#c8a27a" stroke-width="4" stroke-linecap="round"/><line x1="44" y1="68" x2="56" y2="54" stroke="#e5484d" stroke-width="1.2"/>`;
-  s6+=`<circle cx="30" cy="84" r="9" fill="${kc}" opacity=".85" stroke="#14295e" stroke-width=".6"/>`+T(30,86,me,5,'#14295e',900)+`<circle cx="70" cy="38" r="9" fill="#f1f4f2" stroke="${grey}" stroke-width=".4"/>`+T(70,40,t&&!t.bye?g+'-'+t.op:'상대',t&&!t.bye?5:3.6,'#9aa69e',900);
   const defs='<defs><marker id="a" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#14295e"/></marker></defs>';
   const W=(x)=>base(defs+x);
   const P=D.pre||{},pre=P.day?`${+P.day.slice(5,7)}/${+P.day.slice(8,10)} ${P.time||''}`:'사전 예선';
+  const TG=tugPos(g,c,me,kc,`<span class="me">${me}</span>`,pre,P.day?`${+P.day.slice(5,7)}/${+P.day.slice(8,10)}`:'사전',tm('줄다리기'));
   const cards=[
     ['개회식 자리',tm('개회식/학생선서 준비체조'),s1,`무대 앞 <b>${g}학년</b> 자리, 왼쪽에서 <b>${p1}번째</b> (반은 5반→1반)`],
     ['폐회식 자리',tm('아르케 공연'),s1b,`<b>3학년이 가운데</b> · <span class="me">${me}</span>는 왼쪽에서 <b>${p1b}번째</b> (반은 1반→5반)`],
@@ -134,7 +154,7 @@ function page(g,c){
     ['판뒤집기',tm('판 뒤집기'),W(s3),f?(f.bye?`<b>부전승</b> → 첫 경기는 <b>${f.no}경기 · ${fc}코트</b>(${fc==='A'?'앞':'뒤'}) ${f.w}경기 이긴 반과`:`첫 경기 <b>${f.no}경기 · ${fc}코트</b>(${fc==='A'?'앞':'뒤'}) — <span class="me">${me}</span> vs <b>${g}-${f.op}</b> · 이기면 다음 경기도 같은 학년 순서`):'대진 추첨 전'],
     ['단체줄넘기',tm('단체줄넘기'),W(s4),`앞 왼쪽부터 지그재그로 1반 → 5반 · <span class="me">${me}</span>는 <b>${c}번 자리</b>`],
     ['2인3각 달리기',tm('2인3각 달리기'),W(s5),`무대를 보고 왼쪽 1반 … 오른쪽 5반 · <span class="me">${me}</span>는 <b>왼쪽에서 ${c}번째 줄</b>`],
-    ['줄다리기',t&&t.k<2?(P.day?`${+P.day.slice(5,7)}/${+P.day.slice(8,10)} 예선`:'예선'):tm('줄다리기'),W(s6),t?(t.bye?`<b>부전승</b> → 당일 ${tm('줄다리기')} <b>${t.no}경기</b>(${t.w}경기 이긴 반과)`:`<b>예선 ${t.no}경기</b>(${pre}) — <span class="me">${me}</span> vs <b>${g}-${t.op}</b> · 3판 2선승, 진 줄 쪽은 경기 때 안내`):'대진 추첨 전']];
+    ['줄다리기',TG[0],W(TG[1]),TG[2]]];
   const day=[['개회식',tm('개회식/학생선서 준비체조')],['이어달리기',tm('이어달리기 예선')],['판뒤집기',tm('판 뒤집기')],['단체줄넘기',tm('단체줄넘기')],['2인3각',tm('2인3각 달리기')],['줄다리기',tm('줄다리기')],['이어달리기 결승',tm('이어달리기 결승')],['아르케 공연',tm('아르케 공연')],['시상·폐회식',tm('수상 발표 시상 및 폐회식')]].filter(x=>x[1]);
   cards.push(['오늘 순서','','',`<ol class="dy">${day.map(x=>`<li><em>${x[1]}</em>${x[0]}</li>`).join('')}</ol><small class="nt">위치는 운영계획 기준이에요.<br>당일 진행 선생님 안내를 먼저 따라요.</small>`]);
   return `<div class="pg" style="--gc:${GC[g]};--kc:${kc};--kp:${KP[c]}"><div class="in">
