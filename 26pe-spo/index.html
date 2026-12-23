@@ -85,6 +85,11 @@ body{min-width:920px}body.mo{min-width:0}.lsT{display:none!important}
 .ck{display:flex;align-items:center;gap:13px;width:100%;min-height:54px;padding:8px 14px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:16.5px;font-weight:800;overflow-wrap:anywhere}.ck s{flex:none;width:30px;height:30px;border:2px solid #94a294;border-radius:9px;display:grid;place-items:center;background:#fff}.ck[aria-checked=true]{color:#6e7a70;text-decoration:line-through}.ck[aria-checked=true] s{background:var(--blue);border-color:var(--blue)}.ck svg{width:22px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .ad{display:flex;gap:8px;align-items:center;margin:0;padding:8px 6px 8px 14px;border-top:1px solid var(--line);font-weight:600;font-size:16px;overflow-wrap:anywhere}.ad span{flex:1}.ad small{display:block;font-size:12.5px;color:var(--mut)}.ad button{flex:none;width:44px;height:40px;border:0;background:none;font-size:19px;color:var(--mut)}.am{width:100%;min-height:46px;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:0 14px;font-weight:800;font-size:15px;color:var(--blue)}
 @media(max-width:700px){.mo .app{padding:12px}.mo .hd{flex-wrap:wrap;gap:8px 10px}.mo .hd img{width:40px;height:40px}.mo .hd h1{font-size:18px}.mo .hd .rt{flex-wrap:nowrap}.mo .tabs button{padding:10px 11px;font-size:15px}}
+/* 1.12.0 점수판 좁은 화면 */
+.pp,.pp .app{min-width:0!important}
+@media(max-width:1180px){.pp .pg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.pp .bk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.pp .app{padding:12px}.pp .hd{flex-wrap:wrap;gap:8px 10px}.pp .hd img{width:40px;height:40px}.pp .hd h1{font-size:18px}.pp .hd .rt{flex-wrap:nowrap}.pp .tabs button{padding:10px 11px;font-size:15px}.pp .evs{flex-wrap:wrap}.pp .rtr{grid-template-columns:54px minmax(0,1fr)}.pp .rtr .tm{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="app" id="app"><div class="load">불러오는 중…</div></div>
@@ -94,7 +99,7 @@ body{min-width:920px}body.mo{min-width:0}.lsT{display:none!important}
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PV_VER='1.11.0',PV_AT='2026-12-23 18:45',TITLE='혜원 서포터즈';
+const PV_VER='1.12.0',PV_AT='2026-12-23 23:13',TITLE='혜원 서포터즈';
 /*공용-시작*/
 const EV={relay:{n:'이어 달리기',s:'이어',pts:[300,200,100,100,100]},flip:{n:'판 뒤집기',s:'판',pts:[200,150,100,100,100]},
   rope:{n:'단체 줄넘기',s:'줄넘기',pts:[220,150,100,100,100]},leg:{n:'2인3각 달리기',s:'2인3각',pts:[200,150,100,100,100]},tug:{n:'줄다리기',s:'줄다리기',pts:[300,200,100,100,100]}};
@@ -248,14 +253,14 @@ async function send(o,ok){
   toast(r.msg||'저장하지 못했어요');return r.conflict?'conflict':false;
 }
 const dirtyS=()=>!!S.dr&&J(S.dr)!==S.drJ,dirtyR=()=>!!S.gr&&J(toR(S.gr))!==J(S.gBase);
-const dirty=()=>S.tab==='s'?dirtyS():S.tab==='p'?(dirtyR()||dirtyT()):false;
-async function leave(){if(dirty()){if(!await dlg('저장하지 않은 내용이 있어요. 버리고 넘어갈까요?','버리기'))return false;S.dr=null;loadR();loadT();}return true;}
+const dirty=()=>S.tab==='s'?dirtyS():S.tab==='p'?(dirtyR()||dirtyT()||dirtyB()):false;
+async function leave(){if(S.sb){toast('저장하는 중이에요. 잠깐만 기다려 주세요');return false;}if(dirty()){if(!await dlg('저장하지 않은 내용이 있어요. 버리고 넘어갈까요?','버리기'))return false;S.dr=null;loadR();loadT();}return true;}
 
 /* ── 화면 ── */
 /* 1.9.0 마감 — 서버가 준 S.d.lock(마감 시각)이 있으면 고치는 단추를 감추고 입력을 잠근다 */
 const LKS='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',LKM='마감됐어요. 보기만 할 수 있어요.';
 function draw(){
-  document.body.classList.toggle('mo',S.tab==='d');const y=scrollY,l0=$('.ls')?$('.ls').scrollTop:-1;
+  document.body.classList.toggle('mo',S.tab==='d');document.body.classList.toggle('pp',S.tab==='p');const y=scrollY,l0=$('.ls')?$('.ls').scrollTop:-1;
   $('#app').innerHTML=head(true)+`<nav class="tabs">${[['d','오늘 일정'],['s','순서 슬라이드'],['p','점수판']].map(x=>`<button data-tab="${x[0]}" class="${S.tab===x[0]?'on':''}" ${S.tab===x[0]?'aria-current="page"':''}>${x[1]}</button>`).join('')}</nav><main class="${S.d.lock?'lkd':''}">${S.d.lock?`<p class="lkb" role="status">${LKS}<span><b>마감됐어요</b>보기만 할 수 있어요 · ${esc(String(S.d.lock).slice(5,16))} 마감</span></p>`:''}${S.tab==='d'?vDay():S.tab==='s'?vSlide():vRank()}</main>`+foot();
   bindHead();$$('[data-tab]').forEach(b=>b.onclick=async()=>{if(b.dataset.tab===S.tab||!await leave())return;S.tab=b.dataset.tab;S.dr=null;draw();scrollTo(0,0);});
   ({d:bDay,s:bSlide,p:bRank})[S.tab]();if(S.d.lock)$$('main input,main textarea,main [data-ck],main [data-c],main [data-it],main [data-bk],main [data-n]').forEach(e=>e.disabled=true);scrollTo(0,y);
@@ -444,7 +449,22 @@ function bSlide(){
 
 /* 점수 입력 — gr: [{r:순위, ks:[반]}] */
 const toR=gr=>{const o={};CL.forEach(c=>o[S.g+'-'+c]='');gr.forEach(x=>x.ks.forEach(k=>o[k]=String(x.r)));return o;};
-function loadR(){const R=(S.d.ranks[S.ev]||{})[S.g]||{},by={};CL.forEach(c=>{const k=S.g+'-'+c;if(R[k])(by[R[k]]=by[R[k]]||[]).push(k);});S.gr=Object.keys(by).sort().map(r=>({r:+r,ks:by[r]}));S.gBase=toR(S.gr);S.tie=false;}
+/* 1.12.0 대진표 고치는 중 — S.bd {s:{슬라이드 id:칸 배열}, r:순위, rx:순위도 따로 저장, o:처음 순위}. 누르면 여기에만 담고 «저장»에서 보낸다 */
+const nR=(k,g)=>{const R=(S.d.ranks[k]||{})[g]||{},o={};CL.forEach(c=>o[g+'-'+c]=String(R[g+'-'+c]||''));return o;};
+const srvIt=id=>{const v=S.d.slides[id],b=baseOf(id);return b.items.map((x,i)=>v&&Array.isArray(v.items)?v.items[i]||'':'');};
+const rawIt=id=>S.bd&&S.bd.s[id]||srvIt(id);
+const non3=o=>Object.keys(o).filter(k=>o[k]&&o[k]!=='3').map(k=>k+o[k]).join();
+const dirtyB=()=>!!S.bd&&(Object.keys(S.bd.s).length>0||(!!S.bd.r&&J(S.bd.r)!==J(nR(S.ev,S.g))));
+const bPrune=()=>{const B=S.bd;if(B)B.s=Object.fromEntries(Object.entries(B.s).filter(([k,a])=>J(a)!==J(srvIt(k))));};
+function bset(id,i,v){const a=rawIt(id).slice();a[i]=v;S.bd.s[id]=a;bPrune();}
+/* 결승 전에 이미 탈락한 반 = 3위 (앱의 out3_ 과 같은 규칙) */
+function predR(){const g=S.g,k=S.ev,v={},o=(BR[k]||{})[g]||[],n=x=>String(x||'').split('-').pop(),ok=(c,L)=>c&&L.includes(c)?c:'';CL.forEach(c=>v[g+'-'+c]='');
+  if(o.length!==5||o.some(x=>!x))return v;let L=[];
+  if(KO[k]){const p=k+g+'-',a=rawIt(p+3),f=rawIt(p+'f'),w1=ok(n(a[0]),[o[0],o[1]]),w2=ok(n(f[0]),[o[2],o[3]]),w3=ok(n(f[1]),[w1,o[4]].filter(Boolean));
+    if(w1)L.push(o[0]===w1?o[1]:o[0]);if(w2)L.push(o[2]===w2?o[3]:o[2]);if(w3&&w1)L.push(w3===o[4]?w1:o[4]);}
+  else{const F=rawIt('relayF'+g).map(n);if(o.slice(0,3).includes(F[0])&&o.slice(3).includes(F[1])&&o.includes(F[2])&&F[2]!==F[0]&&F[2]!==F[1])L=o.filter(x=>!F.includes(x));}
+  L.forEach(x=>v[g+'-'+x]='3');return v;}
+function loadR(){S.bd=null;const R=(S.d.ranks[S.ev]||{})[S.g]||{},by={};CL.forEach(c=>{const k=S.g+'-'+c;if(R[k])(by[R[k]]=by[R[k]]||[]).push(k);});S.gr=Object.keys(by).sort().map(r=>({r:+r,ks:by[r]}));S.gBase=toR(S.gr);S.tie=false;}
 const cnt=()=>S.gr.reduce((n,x)=>n+x.ks.length,0),re=()=>{let n=1;S.gr=S.gr.filter(x=>x.ks.length);S.gr.forEach(x=>{x.r=n;n+=x.ks.length;});};
 const active=()=>{const n=S.d.classN,m=n&&typeof n==='object'?+n[S.g]:+n;return CL.filter(c=>!(m>0)||c<=m).map(c=>S.g+'-'+c);};
 const SN={relay:'이어달리기',flip:'판 뒤집기',rope:'단체줄넘기',leg:'2인3각',tug:'줄다리기'};
@@ -461,7 +481,7 @@ const dirtyT=()=>!!S.tm&&J(S.tm)!==S.tmJ;
 /* 빠른 순 — 같은 기록이면 정하지 않는다 */
 const fastest=cs=>{const a=cs.filter(c=>c&&tmN(S.tmv[c])<Infinity).sort((x,y)=>tmN(S.tmv[x])-tmN(S.tmv[y]));return a;};
 function bkOn(){return (KO[S.ev]||S.ev==='relay')&&!S.man&&active().length===5;}
-function bkData(){const V=view(),it=id=>((V.find(x=>x.id===id)||{}).items||[]).slice(),g=S.g,k=S.ev,R=(S.d.ranks[k]||{})[g]||{},rk=c=>+R[c]||0;
+function bkData(){const V=view(),it=id=>S.bd&&S.bd.s[id]?S.bd.s[id].map((x,i)=>x||baseOf(id).items[i]||''):((V.find(x=>x.id===id)||{}).items||[]).slice(),g=S.g,k=S.ev,R=S.bd&&S.bd.r||(S.d.ranks[k]||{})[g]||{},rk=c=>+R[c]||0;
   if(KO[k]){const p=k+g+'-',m1=it(p+1),m2=it(p+2),m3=it(p+3),f=it(p+'f'),fw=f.find((c,i)=>c&&rk(c)===1&&rk(f[1-i])===2)||'';
     return {ko:1,M:[{n:'1경기',ps:m1,w:m1.includes(m3[0])?m3[0]:'',to:[p+3,0]},{n:'2경기',ps:m2,w:m2.includes(f[0])?f[0]:'',to:[p+'f',0]},
       {n:'3경기',ps:m3,w:m3.includes(f[1])?f[1]:'',to:[p+'f',1],ph:['1경기 이긴 반','']},{n:'결승',ps:f,w:fw,fin:1,ph:['2경기 이긴 반','3경기 이긴 반']}],R,rk};}
@@ -480,10 +500,11 @@ function vBk(e){const D=bkData(),A=active(),g=S.g;
   const RR=A.map(c=>({c,r:D.rk(c)})).filter(x=>x.r),by={};RR.forEach(x=>(by[x.r]=by[x.r]||[]).push(x.c));
   const res=[1,2,3].map(r=>`<div class="rk"><span class="n">${r}위</span>${by[r]?`<span class="c">${by[r].join(' · ')}</span>`:`<span class="c e">${r===1?'결승이 끝나면 자동':r===2?'결승 2위':'나머지 반'}</span>`}<span class="q">${e.pts[r-1]||0}점</span></div>`).join('');
   return `<div class="box"><b style="font-size:17px">${esc(SN[e.key]||e.name)} ${g}학년</b><span class="auto">${D.ko?'이긴 반만 누르면 순위가 자동':'조 1위·결승 순서만 누르면 자동'}</span>
-    <div class="hint" style="margin-bottom:10px">${D.ko?'경기가 끝나면 이긴 반을 누르세요. 다음 경기 칸과 스크린 슬라이드가 바로 바뀌어요.':'예선 각 조 1위 → 2위 중 기록 좋은 반 → 결승 1위·2위 순서로 누르세요.'} 잘못 누르면 한 번 더 누르면 취소돼요.</div>
+    <div class="hint" style="margin-bottom:10px">${D.ko?'경기가 끝나면 이긴 반을 누르고 «경기 결과 저장»을 누르세요.':'예선 각 조 1위 → 2위 중 기록 좋은 반 → 결승 1위·2위 순서로 누르고 «경기 결과 저장»을 누르세요.'} 잘못 눌렀으면 한 번 더 눌러 취소하세요.</div>
     <div class="bk">${cols.map(cc=>`<div class="bc2">${cc.map(i=>card(M[i],i)).join('')}</div>`).join('')}</div>
     ${D.ko?'':'<button class="save" id="tsv">예선 기록 저장 · 조 1위와 2위 중 기록 1위 자동</button><div class="at" id="tat"></div>'}
-    <div class="bres">${res}</div><div class="two"><button class="pill" id="man">순위 직접 넣기</button></div><div class="at" id="rat"></div></div>`;}
+    <button class="save" id="bsv" ${S.sb?'disabled':''}>${S.sb?'저장 중…':'경기 결과 저장'}</button><div class="at" id="rat" role="status"></div>
+    <div class="bres">${res}</div><div class="two"><button class="pill" id="man" ${S.sb?'disabled':''}>순위 직접 넣기</button></div></div>`;}
 async function saveT(){const g=S.g,v={},bad=[];Object.keys(S.tm).forEach(c=>{const x=tmS(S.tm[c]);if(x===null)bad.push(c);v[c]=x||'';});
   if(bad.length){toast(bad.join(', ')+' 기록을 다시 봐 주세요 (초는 59까지)');return;}
   const it=CL.map(c=>v[g+'-'+c]||''),old=S.d.slides['rt'+g];
@@ -496,16 +517,34 @@ async function saveT(){const g=S.g,v={},bad=[];Object.keys(S.tm).forEach(c=>{con
   if(ch.length&&Object.values(D.R).some(Boolean)){loadR();await send({a:'spRank',ev:'relay',g,ranks:toR([]),base:S.gBase},'결승 반이 바뀌어 순위를 비웠어요');}
   const miss=[!w1&&'1조',!w2&&'2조',!b2&&'2위 중 기록 1위'].filter(Boolean);if(miss.length)toast(miss.join(', ')+' — 기록이 없거나 같아요. 반을 직접 눌러 주세요');
   if(S.d){S.at_t=nowK();loadT();loadR();draw();}}
-async function bkClick(i,c){if(dirtyT()){toast('예선 기록을 먼저 저장해 주세요');return;}const D=bkData(),m=D.M[i],g=S.g,k=S.ev,A=active();
-  const clearR=async()=>{if(Object.values(D.R).some(Boolean)){loadR();return await send({a:'spRank',ev:k,g,ranks:toR([]),base:S.gBase},'순위를 비웠어요');}return true;};
-  const saveR=async o=>{loadR();const r={};A.forEach(x=>r[x]=String(o[x]||''));const ok=await send({a:'spRank',ev:k,g,ranks:r,base:S.gBase},'순위·점수를 저장했어요 · 스크린에 곧 나와요');if(ok===true)S.atR=nowK();return ok;};
-  if(m.fin===1){const [a,b]=m.ps,o2=c===a?b:a;if(D.rk(c)===1&&D.rk(o2)===2){await clearR();}else{const o={};A.forEach(x=>o[x]=3);o[c]=1;o[c===a?b:a]=2;await saveR(o);}}
-  else if(m.fin===2){if(D.rk(c)){S.rf='';await clearR();}else if(!S.rf){S.rf=c;}else if(S.rf===c){S.rf='';}else{const o={};A.forEach(x=>o[x]=3);o[S.rf]=1;o[c]=2;S.rf='';await saveR(o);}}
-  else{const nv=m.w===c?'':c,old=m.w;let ok=await setSlot(m.to[0],m.to[1],nv);
-    if(ok===true&&old){if(D.ko&&i===0&&curIt(m.to[0].replace(/-3$/,'-f'),1))ok=await setSlot(m.to[0].replace(/-3$/,'-f'),1,'','3경기 결과도 비웠어요');
-      if(!D.ko&&i<2&&curIt(m.to[0],2)===old)await setSlot(m.to[0],2,'','2위 칸도 비웠어요');}
-    if(ok===true&&old)await clearR();}
-  if(S.d){loadR();draw();}}
+function bkClick(i,c){if(dirtyT()){toast('예선 기록을 먼저 저장해 주세요');return;}const D=bkData(),m=D.M[i],A=active();
+  if(!S.bd)S.bd={s:{},r:null,rx:false,o:nR(S.ev,S.g)};const B=S.bd,setR=(o,x)=>{const v={};CL.forEach(n=>v[S.g+'-'+n]=String(o[S.g+'-'+n]||''));B.r=v;if(x)B.rx=true;};
+  if(m.fin===1){const [a,b]=m.ps,o2=c===a?b:a;if(D.rk(c)===1&&D.rk(o2)===2)setR(predR(),1);else{const o={};A.forEach(x=>o[x]=3);o[c]=1;o[o2]=2;setR(o,1);}}
+  else if(m.fin===2){if(D.rk(c)){S.rf='';setR(predR(),1);}else if(!S.rf)S.rf=c;else if(S.rf===c)S.rf='';else{const o={};A.forEach(x=>o[x]=3);o[S.rf]=1;o[c]=2;S.rf='';setR(o,1);}}
+  else{const old=m.w,had=non3(B.r||nR(S.ev,S.g));bset(m.to[0],m.to[1],old===c?'':c);
+    if(old&&D.ko&&i===0)bset(m.to[0].replace(/-3$/,'-f'),1,'');
+    if(old&&!D.ko&&i<2&&rawIt(m.to[0])[2]===old)bset(m.to[0],2,'');
+    S.rf='';setR(predR(),!!had);}
+  draw();}
+/* «경기 결과 저장» — 바뀐 칸을 함께 보내고, 결승 순위가 있으면 이어서 보낸다. 다른 사람이 먼저 고쳤으면 그 내용을 보여 준다 */
+async function saveB(){if(S.busy)return;if(!dirtyB()){toast('바뀐 내용이 없어요');return;}
+  const B=S.bd,ev=S.ev,g=S.g,keys=Object.keys(B.s),NET='연결이 안 돼 저장하지 못했어요. «경기 결과 저장»을 다시 눌러 주세요.';S.busy=S.sb=true;draw();
+  const ask=o=>post({...o,who:S.who}).catch(()=>null),same=r=>!!r&&!!r.slides&&keys.every(k=>{const v=r.slides[k];return B.s[k].every((x,i)=>x===String(v&&Array.isArray(v.items)&&v.items[i]||''));});
+  const end=(msg,keep)=>{S.busy=S.sb=false;if(S.d.lock){loadR();loadT();draw();toast(LKM);return;}if(keep)bPrune();else{loadR();loadT();}draw();toast(msg);};
+  let r=null;
+  if(keys.length){const want=J(B.s),L=await Promise.all(keys.map(k=>{const c=S.d.slides[k],v=c&&typeof c==='object'?Object.fromEntries(Object.entries(c).filter(([q])=>q!=='items')):{};if(B.s[k].some(Boolean))v.items=B.s[k];
+      return ask({a:'spSlide',key:k,v:Object.keys(v).length?v:null,base:c===undefined?null:c,label:baseOf(k).l+' 칸 ← '+(B.s[k].filter(Boolean).join(', ')||'비움')});}));
+    r=L.find(x=>x&&x.ok&&same(x))||null;
+    if(!r){r=await ask({a:'spBoot'});if(!r||!r.ok){end(NET,1);return;}
+      if(!same(r)){got(r);const cf=L.find(x=>x&&x.conflict),er=L.find(x=>x&&!x.ok&&x.msg);end(cf?cf.msg:er?er.msg:NET,!cf);return;}}
+    got(r);if(S.d.lock){end();return;}}
+  if(B.rx&&J(nR(ev,g))!==J(B.r)){
+    if(non3(nR(ev,g))!==non3(B.o)){end('방금 다른 사람이 먼저 고쳤어요. 새 내용을 확인하고 다시 넣어 주세요.');return;}
+    let q=await ask({a:'spRank',ev,g,ranks:B.r,base:nR(ev,g)});
+    if(!q){q=await ask({a:'spBoot'});if(!q||!q.ok){end(NET,1);return;}got(q);if(J(nR(ev,g))!==J(B.r)){end(NET,1);return;}}
+    else{if(q.ranks)got(q);if(!q.ok){end(q.msg||'저장하지 못했어요',!q.conflict);return;}}
+    r=q;}
+  if(BC&&r&&r.ok)BC.postMessage(r);S.atR=nowK();end('경기 결과를 저장했어요 · 스크린에 곧 나와요');}
 const nowK=()=>{const d=new Date(Date.now()+9*36e5);return d.toISOString().slice(0,19).replace('T',' ').replace(/-/g,'.');};
 function vRank(){
   if(!S.gr)loadR();if(S.ev==='relay'&&!S.tm)loadT();
@@ -522,14 +561,14 @@ function vRank(){
    <div class="col"><div class="box"><h3>입력한 종목</h3><div class="st"><span></span>${PG.map(g=>`<span>${g}학년</span>`).join('')}${S.d.events.map(x=>`<span>${esc(SN[x.key]||x.name)}</span>${PG.map(g=>st(x.key,g)).join('')}`).join('')}</div></div>${logs('rank:')}</div></div>`;
 }
 function bRank(){
-  bLogs();const d=dirtyR(),a=$('#rat');a.className='at'+(d?' no':'');a.textContent=d?'아직 저장하지 않았어요':S.atR?'마지막 저장 · '+S.atR:'';
+  bLogs();const d=dirtyR()||dirtyB(),a=$('#rat');a.className='at'+(d?' no':'');a.textContent=S.sb?'저장하는 중이에요. 잠깐만 기다려 주세요':d?'아직 저장하지 않았어요':S.atR?'마지막 저장 · '+S.atR:'';
   const go=async(ev,g)=>{if(!await leave())return;S.ev=ev;S.g=g;S.man=false;S.rf='';loadR();loadT();draw();};
   $$('[data-e]').forEach(b=>b.onclick=()=>go(b.dataset.e,S.g));$$('[data-g]').forEach(b=>b.onclick=()=>go(S.ev,+b.dataset.g));
   $$('[data-st]').forEach(b=>b.onclick=()=>{const [e,g]=b.dataset.st.split(':');go(e,+g);});
   const bo=$('#bko');if(bo)bo.onclick=async()=>{if(!await leave())return;S.man=false;loadR();draw();};
   if(bkOn()&&S.ev==='relay'){if(!S.tm)loadT();$$('[data-tm]').forEach(e=>e.oninput=()=>{const q=e.dataset.tm.split('|');e.value=e.value.replace(/\D/g,'');S.tm[q[0]][q[1]]=e.value;const ta=$('#tat');if(ta){ta.className='at'+(dirtyT()?' no':'');ta.textContent=dirtyT()?'아직 저장하지 않았어요':'';}if(q[1]!=='c'&&e.value.length>=2){const n=e.nextElementSibling&&e.nextElementSibling.nextElementSibling;if(n)n.focus();}});
-    $('#tsv').onclick=async()=>{if(S.busy)return;await saveT();};const ta=$('#tat');if(ta&&S.at_t){ta.textContent='마지막 저장 · '+S.at_t;}}
-  if(bkOn()){$$('[data-bk]').forEach(b=>b.onclick=async()=>{if(S.busy)return;const q=b.dataset.bk.split('|');await bkClick(+q[0],q[1]);});$('#man').onclick=()=>{S.man=true;S.rf='';draw();};return;}
+    $('#tsv').onclick=async()=>{if(S.busy)return;if(dirtyB()){toast('누른 경기 결과를 먼저 저장해 주세요');return;}await saveT();};const ta=$('#tat');if(ta&&S.at_t){ta.textContent='마지막 저장 · '+S.at_t;}}
+  if(bkOn()){$$('[data-bk]').forEach(b=>{b.disabled=b.disabled||!!S.sb;b.onclick=()=>{if(S.busy)return;const q=b.dataset.bk;bkClick(+q.split('|')[0],q.split('|')[1]);const f=$$('[data-bk]').find(y=>y.dataset.bk===q);if(f)f.focus({preventScroll:true});};});$('#bsv').onclick=saveB;$('#man').onclick=async()=>{if(!await leave())return;S.man=true;S.rf='';draw();};return;}
   $$('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c,x=S.gr.find(y=>y.ks.includes(k));if(x){x.ks=x.ks.filter(y=>y!==k);re();}
     else if(S.tie&&S.gr.length){const l=S.gr[S.gr.length-1];l.ks.push(k);l.ks.sort();}else{re();S.gr.push({r:cnt()+1,ks:[k]});}S.tie=false;draw();});
   $('#pop').onclick=()=>{S.gr[S.gr.length-1].ks.pop();re();S.tie=false;draw();};$('#tie').onclick=()=>{S.tie=!S.tie;draw();};
@@ -549,6 +588,7 @@ function take(r){if(!r||!r.ok||!S.d||String(r.at||'')<String(S.d.at||''))return;
 const BC=window.BroadcastChannel?new BroadcastChannel('sdsp'):null;if(BC)BC.onmessage=e=>take(e.data);
 let pOn=0,pAt=0;async function poll(){if(pOn||document.hidden||!S.d||S.busy||(held()&&!FS))return;pOn=1;const v0=S.sv;let r;try{r=await Promise.race([post({a:'spBoot'}),new Promise(z=>setTimeout(z,25000))]);}catch(e){}pOn=0;pAt=Date.now();if(r&&v0===S.sv)take(r);}
 setInterval(()=>{if(Date.now()-pAt>=(FS?3000:S.tab==='t'?45000:15000))poll();},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
+addEventListener('beforeunload',e=>{if(S.d&&(S.sb||dirty())){e.preventDefault();e.returnValue='';}});
 zap();ls.del('sdsp_tok');start();
 }
 </script>
