@@ -1,4 +1,4 @@
-<!-- 파일명: index.html | @version 1.10.1 — 줄다리기 1~3경기는 예선 날, 당일은 결승만 | 1.10.0 — 바로가기에 «우리반 자리표»(seat.html: 반별 개회식·폐회식·2층 스탠드·종목별 경기 위치) | 1.9.0 — 처음 화면에 «당일 일정표»(시간·순서·참가 인원, 당일엔 지금 하는 순서 표시)·«휴대폰 사용» 규칙 | 1.8.0 — 처음 화면에 «일정»(주간·줄다리기 예선·당일 순서)·«대진표»(학년별)·«반티 입는 날» | 1.7.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌) | 1.7.0 디자인 점검 반영: PC(900px 이상) 큰 머리·바로가기 3칸 카드, 머리글 버전 알약, 글자 12px 이상, 키보드 초점, 움직임 줄이기 -->
+<!-- 파일명: index.html | @version 1.10.2 — 체육의 날 당일엔 당일 일정표를 맨 위에, 한글이 낱말 가운데서 줄이 안 바뀌게 | 1.10.1 — 줄다리기 1~3경기는 예선 날, 당일은 결승만 | 1.10.0 — 바로가기에 «우리반 자리표»(seat.html: 반별 개회식·폐회식·2층 스탠드·종목별 경기 위치) | 1.9.0 — 처음 화면에 «당일 일정표»(시간·순서·참가 인원, 당일엔 지금 하는 순서 표시)·«휴대폰 사용» 규칙 | 1.8.0 — 처음 화면에 «일정»(주간·줄다리기 예선·당일 순서)·«대진표»(학년별)·«반티 입는 날» | 1.7.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌) | 1.7.0 디자인 점검 반영: PC(900px 이상) 큰 머리·바로가기 3칸 카드, 머리글 버전 알약, 글자 12px 이상, 키보드 초점, 움직임 줄이기 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -39,7 +39,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(img/bg_
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(245,247,244,.72),rgba(245,247,244,.86) 45%,rgba(245,247,244,.92))}
 @media (orientation:portrait){body::before{background-image:url(img/bg_tall.webp)}}
 body{position:relative;z-index:0}
-body{font-family:Pretendard,-apple-system,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.5}
+body{font-family:Pretendard,-apple-system,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word}
 button{font-family:inherit}
 .app{max-width:520px;margin:0 auto;min-height:100vh;padding:0 16px calc(90px + env(safe-area-inset-bottom))}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;border-top:1px solid var(--line);background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding-bottom:env(safe-area-inset-bottom);z-index:5}
@@ -210,7 +210,7 @@ button{font-family:inherit}
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.10.1',PAGE_DEPLOYED='2026-12-22 22:24';
+const PAGE_VERSION='1.10.2',PAGE_DEPLOYED='2026-12-24 07:44';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function get(a,q){const r=await fetch(API+'?a='+a+(q?'&'+new URLSearchParams(q):''));return r.json();}
@@ -265,11 +265,11 @@ function homeInfo(){
   const sch=`<section class="sec"><h2>체육의 날 주간 일정<small>${esc(B.cfg.place||'체육관')}</small></h2><ul class="wk">
     <li>${dBox(pre)}<div class="w"><b>줄다리기 예선</b><span>${esc(pt)} · 결승만 빼고 모두(학년별 1·2·3경기)</span><span class="tg">예선을 하는 학년은 모두 체육관으로</span></div></li>
     <li class="main">${dBox(ev)}<div class="w"><b>혜원 체육의 날</b><span>${esc(B.cfg.startTime||'08:50')} 개회식 · 종목마다 2학년 → 1학년 → 3학년 순</span><span class="tg">${dday()||'당일'}</span></div></li></ul>
-    </section>${ttHtml(prog,ev)}`;
+    </section>`,tt=ttHtml(prog,ev),now=dday()==='오늘이에요!';   // 1.10.2 당일엔 일정표 먼저
   const fill=s=>s.replace('{w0}',mdw(w0)).replace('{w1}',mdw(addD(B.cfg.eventDate,-1))).replace('{pre}',mdw(pre)).replace('{ev}',mdw(ev));
   const ban=`<section class="sec"><h2>반티 입는 날</h2><ul class="rule">${BANTI_RULE.map(r=>`<li class="${r.day?'day':''}"><b>${esc(fill(r.t))}</b><span>${esc(r.s)}</span></li>`).join('')}</ul></section>`;
   const ph=`<section class="sec"><h2>휴대폰 사용</h2><ul class="rule">${PHONE_RULE.map(r=>`<li class="${r.day?'day':''}"><b>${esc(r.t)}</b><span>${esc(r.s)}</span></li>`).join('')}</ul></section>`;
-  return `<div class="home">${sch}${ban}${ph}<section class="sec wide" id="bk">${bkHtml()}</section></div>`;
+  return `<div class="home">${now?tt+sch+ban:sch+tt+ban}${ph}<section class="sec wide" id="bk">${bkHtml()}</section></div>`;
 }
 function ttHtml(prog,ev){   /* 1.9.0 당일 일정표 — 운영계획서 진행 순서(boot 의 program) 그대로 */
   if(!prog.length)return '';

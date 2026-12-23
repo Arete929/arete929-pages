@@ -1,4 +1,4 @@
-<!-- 파일명: index.html | @version 3.10.3 — 줄다리기 1~3경기는 예선 날, 당일은 결승만 | 3.10.2 — 대진표 반 색(1반 빨강·2반 주황·3반 노랑·4반 파랑·5반 보라)·경기 순서 «2학년 → 1학년 → 3학년» | 3.10.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌, 12/10) | 3.10.0 대진표를 카드뉴스 모양·학년 탭으로 | 학생 배부용 사이트: 홈·선수 명단·종목 설명(rules.html)·대진표(하단 탭)·반티 모아 보기·응원 음원 추천 -->
+<!-- 파일명: index.html | @version 3.10.4 — 한글이 낱말 가운데서 줄이 안 바뀌게 | 3.10.3 — 줄다리기 1~3경기는 예선 날, 당일은 결승만 | 3.10.2 — 대진표 반 색(1반 빨강·2반 주황·3반 노랑·4반 파랑·5반 보라)·경기 순서 «2학년 → 1학년 → 3학년» | 3.10.1 — 하단 메뉴 다시 엶(HIDE_TABS 뺌, 12/10) | 3.10.0 대진표를 카드뉴스 모양·학년 탭으로 | 학생 배부용 사이트: 홈·선수 명단·종목 설명(rules.html)·대진표(하단 탭)·반티 모아 보기·응원 음원 추천 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -13,7 +13,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 ::selection{background:var(--blue);color:#fff}
 html,body{margin:0;background:var(--bg)}
-body{font-family:Pretendard,-apple-system,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.5;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+body{font-family:Pretendard,-apple-system,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 button,input{font-family:inherit}
 .num{font-variant-numeric:tabular-nums}
 .app{max-width:520px;margin:0 auto;min-height:100vh}
@@ -352,7 +352,7 @@ button,input{font-family:inherit}
 
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='3.10.3', PAGE_DEPLOYED='2026-12-22 22:24';
+const PAGE_VERSION='3.10.4', PAGE_DEPLOYED='2026-12-24 07:44';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
