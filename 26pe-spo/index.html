@@ -58,7 +58,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:di
 .ft{display:flex;gap:6px;margin-bottom:6px}.ft .in{margin:0;font-size:16px;font-weight:600}.ft button{width:42px;flex:none;border:1.5px solid var(--ln2);border-radius:10px;background:#fff;font-weight:800}
 .add{width:100%;height:40px;border:1.5px dashed #94a294;border-radius:10px;background:none;font-weight:800;color:var(--mut);margin-bottom:12px}
 .seg{display:flex;gap:6px;margin-bottom:12px}.seg button{flex:1;height:42px;border-radius:10px;border:1.5px solid var(--ln2);background:#fff;font-weight:800;padding:0 4px}.seg .on{background:var(--navy);border-color:var(--navy);color:#fff}
-.save{width:100%;height:50px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:900;font-size:16px}.at{font-size:13.5px;font-weight:700;color:var(--ok);margin-top:7px}.at.no{color:#8a5a00}.hint{font-size:13.5px;color:var(--mut)}
+.save{width:100%;height:50px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:900;font-size:16px}.at{font-size:13.5px;font-weight:700;color:var(--ok);margin-top:7px}.at.no{color:#8a5a00}#rat{font-size:17px;font-weight:800;margin:9px 0 4px;font-variant-numeric:tabular-nums}.hint{font-size:13.5px;color:var(--mut)}
 .evs{display:flex;gap:6px;margin-bottom:10px}.evs button{flex:1 1 auto;height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--ln2);background:#fff;font-weight:800;white-space:nowrap}.evs .on{background:var(--navy);border-color:var(--navy);color:#fff}
 .rk{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--line)}.rk .n{font:400 22px Jua;color:var(--navy)}.rk .c{font:400 28px Jua;color:var(--navy);word-spacing:6px}.rk .c.e{font:700 14px Pretendard;color:var(--mut);word-spacing:0}.rk .q{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}.rk.nx{background:#fff7da;box-shadow:0 0 0 6px #fff7da;border-radius:4px}
 .cl{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0 10px}.cl button{height:62px;border-radius:12px;border:2px solid var(--navy);background:#fff;font:400 25px Jua;color:var(--navy);white-space:nowrap;padding:0}.cl .u{border-color:var(--line);color:#8b978b;background:#f0f3f0}
@@ -99,7 +99,7 @@ body{min-width:920px}body.mo{min-width:0}.lsT{display:none!important}
 <script>
 {
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PV_VER='1.12.0',PV_AT='2026-12-23 23:13',TITLE='혜원 서포터즈';
+const PV_VER='1.12.1',PV_AT='2026-12-23 23:17',TITLE='혜원 서포터즈';
 /*공용-시작*/
 const EV={relay:{n:'이어 달리기',s:'이어',pts:[300,200,100,100,100]},flip:{n:'판 뒤집기',s:'판',pts:[200,150,100,100,100]},
   rope:{n:'단체 줄넘기',s:'줄넘기',pts:[220,150,100,100,100]},leg:{n:'2인3각 달리기',s:'2인3각',pts:[200,150,100,100,100]},tug:{n:'줄다리기',s:'줄다리기',pts:[300,200,100,100,100]}};
@@ -237,7 +237,11 @@ function wait(msg){document.body.classList.add('mo');
   bindHead();const b=$('#go');if(b)b.onclick=start;}
 async function start(){wait();let r;try{r=await post({a:'spBoot'});}catch(e){r={msg:'연결이 안 돼요. 인터넷을 확인하고 다시 눌러 주세요.'};}
   if(!r.ok){wait(r.msg||'잠시 뒤 다시 눌러 주세요.');return;}got(r);loadR();draw();}
-function got(r){
+let AT={};try{AT=JSON.parse(ls.get('sdsp_at')||'{}')||{};}catch(e){}
+function atKeep(r){if(!Array.isArray(r.log))return;if(AT.y!==String(r.year))AT={y:String(r.year)};let c=0;r.log.forEach(x=>{const k=String(x.k||''),m=/^rank:([a-z]+):([123])$/.exec(k)||/^slide:([a-z]+)([123])-[3f]$/.exec(k)||(/^slide:relayF([123])$/.test(k)?[0,'relay',k.slice(-1)]:/^slide:rt([123])$/.test(k)?[0,'rt',k.slice(-1)]:null);
+  if(!m)return;const q=m[1]+m[2],t=String(x.t||'');if(t>(AT[q]||'')){AT[q]=t;c=1;}});if(c)ls.set('sdsp_at',J(AT));}
+const savT=()=>{const t=AT[S.ev+S.g];return t?(S.jst===S.ev+S.g?'저장됨 · ':'마지막 저장 · ')+t:Object.values((S.d.ranks[S.ev]||{})[S.g]||{}).some(Boolean)&&S.atR?'전체 점수 마지막 저장 · '+S.atR:'';};
+function got(r){atKeep(r);
   S.d=r;r.slides=r.slides||{};S.atR=r.savedRanks;S.atS=r.savedSlides;
   Object.keys(r.bracket||{}).forEach(k=>{if(BR[k])[1,2,3].forEach(g=>{if(r.bracket[k][g])BR[k][g]=r.bracket[k][g];});});
 }
@@ -544,7 +548,7 @@ async function saveB(){if(S.busy)return;if(!dirtyB()){toast('바뀐 내용이 �
     if(!q){q=await ask({a:'spBoot'});if(!q||!q.ok){end(NET,1);return;}got(q);if(J(nR(ev,g))!==J(B.r)){end(NET,1);return;}}
     else{if(q.ranks)got(q);if(!q.ok){end(q.msg||'저장하지 못했어요',!q.conflict);return;}}
     r=q;}
-  if(BC&&r&&r.ok)BC.postMessage(r);S.atR=nowK();end('경기 결과를 저장했어요 · 스크린에 곧 나와요');}
+  if(BC&&r&&r.ok)BC.postMessage(r);S.jst=ev+g;end('경기 결과를 저장했어요 · 스크린에 곧 나와요');}
 const nowK=()=>{const d=new Date(Date.now()+9*36e5);return d.toISOString().slice(0,19).replace('T',' ').replace(/-/g,'.');};
 function vRank(){
   if(!S.gr)loadR();if(S.ev==='relay'&&!S.tm)loadT();
@@ -561,13 +565,13 @@ function vRank(){
    <div class="col"><div class="box"><h3>입력한 종목</h3><div class="st"><span></span>${PG.map(g=>`<span>${g}학년</span>`).join('')}${S.d.events.map(x=>`<span>${esc(SN[x.key]||x.name)}</span>${PG.map(g=>st(x.key,g)).join('')}`).join('')}</div></div>${logs('rank:')}</div></div>`;
 }
 function bRank(){
-  bLogs();const d=dirtyR()||dirtyB(),a=$('#rat');a.className='at'+(d?' no':'');a.textContent=S.sb?'저장하는 중이에요. 잠깐만 기다려 주세요':d?'아직 저장하지 않았어요':S.atR?'마지막 저장 · '+S.atR:'';
-  const go=async(ev,g)=>{if(!await leave())return;S.ev=ev;S.g=g;S.man=false;S.rf='';loadR();loadT();draw();};
+  bLogs();const d=dirtyR()||dirtyB(),a=$('#rat');a.className='at'+(d?' no':'');a.textContent=S.sb?'저장하는 중이에요. 잠깐만 기다려 주세요':d?'아직 저장하지 않았어요':savT();
+  const go=async(ev,g)=>{if(!await leave())return;S.jst='';S.ev=ev;S.g=g;S.man=false;S.rf='';loadR();loadT();draw();};
   $$('[data-e]').forEach(b=>b.onclick=()=>go(b.dataset.e,S.g));$$('[data-g]').forEach(b=>b.onclick=()=>go(S.ev,+b.dataset.g));
   $$('[data-st]').forEach(b=>b.onclick=()=>{const [e,g]=b.dataset.st.split(':');go(e,+g);});
   const bo=$('#bko');if(bo)bo.onclick=async()=>{if(!await leave())return;S.man=false;loadR();draw();};
   if(bkOn()&&S.ev==='relay'){if(!S.tm)loadT();$$('[data-tm]').forEach(e=>e.oninput=()=>{const q=e.dataset.tm.split('|');e.value=e.value.replace(/\D/g,'');S.tm[q[0]][q[1]]=e.value;const ta=$('#tat');if(ta){ta.className='at'+(dirtyT()?' no':'');ta.textContent=dirtyT()?'아직 저장하지 않았어요':'';}if(q[1]!=='c'&&e.value.length>=2){const n=e.nextElementSibling&&e.nextElementSibling.nextElementSibling;if(n)n.focus();}});
-    $('#tsv').onclick=async()=>{if(S.busy)return;if(dirtyB()){toast('누른 경기 결과를 먼저 저장해 주세요');return;}await saveT();};const ta=$('#tat');if(ta&&S.at_t){ta.textContent='마지막 저장 · '+S.at_t;}}
+    $('#tsv').onclick=async()=>{if(S.busy)return;if(dirtyB()){toast('누른 경기 결과를 먼저 저장해 주세요');return;}await saveT();};const ta=$('#tat');if(ta&&AT['rt'+S.g]){ta.textContent='마지막 저장 · '+AT['rt'+S.g];}}
   if(bkOn()){$$('[data-bk]').forEach(b=>{b.disabled=b.disabled||!!S.sb;b.onclick=()=>{if(S.busy)return;const q=b.dataset.bk;bkClick(+q.split('|')[0],q.split('|')[1]);const f=$$('[data-bk]').find(y=>y.dataset.bk===q);if(f)f.focus({preventScroll:true});};});$('#bsv').onclick=saveB;$('#man').onclick=async()=>{if(!await leave())return;S.man=true;S.rf='';draw();};return;}
   $$('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c,x=S.gr.find(y=>y.ks.includes(k));if(x){x.ks=x.ks.filter(y=>y!==k);re();}
     else if(S.tie&&S.gr.length){const l=S.gr[S.gr.length-1];l.ks.push(k);l.ks.sort();}else{re();S.gr.push({r:cnt()+1,ks:[k]});}S.tie=false;draw();});
@@ -577,7 +581,7 @@ function bRank(){
     if(!dirtyR()){toast('바뀐 내용이 없어요');return;}
     if(n<m&&!await dlg(n?`${nm} — 아직 ${m-n}반이 비어 있어요. 그래도 저장할까요?`:`${nm} 점수를 모두 비울까요?`,n?'저장':'비우기'))return;
     if(n===m&&Object.values(S.gBase).some(Boolean)&&!await dlg(`${nm} 점수가 이미 들어 있어요. 새 순위로 바꿀까요?`,'바꾸기'))return;
-    const r=await send({a:'spRank',ev:S.ev,g:S.g,ranks:toR(S.gr),base:S.gBase},'점수를 저장했어요 · 스크린에 곧 나와요');if(!S.d)return;if(r)loadR();draw();};
+    const r=await send({a:'spRank',ev:S.ev,g:S.g,ranks:toR(S.gr),base:S.gBase},'점수를 저장했어요 · 스크린에 곧 나와요');if(!S.d)return;if(r===true)S.jst=S.ev+S.g;if(r)loadR();draw();};
 }
 /* 새로 불러오기 — 고치는 중이면 건드리지 않는다 */
 const held=()=>!S.d||S.busy||S.sn||!!dR||dirty()||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'');
