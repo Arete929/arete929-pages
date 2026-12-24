@@ -1,4 +1,4 @@
-<!-- 파일명: seat.html | @version 1.2.1 — 줄다리기 1~3경기는 예선, 당일은 결승만 | 1.2.0 — 종목 그림·줄다리기 새 그림 | 1.1.0 — 줄다리기: 예선 결과대로 당일 경기만 배치, 앞번호 반이 무대 쪽 | 1.0.0 — 우리반 자리표(종목별 경기 위치) 학생용 화면 -->
+<!-- 파일명: seat.html | @version 1.2.2 — 노랑 단추 글자를 진하게 | 1.2.1 — 줄다리기 1~3경기는 예선, 당일은 결승만 | 1.2.0 — 종목 그림·줄다리기 새 그림 | 1.1.0 — 줄다리기: 예선 결과대로 당일 경기만 배치, 앞번호 반이 무대 쪽 | 1.0.0 — 우리반 자리표(종목별 경기 위치) 학생용 화면 -->
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>우리반 자리표 · 2026 혜원 체육의 날</title>
@@ -17,7 +17,7 @@ body{margin:0;background:#eef2f6;font-family:Pretendard,'Malgun Gothic',sans-ser
 .pick{max-width:1100px;margin:0 auto;padding:4px 14px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .pal{display:flex;gap:6px}
 .pal button{min-width:46px;height:40px;border-radius:12px;border:2px solid #cfd7e1;background:#fff;font:800 15px Pretendard,sans-serif;color:#33413a;cursor:pointer}
-.pal button.on{background:var(--pc,#14295e);border-color:var(--pc,#14295e);color:#fff}
+.pal button.on{background:var(--pc,#14295e);border-color:var(--pb,var(--pc,#14295e));color:var(--pt,#fff);font-weight:900}
 .pal small{align-self:center;font-size:13px;font-weight:800;color:#6b7a70;margin-right:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:14px}
 .msg{padding:40px 10px;text-align:center;color:#55645a;font-weight:700}
@@ -33,6 +33,7 @@ body{margin:0;background:#eef2f6;font-family:Pretendard,'Malgun Gothic',sans-ser
 .hd .lb{display:inline-flex;align-items:center;gap:8px;background:var(--gc);color:#fff;border-radius:99px;padding:5px 16px 5px 6px;font-size:18px;font-weight:900}
 .hd .lb i{font-style:normal;background:var(--kc);color:#14295e;border-radius:99px;padding:2px 12px}
 .hd .tp{margin-top:6px;font-size:13px;font-weight:700;color:#55645a}
+.pg[data-y] .hd h1,.pg[data-y] .hd .lb i,.pg[data-y] .cd p .me{color:#0b1020}.pg[data-y] .hd .lb i{box-shadow:0 0 0 2px #0b1020}.pg[data-y] .hd h1 mark{background:linear-gradient(transparent 82%,var(--kc) 82%);color:#0b1020}
 .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
 .cd{background:rgba(255,255,255,.94);border:1px solid #dfe5df;border-radius:4mm;padding:2.6mm 2.6mm 3mm;display:flex;flex-direction:column}
 .cd h3{margin:0;display:flex;align-items:center;gap:1.6mm;font-size:12.5pt;white-space:nowrap;font-weight:900}
@@ -61,7 +62,7 @@ svg text{font-family:Pretendard,'Malgun Gothic',sans-serif}
 <div class="zm"><button id="zo" aria-label="작게">−</button><button class="v" id="zv">100%</button><button id="zi" aria-label="크게">+</button></div></div>
 <div class="pick"><div class="pal" id="pg"><small>학년</small></div><div class="pal" id="pc"><small>반</small></div></div></div>
 <div class="wrap"><div id="out" class="msg">불러오는 중…</div>
-<div class="ftv"><span id="ftT">우리반 자리표</span> · v1.2.1 · 배포 2026-12-22 22:24 (KST)<br>ⓒKIMJINHO</div></div>
+<div class="ftv"><span id="ftT">우리반 자리표</span> · v1.2.2 · 배포 2026-12-24 22:07 (KST)<br>ⓒKIMJINHO</div></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
 let D=null;
@@ -107,17 +108,17 @@ function tugPos(g,c,me,kc,ME,pre,preDay,at){
   return [k<3?preDay+' 예선':at,s,`${head} — ${vs} · ${side}, 2판은 자리를 바꿔요`];
 }
 function page(g,c){
-  g=String(g);c=String(c);const kc=KC[c],me=g+'-'+c,grey='#c3cbc5';
+  g=String(g);c=String(c);const kc=KC[c],Y=kc==='#f6c90e',ik=Y?'#0b1020':'#14295e',me=g+'-'+c,grey='#c3cbc5';
   /* 1 학급 자리 — 무대 앞 한 줄. 개회식: 1·2·3학년, 반은 5→1 / 폐회식: 1·3·2학년(3학년 가운데), 반은 1→5 (운영계획 p11 + 12/21 사용자) */
   const strip=(GS,CS,title)=>{let o=`<svg viewBox="0 0 100 46"><rect x="12" y="1" width="76" height="7" rx="1.5" fill="#17211b"/>${T(50,6.3,'무 대',4.2,'#fff',900)}<rect x="3" y="10" width="94" height="35" rx="3" fill="#fff" stroke="#9aa69e" stroke-width=".6"/>`;
     let pos=0;GS.forEach((G,gi)=>{const x0=6+gi*30;o+=T(x0+14,17,G+'학년',4.4,GC[G],900);
       CS.forEach((C,ci)=>{const x=x0+ci*5.8,on=G===g&&C===c;if(on)pos=ci+1;
-        o+=`<rect x="${x}" y="20" width="5.2" height="${on?13:8}" rx="1" fill="${on?kc:'#eef1ee'}" stroke="${on?'#14295e':grey}" stroke-width="${on?.6:.3}"/>`+T(x+2.6,on?29:26,C,on?4.6:3.6,on?'#14295e':'#7d8a80',900);});});
+        o+=`<rect x="${x}" y="20" width="5.2" height="${on?13:8}" rx="1" fill="${on?kc:'#eef1ee'}" stroke="${on?ik:grey}" stroke-width="${on?(Y?.8:0)||.6:.3}"/>`+T(x+2.6,on?29+(Y?.3:0):26,C,on?4.6+(Y?.3:0):3.6,on?ik:'#7d8a80',900);});});
     o+=T(50,42,title,3.8,'#55645a',800)+'</svg>';return [o,pos];};
   const [s1,p1]=strip(['1','2','3'],['5','4','3','2','1'],'개회식 · 준비체조');
   const [s1b,p1b]=strip(['1','3','2'],['1','2','3','4','5'],'아르케 공연 · 시상 · 폐회식 (빨간선까지 반별 1줄)');
   /* 2층 스탠드 — 2026 운영계획 «학급별 배치도(체육관 2층 관람석)»: 왼쪽 1학년(무대 쪽부터 1-5→1-1), 오른쪽 3학년(3-1→3-5), 무대 맞은편 2학년(왼쪽부터 2-5→2-1), 맞은편 양 모서리 계단 */
-  const bx=(x,y,w,h,G,C)=>{const on=G===g&&C===c;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.2" fill="${on?kc:'#eef1ee'}" stroke="${on?'#14295e':grey}" stroke-width="${on?.7:.3}"/>`+T(x+w/2,y+h/2+1.6,G+'-'+C,on?4.6:3.6,on?'#14295e':'#7d8a80',900);};
+  const bx=(x,y,w,h,G,C)=>{const on=G===g&&C===c;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.2" fill="${on?kc:'#eef1ee'}" stroke="${on?ik:grey}" stroke-width="${on?(Y?.8:0)||.7:.3}"/>`+T(x+w/2,y+h/2+1.6,G+'-'+C,on?4.6+(Y?.3:0):3.6,on?ik:'#7d8a80',900);};
   let s0=`<svg viewBox="0 0 100 58"><rect x="3" y="1" width="94" height="7" rx="1.5" fill="#17211b"/>${T(50,6.2,'무 대',4,'#fff',900)}<rect x="3" y="9.5" width="94" height="47.5" rx="2" fill="#fff" stroke="#9aa69e" stroke-width=".5"/>`;
   s0+=T(11,13.6,'1학년',3.2,GC[1],900)+T(89,13.6,'3학년',3.2,GC[3],900);
   ['5','4','3','2','1'].forEach((C,i)=>s0+=bx(5,15+i*6.4,12,5.4,'1',C));
@@ -131,20 +132,20 @@ function page(g,c){
   const gy={3:38,2:58,1:78}[g];
   let s2=`<rect x="9" y="16" width="82" height="87" rx="38" fill="none" stroke="#9cc3f5" stroke-width="2.4"/><rect x="9" y="16" width="82" height="87" rx="38" fill="none" stroke="#fff" stroke-width=".3" stroke-dasharray="1.5 1.5"/>
     <rect x="48.6" y="12" width="2.8" height="9" fill="#e5484d"/>${T(54,14.6,'출발·도착',4.2,'#c0262d',900,'start')}`;
-  [['3',38],['2',58],['1',78]].forEach(([G,y])=>{const on=G===g;s2+=T(31,y+2,G+'학년',4.4,on?'#14295e':'#9aa69e',900,'end');
+  [['3',38],['2',58],['1',78]].forEach(([G,y])=>{const on=G===g;s2+=T(31,y+2,G+'학년',4.4,on?ik:'#9aa69e',900,'end');
     ['B','A'].forEach((L,li)=>{const yy=y-3+li*6,mine=on&&((hs===1&&L==='A')||(hs===2&&L==='B'));
-      s2+=`<rect x="34" y="${yy-2.4}" width="32" height="4.8" rx="1" fill="${mine?kc:'#f1f4f2'}" stroke="${mine?'#14295e':grey}" stroke-width="${mine?.6:.3}"/>`+T(50,yy+1.4,(L==='A'?'1조':'2조')+' 대기',3.8,mine?'#14295e':'#7d8a80',900);});});
+      s2+=`<rect x="34" y="${yy-2.4}" width="32" height="4.8" rx="1" fill="${mine?kc:'#f1f4f2'}" stroke="${mine?ik:grey}" stroke-width="${mine?(Y?.8:0)||.6:.3}"/>`+T(50,yy+1.4,(L==='A'?'1조':'2조')+' 대기',3.8,mine?ik:'#7d8a80',900);});});
   /* 3 판뒤집기 */
   const f=ko('flip',g,c),fc=f?(f.no%2?'A':'B'):'';
-  let s3='';[['A',28],['B',59.5]].forEach(([K,y])=>{const on=K===fc;s3+=`<rect x="20.3" y="${y+.3}" width="59.4" height="31" fill="${on?kc:'#f6f7f6'}" opacity="${on?.85:1}"/>`+T(50,y+18,K+'코트',7,on?'#14295e':'#b7c0ba',900)+T(50,y+24.5,K==='A'?'(앞)':'(뒤)',3.6,on?'#14295e':'#b7c0ba',800);});
+  let s3='';[['A',28],['B',59.5]].forEach(([K,y])=>{const on=K===fc;s3+=`<rect x="20.3" y="${y+.3}" width="59.4" height="31" fill="${on?kc:'#f6f7f6'}" opacity="${on?.85:1}"/>`+T(50,y+18,K+'코트',7,on?ik:'#b7c0ba',900)+T(50,y+24.5,K==='A'?'(앞)':'(뒤)',3.6,on?ik:'#b7c0ba',800);});
   /* 4 단체줄넘기 — 앞 왼쪽부터 지그재그 */
   const RP={1:[30,22],2:[66,37],3:[34,53],4:[66,69],5:[34,86]};let s4='';
-  Object.entries(RP).forEach(([C,[x,y]])=>{const on=C===c;s4+=`<rect x="${x-10}" y="${y-5}" width="20" height="10" rx="2" fill="${on?kc:'#f1f4f2'}" stroke="${on?'#14295e':grey}" stroke-width="${on?.7:.3}"/>`+T(x,y+2.3,g+'-'+C,on?6:4.6,on?'#14295e':'#9aa69e',900);});
+  Object.entries(RP).forEach(([C,[x,y]])=>{const on=C===c;s4+=`<rect x="${x-10}" y="${y-5}" width="20" height="10" rx="2" fill="${on?kc:'#f1f4f2'}" stroke="${on?ik:grey}" stroke-width="${on?(Y?.8:0)||.7:.3}"/>`+T(x,y+2.3,g+'-'+C,on?6+(Y?.3:0):4.6,on?ik:'#9aa69e',900);});
   /* 5 2인3각 — 무대를 보고 왼쪽 1반 … 오른쪽 5반 */
   let s5='';[1,2,3,4,5].forEach(C=>{const x=12+C*13.3,on=String(C)===c;
     s5+=`<rect x="${x-5.5}" y="18" width="11" height="86" rx="2" fill="${on?kc:'#f6f7f6'}" opacity="${on?.8:1}"/>`;
-    [22,59.5,99].forEach(y=>s5+=`<path d="M${x-2} ${y+1.8} L${x} ${y-1.8} L${x+2} ${y+1.8}Z" fill="${on?'#14295e':'#c3cbc5'}"/>`);
-    s5+=T(x,92,C+'반',on?5.4:4.4,on?'#14295e':'#9aa69e',900);});
+    [22,59.5,99].forEach(y=>s5+=`<path d="M${x-2} ${y+1.8} L${x} ${y-1.8} L${x+2} ${y+1.8}Z" fill="${on?ik:'#c3cbc5'}"/>`);
+    s5+=T(x,92,C+'반',on?5.4+(Y?.3:0):4.4,on?ik:'#9aa69e',900);});
   const defs='<defs><marker id="a" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#14295e"/></marker></defs>';
   const W=(x)=>base(defs+x);
   const P=D.pre||{},pre=P.day?`${+P.day.slice(5,7)}/${+P.day.slice(8,10)} ${P.time||''}`:'사전 예선';
@@ -160,7 +161,7 @@ function page(g,c){
     ['줄다리기',TG[0],W(TG[1]),TG[2]]];
   const day=[['개회식',tm('개회식/학생선서 준비체조')],['이어달리기',tm('이어달리기 예선')],['판뒤집기',tm('판 뒤집기')],['단체줄넘기',tm('단체줄넘기')],['2인3각',tm('2인3각 달리기')],['줄다리기',tm('줄다리기')],['이어달리기 결승',tm('이어달리기 결승')],['아르케 공연',tm('아르케 공연')],['시상·폐회식',tm('수상 발표 시상 및 폐회식')]].filter(x=>x[1]);
   cards.push(['오늘 순서','','',`<ol class="dy">${day.map(x=>`<li><em>${x[1]}</em>${x[0]}</li>`).join('')}</ol><small class="nt">위치는 운영계획 기준이에요.<br>당일 진행 선생님 안내를 먼저 따라요.</small>`]);
-  return `<div class="pg" style="--gc:${GC[g]};--kc:${kc};--kp:${KP[c]}"><div class="in">
+  return `<div class="pg" style="--gc:${GC[g]};--kc:${kc};--kp:${KP[c]}"${Y?' data-y':''}><div class="in">
    <div class="hd"><div class="row"><h1><small>2026 혜원 체육의 날</small>우리반 <mark>자리표</mark></h1><span class="lb"><i>${me}</i>${g}학년 ${c}반</span></div><div class="tp">12월 24일(목) 체육관 · 종목별 경기 위치 · 색칠한 곳이 우리 반 자리 · 시각은 시작 시각</div></div>
    <div class="gr">${cards.map((x,i)=>`<div class="cd${i<3?' sh':''}"><h3><i>${i+1}</i>${x[0]}${LC_EV[x[0]]?`<img src="${PIC}ev_${LC_EV[x[0]]}.webp" alt="">`:''}${x[1]?`<em>${x[1]}</em>`:''}</h3>${x[2]}<p>${x[3]}</p></div>`).join('')}</div>
    </div></div>`;
@@ -170,7 +171,7 @@ let SG=localStorage.getItem('seat_g')||'',SC=localStorage.getItem('seat_c')||'';
 const q=new URLSearchParams(location.search).get('c');if(q&&/^[123]-[1-5]$/.test(q)){[SG,SC]=q.split('-');}
 function pal(){
   document.getElementById('pg').innerHTML='<small>학년</small>'+[1,2,3].map(g=>`<button class="${SG==g?'on':''}" style="--pc:${GC[g]}" data-g="${g}">${g}학년</button>`).join('');
-  document.getElementById('pc').innerHTML='<small>반</small>'+[1,2,3,4,5].map(c=>`<button class="${SC==c?'on':''}" style="--pc:${KC[c]}" data-c="${c}">${c}반</button>`).join('');
+  document.getElementById('pc').innerHTML='<small>반</small>'+[1,2,3,4,5].map(c=>`<button class="${SC==c?'on':''}" style="--pc:${KC[c]}${c===2?';--pt:#0b1020;--pb:#0b1020':''}" data-c="${c}">${c}반</button>`).join('');
 }
 function show(){
   pal();const o=document.getElementById('out');

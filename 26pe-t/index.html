@@ -1,4 +1,4 @@
-<!-- 파일명: teacher.html | @version 1.17.0 — 열외자: 끌어다 놓으면 바로 상자에 들어가고(저장 전 표시), 사유를 고른 뒤 «저장» 단추로 한 번에 저장 · 저장할 때 원형 게이지로 진행률 · 전체 화면(전자칠판)에서는 열외 사유 숨김 | 1.16.0 — 열외자(결석 예정) 상자 — 학생 이름을 끌어다 놓고(폰은 꾹 눌러 끌기) 짧은 사유(병결·체험학습·가정 사정·직접), 종목에 나가던 학생은 확인 뒤 빠짐(마감 뒤엔 그대로), 서버 tAbs·탭 «연도 열외자» / 1.15.0 — 화면 확대·축소(머리글 «− 100% +», 70~160%, 이 기기에 기억)·전체화면(반티·머리글·탭·반 고르기는 숨기고 종목 선수 배정만, 저장 단추는 아래에 붙음, Esc 로 끝) / 1.14.0 — 디자인 점검 반영: 구글 계정으로 로그인(관리자 설정에 클라이언트 ID 가 있을 때 — 처음 한 번 반 대표 코드로 계정을 반에 묶음, 색 G=로그인됨·흑백 G=로그인 안 됨) · 폰에서 빈 반티 칸 줄이기·저장 기록 두 줄·머리글 줄바꿈 · 작은 글자 11px 이상 · 못 고르는 학생 이름 대비 · 움직임 줄이기 | 1.13.0 — 출력을 기록지 모양으로, 맨 위 출력 시각(KST·초), 반 명단 한 장(종목별 선수+두 단 명렬 ●·총, 26명 기준) | 1.12.0 — 출력 버튼 -->
+<!-- 파일명: teacher.html | @version 1.18.0 — 열외자: 이름을 누르면 물어보고 상자에 넣음(끌어 놓기도 그대로) | 1.17.0 — 열외자: 끌어다 놓으면 바로 상자에 들어가고(저장 전 표시), 사유를 고른 뒤 «저장» 단추로 한 번에 저장 · 저장할 때 원형 게이지로 진행률 · 전체 화면(전자칠판)에서는 열외 사유 숨김 | 1.16.0 — 열외자(결석 예정) 상자 — 학생 이름을 끌어다 놓고(폰은 꾹 눌러 끌기) 짧은 사유(병결·체험학습·가정 사정·직접), 종목에 나가던 학생은 확인 뒤 빠짐(마감 뒤엔 그대로), 서버 tAbs·탭 «연도 열외자» / 1.15.0 — 화면 확대·축소(머리글 «− 100% +», 70~160%, 이 기기에 기억)·전체화면(반티·머리글·탭·반 고르기는 숨기고 종목 선수 배정만, 저장 단추는 아래에 붙음, Esc 로 끝) / 1.14.0 — 디자인 점검 반영: 구글 계정으로 로그인(관리자 설정에 클라이언트 ID 가 있을 때 — 처음 한 번 반 대표 코드로 계정을 반에 묶음, 색 G=로그인됨·흑백 G=로그인 안 됨) · 폰에서 빈 반티 칸 줄이기·저장 기록 두 줄·머리글 줄바꿈 · 작은 글자 11px 이상 · 못 고르는 학생 이름 대비 · 움직임 줄이기 | 1.13.0 — 출력을 기록지 모양으로, 맨 위 출력 시각(KST·초), 반 명단 한 장(종목별 선수+두 단 명렬 ●·총, 26명 기준) | 1.12.0 — 출력 버튼 -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -340,7 +340,7 @@ body.abdrag.abfar .abdrop{display:block}.abdrop.over{background:#d92d20;color:#f
 <div class="lb" id="lb"><b id="lbT"></b><button id="lbX">닫기</button><img id="lbI" alt=""></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbxLj-YCN1PJIQ5r4KnbaLyeCD997tRVkZoKJQ9Y-Fan75w4xx-4YJjUGsMZ-binoVeN/exec';
-const PAGE_VERSION='1.17.0',PAGE_DEPLOYED='2026-12-17 21:11';
+const PAGE_VERSION='1.18.0',PAGE_DEPLOYED='2026-12-24 22:07';
 const SRC={board:['전자칠판','sb'],site:['학생 사이트','ss'],tch:['담임 페이지','st'],admin:['관리자 화면','sad']},KIND={rep:'반 대표 코드',master:'마스터 번호',admin:'관리자 계정'};
 const svT=t=>{const m=String(t||'').match(/^\d{4}\.(\d{2})\.(\d{2}) (\d{2}:\d{2})/);return m?`${+m[1]}/${+m[2]} ${m[3]}`:esc(t||'');};
 const srcB=r=>{const s=SRC[r.src]||['기록 없음','sad'];return `<b class="src ${s[1]}">${s[0]}</b>`;};
@@ -499,7 +499,7 @@ const absDirty=c=>!!(S.absD&&S.absD.key===c.key&&JSON.stringify(S.absD.L)!==JSON
 function absEdit(c,fn,focus){const L=fn(absCur(c).map(a=>({sid:a.sid,why:a.why||''})));S.absD={key:c.key,L};S.fresh='';vCls();
   if(focus){const i=document.querySelector(`[data-abw="${focus}"]`);if(i){i.focus();i.scrollIntoView({block:'nearest'});}}}
 function absBox(c,ed,pe){const A=absCur(c),dt=absDirty(c),was=absIdsSaved(c);if(!ed&&!A.length)return '';const nm=nmOf(c);
-  return `<div class="abx ${ed?'':'ro'}" id="abx"><div class="abh"><b>열외자</b><span>결석 예정 ${A.length}명</span>${ed?'<small>학생 이름을 꾹 눌러 이 상자로 끌어다 놓으세요</small>':''}</div>
+  return `<div class="abx ${ed?'':'ro'}" id="abx"><div class="abh"><b>열외자</b><span>결석 예정 ${A.length}명</span>${ed?'<small>학생 이름을 '+(pe?'꾹 눌러 이 상자로 끌어다 놓으세요':'누르거나 이 상자로 끌어 오세요')+'</small>':''}</div>
   <div class="abl">${A.map(a=>{const n=esc(nm[a.sid]||a.sid);return `<div class="abr${was.includes(a.sid)?'':' nw'}"><div class="nm">${n}<small>${a.sid}${was.includes(a.sid)?'':'<i>저장 전</i>'}</small></div>${ed?`<input class="abw" data-abw="${a.sid}" value="${esc(a.why||'')}" maxlength="30" placeholder="사유 (예: 병원 진료)" aria-label="${n} 결석 사유"><span class="abq">${ABQ.map(q=>`<button type="button" data-abq="${a.sid}" data-v="${q}" class="${a.why===q?'on':''}">${q}</button>`).join('')}</span><button type="button" class="x" data-abx="${a.sid}" aria-label="${n} 열외 취소" title="명단으로 되돌리기">×</button>`:`<div class="why">${esc(a.why||'사유 없음')}</div>`}</div>`;}).join('')||'<em>아직 없어요</em>'}</div>
   ${ed?`<div class="absv"><button type="button" id="absGo" class="${dt?'on':''}" ${dt?'':'disabled'}>저장</button><span class="${dt?'dt':''}">${dt?'저장하지 않은 고침이 있어요 · 사유를 고른 뒤 저장을 눌러 주세요':'고친 것이 없어요'}</span></div>`:''}
   ${ed||c.absT?savedTxt(c.absT,c.absBy,S.fresh==='a'+c.key):''}</div>`;}
@@ -523,7 +523,7 @@ async function absAdd(c,sid,pe){const nm=nmOf(c),inE=S.d.events.filter(e=>(c.pla
     :`${nm[sid]||sid} 학생은 ${en}에 나가요.\n선수 고르기가 끝나서 종목 선수는 그대로 둬요(바꿀 일은 체육 선생님께 알려 주세요). 열외자로 표시할까요?`))return;
   absEdit(c,L=>L.concat({sid,why:''}),sid);}
 function absRos(c,evs){const L=c.roster.filter(s=>!absIds(c).includes(s.sid));if(!L.length)return '';
-  return `<div class="rosw"><div class="ros">${L.map(s=>{const mine=evs.filter(e=>(c.players[e.key]||[]).includes(s.sid));return `<button data-s="${s.sid}" data-tip="${esc(s.name+' · '+s.sid+(mine.length?'\n'+mine.map(e=>e.name).join('·'):''))}">${esc(s.name)}${NT(s)}<small>${s.sid}</small>${mine.length?`<span class="evt">${mine.map(e=>`<i>${esc(e.name)}</i>`).join('')}</span>`:''}</button>`;}).join('')}</div><div class="rule">선수는 지금 고를 수 없어요 · 결석할 학생은 이름을 꾹 눌러 위 열외자 상자로 끌어 오세요</div></div>`;}
+  return `<div class="rosw"><div class="ros">${L.map(s=>{const mine=evs.filter(e=>(c.players[e.key]||[]).includes(s.sid));return `<button data-s="${s.sid}" data-tip="${esc(s.name+' · '+s.sid+(mine.length?'\n'+mine.map(e=>e.name).join('·'):''))}">${esc(s.name)}${NT(s)}<small>${s.sid}</small>${mine.length?`<span class="evt">${mine.map(e=>`<i>${esc(e.name)}</i>`).join('')}</span>`:''}</button>`;}).join('')}</div><div class="rule">선수는 지금 고를 수 없어요 · 결석할 학생은 이름을 누르거나 위 열외자 상자로 끌어 오세요</div></div>`;}
 function absWire(B,c,ed,pe){
   B.querySelectorAll('[data-abx]').forEach(b=>b.onclick=()=>absEdit(c,L=>L.filter(a=>a.sid!==b.dataset.abx)));
   B.querySelectorAll('[data-abq]').forEach(b=>b.onclick=()=>absEdit(c,L=>L.map(a=>a.sid===b.dataset.abq?{sid:a.sid,why:a.why===b.dataset.v?'':b.dataset.v}:a)));
@@ -594,7 +594,7 @@ function vCls(){
     b.addEventListener('touchstart',()=>{lpOn=false;clearTimeout(lpT);lpT=setTimeout(()=>{lpOn=true;B.querySelectorAll('.tipon').forEach(x=>x.classList.remove('tipon'));b.classList.add('tipon');setTimeout(()=>b.classList.remove('tipon'),3000);},450);},{passive:true});
     ['touchend','touchmove','touchcancel'].forEach(t=>b.addEventListener(t,()=>clearTimeout(lpT),{passive:true}));
     b.addEventListener('contextmenu',e=>e.preventDefault());
-    b.onclick=async()=>{if(lpOn||Date.now()-(S.dragT||0)<400){lpOn=false;return;}if(!pe){toast('결석할 학생은 이름을 꾹 눌러 열외자 상자로 끌어 오세요');return;}const x=b.dataset.s;
+    b.onclick=async()=>{if(lpOn||Date.now()-(S.dragT||0)<400){lpOn=false;return;}const x=b.dataset.s;if(!pe){if(!ed)return;if(!evs.some(e=>(c.players[e.key]||[]).includes(x))&&!await uiConfirm(`${nm[x]||x} 학생을 열외자로 넣을까요?`))return;absAdd(c,x,pe);return;}
     if(P.includes(x)){S.pick.v=P.filter(y=>y!==x);vCls();return;}
     if(b.classList.contains('cf')){toast('이미 '+MAX+'종목에 나가요');return;}
     if(P.length>=q){toast(ev.name+'은(는) '+q+'명까지예요');return;}
